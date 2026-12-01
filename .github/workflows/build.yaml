@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   python-build:
-    runs-on: digital-asset-dazl-client
+    runs-on: 0.30usd-04cpu-015gb-beta
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
@@ -34,14 +34,14 @@ jobs:
           path: target/test-results
 
   go-build:
-    runs-on: digital-asset-dazl-client
+    runs-on: 0.30usd-04cpu-015gb-beta
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/nix
       - run: go build ./...
 
   blackduck-gha:
-    runs-on: digital-asset-dazl-client
+    runs-on: 0.30usd-04cpu-015gb-beta
     env:
       BLACKDUCK_HUBDETECT_TOKEN: ${{ secrets.DA_BLACKDUCK }}
     steps:
