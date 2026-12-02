@@ -1,7 +1,10 @@
 # Copyright (c) 2017-2026 Digital Asset (Switzerland) GmbH and/or its affiliates. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 name: build-on-gha
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 defaults:
   run:
@@ -9,6 +12,11 @@ defaults:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   python-build:
     runs-on: 0.30usd-04cpu-015gb-beta
@@ -17,6 +25,8 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/nix
       - run: |
           poetry config virtualenvs.in-project true
@@ -37,15 +47,22 @@ jobs:
     runs-on: 0.30usd-04cpu-015gb-beta
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/nix
       - run: go build ./...
 
   blackduck-gha:
+    # Secrets are not available to fork PRs; only scan same-repo PRs and pushes to main.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: 0.30usd-04cpu-015gb-beta
     env:
       BLACKDUCK_HUBDETECT_TOKEN: ${{ secrets.DA_BLACKDUCK }}
+      BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/nix
       - run: make build
       - name: BlackDuck Detect
@@ -55,7 +72,7 @@ jobs:
           bash <(curl -s https://raw.githubusercontent.com/DACH-NY/security-blackduck/master/synopsys-detect) \
             ci-build \
             "${{ github.repository_owner }}_${{ github.event.repository.name }}" \
-            "${{ github.ref_name }}" \
+            "$BRANCH_NAME" \
             --detect.included.detector.types=POETRY \
             --detect.excluded.detector.types=GO_MOD \
             --detect.tools=DETECTOR \
