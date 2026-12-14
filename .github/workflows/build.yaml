@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   python-build:
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.07usd-01cpu-003gb
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
@@ -44,7 +44,7 @@ jobs:
           path: target/test-results
 
   go-build:
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.07usd-01cpu-003gb
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,7 +55,7 @@ jobs:
   blackduck-gha:
     # Secrets are not available to fork PRs; only scan same-repo PRs and pushes to main.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.07usd-01cpu-003gb
     env:
       BLACKDUCK_HUBDETECT_TOKEN: ${{ secrets.DA_BLACKDUCK }}
       BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
