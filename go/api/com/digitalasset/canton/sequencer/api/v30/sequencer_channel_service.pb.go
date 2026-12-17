@@ -442,6 +442,7 @@ func (*SequencerChannelConnectedToAllEndpoints) Descriptor() ([]byte, []int) {
 type SequencerChannelSessionKey struct {
 	state               protoimpl.MessageState    `protogen:"open.v1"`
 	EncryptedSessionKey *v301.AsymmetricEncrypted `protobuf:"bytes,1,opt,name=encrypted_session_key,json=encryptedSessionKey,proto3" json:"encrypted_session_key,omitempty"`
+	SessionKeySignature *v301.Signature           `protobuf:"bytes,2,opt,name=session_key_signature,json=sessionKeySignature,proto3" json:"session_key_signature,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -483,6 +484,65 @@ func (x *SequencerChannelSessionKey) GetEncryptedSessionKey() *v301.AsymmetricEn
 	return nil
 }
 
+func (x *SequencerChannelSessionKey) GetSessionKeySignature() *v301.Signature {
+	if x != nil {
+		return x.SessionKeySignature
+	}
+	return nil
+}
+
+type SequencerChannelSessionKeyContent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionKey    *v301.SymmetricKey     `protobuf:"bytes,1,opt,name=session_key,json=sessionKey,proto3" json:"session_key,omitempty"`
+	ContextHash   []byte                 `protobuf:"bytes,2,opt,name=context_hash,json=contextHash,proto3" json:"context_hash,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SequencerChannelSessionKeyContent) Reset() {
+	*x = SequencerChannelSessionKeyContent{}
+	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SequencerChannelSessionKeyContent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SequencerChannelSessionKeyContent) ProtoMessage() {}
+
+func (x *SequencerChannelSessionKeyContent) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SequencerChannelSessionKeyContent.ProtoReflect.Descriptor instead.
+func (*SequencerChannelSessionKeyContent) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SequencerChannelSessionKeyContent) GetSessionKey() *v301.SymmetricKey {
+	if x != nil {
+		return x.SessionKey
+	}
+	return nil
+}
+
+func (x *SequencerChannelSessionKeyContent) GetContextHash() []byte {
+	if x != nil {
+		return x.ContextHash
+	}
+	return nil
+}
+
 type SequencerChannelSessionKeyAck struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -491,7 +551,7 @@ type SequencerChannelSessionKeyAck struct {
 
 func (x *SequencerChannelSessionKeyAck) Reset() {
 	*x = SequencerChannelSessionKeyAck{}
-	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[7]
+	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -503,7 +563,7 @@ func (x *SequencerChannelSessionKeyAck) String() string {
 func (*SequencerChannelSessionKeyAck) ProtoMessage() {}
 
 func (x *SequencerChannelSessionKeyAck) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[7]
+	mi := &file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -516,7 +576,7 @@ func (x *SequencerChannelSessionKeyAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SequencerChannelSessionKeyAck.ProtoReflect.Descriptor instead.
 func (*SequencerChannelSessionKeyAck) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDescGZIP(), []int{7}
+	return file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDescGZIP(), []int{8}
 }
 
 var File_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto protoreflect.FileDescriptor
@@ -548,9 +608,14 @@ const file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_p
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12+\n" +
 	"\x11initiating_member\x18\x02 \x01(\tR\x10initiatingMember\x12)\n" +
 	"\x10receiving_member\x18\x03 \x01(\tR\x0freceivingMember\")\n" +
-	"'SequencerChannelConnectedToAllEndpoints\"\x89\x01\n" +
+	"'SequencerChannelConnectedToAllEndpoints\"\xec\x01\n" +
 	"\x1aSequencerChannelSessionKey\x12k\n" +
-	"\x15encrypted_session_key\x18\x01 \x01(\v27.com.digitalasset.canton.crypto.v30.AsymmetricEncryptedR\x13encryptedSessionKey\"\x1f\n" +
+	"\x15encrypted_session_key\x18\x01 \x01(\v27.com.digitalasset.canton.crypto.v30.AsymmetricEncryptedR\x13encryptedSessionKey\x12a\n" +
+	"\x15session_key_signature\x18\x02 \x01(\v2-.com.digitalasset.canton.crypto.v30.SignatureR\x13sessionKeySignature\"\x99\x01\n" +
+	"!SequencerChannelSessionKeyContent\x12Q\n" +
+	"\vsession_key\x18\x01 \x01(\v20.com.digitalasset.canton.crypto.v30.SymmetricKeyR\n" +
+	"sessionKey\x12!\n" +
+	"\fcontext_hash\x18\x02 \x01(\fR\vcontextHash\"\x1f\n" +
 	"\x1dSequencerChannelSessionKeyAck2\xcf\x02\n" +
 	"\x17SequencerChannelService\x12\xba\x01\n" +
 	"\x19ConnectToSequencerChannel\x12K.com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest\x1aL.com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse(\x010\x01\x12w\n" +
@@ -568,7 +633,7 @@ func file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_pr
 	return file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_goTypes = []any{
 	(*ConnectToSequencerChannelRequest)(nil),        // 0: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest
 	(*ConnectToSequencerChannelResponse)(nil),       // 1: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse
@@ -577,29 +642,34 @@ var file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_pro
 	(*SequencerChannelMetadata)(nil),                // 4: com.digitalasset.canton.sequencer.api.v30.SequencerChannelMetadata
 	(*SequencerChannelConnectedToAllEndpoints)(nil), // 5: com.digitalasset.canton.sequencer.api.v30.SequencerChannelConnectedToAllEndpoints
 	(*SequencerChannelSessionKey)(nil),              // 6: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey
-	(*SequencerChannelSessionKeyAck)(nil),           // 7: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
-	(*v30.TraceContext)(nil),                        // 8: com.digitalasset.canton.v30.TraceContext
-	(*v301.AsymmetricEncrypted)(nil),                // 9: com.digitalasset.canton.crypto.v30.AsymmetricEncrypted
+	(*SequencerChannelSessionKeyContent)(nil),       // 7: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyContent
+	(*SequencerChannelSessionKeyAck)(nil),           // 8: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
+	(*v30.TraceContext)(nil),                        // 9: com.digitalasset.canton.v30.TraceContext
+	(*v301.AsymmetricEncrypted)(nil),                // 10: com.digitalasset.canton.crypto.v30.AsymmetricEncrypted
+	(*v301.Signature)(nil),                          // 11: com.digitalasset.canton.crypto.v30.Signature
+	(*v301.SymmetricKey)(nil),                       // 12: com.digitalasset.canton.crypto.v30.SymmetricKey
 }
 var file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_depIdxs = []int32{
 	4,  // 0: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.metadata:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelMetadata
 	6,  // 1: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.session_key:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey
-	7,  // 2: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.session_key_acknowledgement:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
-	8,  // 3: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
+	8,  // 2: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.session_key_acknowledgement:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
+	9,  // 3: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
 	5,  // 4: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.connected:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelConnectedToAllEndpoints
 	6,  // 5: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.session_key:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey
-	7,  // 6: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.session_key_acknowledgement:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
-	8,  // 7: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
-	9,  // 8: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey.encrypted_session_key:type_name -> com.digitalasset.canton.crypto.v30.AsymmetricEncrypted
-	0,  // 9: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.ConnectToSequencerChannel:input_type -> com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest
-	2,  // 10: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.Ping:input_type -> com.digitalasset.canton.sequencer.api.v30.PingRequest
-	1,  // 11: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.ConnectToSequencerChannel:output_type -> com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse
-	3,  // 12: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.Ping:output_type -> com.digitalasset.canton.sequencer.api.v30.PingResponse
-	11, // [11:13] is the sub-list for method output_type
-	9,  // [9:11] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	8,  // 6: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.session_key_acknowledgement:type_name -> com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyAck
+	9,  // 7: com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
+	10, // 8: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey.encrypted_session_key:type_name -> com.digitalasset.canton.crypto.v30.AsymmetricEncrypted
+	11, // 9: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKey.session_key_signature:type_name -> com.digitalasset.canton.crypto.v30.Signature
+	12, // 10: com.digitalasset.canton.sequencer.api.v30.SequencerChannelSessionKeyContent.session_key:type_name -> com.digitalasset.canton.crypto.v30.SymmetricKey
+	0,  // 11: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.ConnectToSequencerChannel:input_type -> com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelRequest
+	2,  // 12: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.Ping:input_type -> com.digitalasset.canton.sequencer.api.v30.PingRequest
+	1,  // 13: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.ConnectToSequencerChannel:output_type -> com.digitalasset.canton.sequencer.api.v30.ConnectToSequencerChannelResponse
+	3,  // 14: com.digitalasset.canton.sequencer.api.v30.SequencerChannelService.Ping:output_type -> com.digitalasset.canton.sequencer.api.v30.PingResponse
+	13, // [13:15] is the sub-list for method output_type
+	11, // [11:13] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_init() }
@@ -625,7 +695,7 @@ func file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_pr
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDesc), len(file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

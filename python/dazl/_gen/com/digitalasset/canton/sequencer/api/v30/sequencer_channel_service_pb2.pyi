@@ -62,10 +62,20 @@ class SequencerChannelConnectedToAllEndpoints(_message.Message):
     def __init__(self) -> None: ...
 
 class SequencerChannelSessionKey(_message.Message):
-    __slots__ = ("encrypted_session_key",)
+    __slots__ = ("encrypted_session_key", "session_key_signature")
     ENCRYPTED_SESSION_KEY_FIELD_NUMBER: _ClassVar[int]
+    SESSION_KEY_SIGNATURE_FIELD_NUMBER: _ClassVar[int]
     encrypted_session_key: _crypto_pb2.AsymmetricEncrypted
-    def __init__(self, encrypted_session_key: _Optional[_Union[_crypto_pb2.AsymmetricEncrypted, _Mapping]] = ...) -> None: ...
+    session_key_signature: _crypto_pb2.Signature
+    def __init__(self, encrypted_session_key: _Optional[_Union[_crypto_pb2.AsymmetricEncrypted, _Mapping]] = ..., session_key_signature: _Optional[_Union[_crypto_pb2.Signature, _Mapping]] = ...) -> None: ...
+
+class SequencerChannelSessionKeyContent(_message.Message):
+    __slots__ = ("session_key", "context_hash")
+    SESSION_KEY_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_HASH_FIELD_NUMBER: _ClassVar[int]
+    session_key: _crypto_pb2.SymmetricKey
+    context_hash: bytes
+    def __init__(self, session_key: _Optional[_Union[_crypto_pb2.SymmetricKey, _Mapping]] = ..., context_hash: _Optional[bytes] = ...) -> None: ...
 
 class SequencerChannelSessionKeyAck(_message.Message):
     __slots__ = ()

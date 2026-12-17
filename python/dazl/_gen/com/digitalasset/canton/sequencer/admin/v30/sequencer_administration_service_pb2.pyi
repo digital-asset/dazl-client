@@ -34,7 +34,7 @@ class GenerateAuthenticationTokenResponse(_message.Message):
     def __init__(self, token: _Optional[bytes] = ..., expires_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class TrafficControlStateRequest(_message.Message):
-    __slots__ = ("members", "exact_timestamp", "relative_timestamp")
+    __slots__ = ("members", "exact_timestamp", "relative_timestamp", "include_onboarding_members")
     class RelativeTimestamp(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         RELATIVE_TIMESTAMP_LATEST_SAFE_UNSPECIFIED: _ClassVar[TrafficControlStateRequest.RelativeTimestamp]
@@ -46,10 +46,12 @@ class TrafficControlStateRequest(_message.Message):
     MEMBERS_FIELD_NUMBER: _ClassVar[int]
     EXACT_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
     RELATIVE_TIMESTAMP_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_ONBOARDING_MEMBERS_FIELD_NUMBER: _ClassVar[int]
     members: _containers.RepeatedScalarFieldContainer[str]
     exact_timestamp: int
     relative_timestamp: TrafficControlStateRequest.RelativeTimestamp
-    def __init__(self, members: _Optional[_Iterable[str]] = ..., exact_timestamp: _Optional[int] = ..., relative_timestamp: _Optional[_Union[TrafficControlStateRequest.RelativeTimestamp, str]] = ...) -> None: ...
+    include_onboarding_members: bool
+    def __init__(self, members: _Optional[_Iterable[str]] = ..., exact_timestamp: _Optional[int] = ..., relative_timestamp: _Optional[_Union[TrafficControlStateRequest.RelativeTimestamp, str]] = ..., include_onboarding_members: _Optional[bool] = ...) -> None: ...
 
 class TrafficControlStateResponse(_message.Message):
     __slots__ = ("traffic_states",)

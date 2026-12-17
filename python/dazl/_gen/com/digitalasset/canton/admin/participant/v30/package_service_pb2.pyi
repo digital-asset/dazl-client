@@ -7,6 +7,7 @@ import datetime
 from google.protobuf import empty_pb2 as _empty_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
@@ -215,12 +216,22 @@ class VetDarResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class UnvetDarRequest(_message.Message):
-    __slots__ = ("main_package_id", "synchronizer_id")
+    __slots__ = ("main_package_id", "synchronizer_id", "unvet_scope")
+    class UnvetScope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        UNVET_SCOPE_UNSPECIFIED: _ClassVar[UnvetDarRequest.UnvetScope]
+        UNVET_SCOPE_MAIN_PACKAGE_ONLY: _ClassVar[UnvetDarRequest.UnvetScope]
+        UNVET_SCOPE_ALL_DAR_PACKAGES: _ClassVar[UnvetDarRequest.UnvetScope]
+    UNVET_SCOPE_UNSPECIFIED: UnvetDarRequest.UnvetScope
+    UNVET_SCOPE_MAIN_PACKAGE_ONLY: UnvetDarRequest.UnvetScope
+    UNVET_SCOPE_ALL_DAR_PACKAGES: UnvetDarRequest.UnvetScope
     MAIN_PACKAGE_ID_FIELD_NUMBER: _ClassVar[int]
     SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    UNVET_SCOPE_FIELD_NUMBER: _ClassVar[int]
     main_package_id: str
     synchronizer_id: str
-    def __init__(self, main_package_id: _Optional[str] = ..., synchronizer_id: _Optional[str] = ...) -> None: ...
+    unvet_scope: UnvetDarRequest.UnvetScope
+    def __init__(self, main_package_id: _Optional[str] = ..., synchronizer_id: _Optional[str] = ..., unvet_scope: _Optional[_Union[UnvetDarRequest.UnvetScope, str]] = ...) -> None: ...
 
 class UnvetDarResponse(_message.Message):
     __slots__ = ()

@@ -25,6 +25,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type UnvetDarRequest_UnvetScope int32
+
+const (
+	UnvetDarRequest_UNVET_SCOPE_UNSPECIFIED       UnvetDarRequest_UnvetScope = 0
+	UnvetDarRequest_UNVET_SCOPE_MAIN_PACKAGE_ONLY UnvetDarRequest_UnvetScope = 1
+	UnvetDarRequest_UNVET_SCOPE_ALL_DAR_PACKAGES  UnvetDarRequest_UnvetScope = 2
+)
+
+// Enum value maps for UnvetDarRequest_UnvetScope.
+var (
+	UnvetDarRequest_UnvetScope_name = map[int32]string{
+		0: "UNVET_SCOPE_UNSPECIFIED",
+		1: "UNVET_SCOPE_MAIN_PACKAGE_ONLY",
+		2: "UNVET_SCOPE_ALL_DAR_PACKAGES",
+	}
+	UnvetDarRequest_UnvetScope_value = map[string]int32{
+		"UNVET_SCOPE_UNSPECIFIED":       0,
+		"UNVET_SCOPE_MAIN_PACKAGE_ONLY": 1,
+		"UNVET_SCOPE_ALL_DAR_PACKAGES":  2,
+	}
+)
+
+func (x UnvetDarRequest_UnvetScope) Enum() *UnvetDarRequest_UnvetScope {
+	p := new(UnvetDarRequest_UnvetScope)
+	*p = x
+	return p
+}
+
+func (x UnvetDarRequest_UnvetScope) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UnvetDarRequest_UnvetScope) Descriptor() protoreflect.EnumDescriptor {
+	return file_com_digitalasset_canton_admin_participant_v30_package_service_proto_enumTypes[0].Descriptor()
+}
+
+func (UnvetDarRequest_UnvetScope) Type() protoreflect.EnumType {
+	return &file_com_digitalasset_canton_admin_participant_v30_package_service_proto_enumTypes[0]
+}
+
+func (x UnvetDarRequest_UnvetScope) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UnvetDarRequest_UnvetScope.Descriptor instead.
+func (UnvetDarRequest_UnvetScope) EnumDescriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_package_service_proto_rawDescGZIP(), []int{25, 0}
+}
+
 type ListPackagesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
@@ -1286,9 +1335,10 @@ func (*VetDarResponse) Descriptor() ([]byte, []int) {
 }
 
 type UnvetDarRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	MainPackageId  string                 `protobuf:"bytes,1,opt,name=main_package_id,json=mainPackageId,proto3" json:"main_package_id,omitempty"`
-	SynchronizerId *string                `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3,oneof" json:"synchronizer_id,omitempty"`
+	state          protoimpl.MessageState     `protogen:"open.v1"`
+	MainPackageId  string                     `protobuf:"bytes,1,opt,name=main_package_id,json=mainPackageId,proto3" json:"main_package_id,omitempty"`
+	SynchronizerId *string                    `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3,oneof" json:"synchronizer_id,omitempty"`
+	UnvetScope     UnvetDarRequest_UnvetScope `protobuf:"varint,3,opt,name=unvet_scope,json=unvetScope,proto3,enum=com.digitalasset.canton.admin.participant.v30.UnvetDarRequest_UnvetScope" json:"unvet_scope,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1335,6 +1385,13 @@ func (x *UnvetDarRequest) GetSynchronizerId() string {
 		return *x.SynchronizerId
 	}
 	return ""
+}
+
+func (x *UnvetDarRequest) GetUnvetScope() UnvetDarRequest_UnvetScope {
+	if x != nil {
+		return x.UnvetScope
+	}
+	return UnvetDarRequest_UNVET_SCOPE_UNSPECIFIED
 }
 
 type UnvetDarResponse struct {
@@ -1523,10 +1580,17 @@ const file_com_digitalasset_canton_admin_participant_v30_package_service_proto_r
 	"\vsynchronize\x18\x02 \x01(\bR\vsynchronize\x12,\n" +
 	"\x0fsynchronizer_id\x18\x03 \x01(\tH\x00R\x0esynchronizerId\x88\x01\x01B\x12\n" +
 	"\x10_synchronizer_id\"\x10\n" +
-	"\x0eVetDarResponse\"{\n" +
+	"\x0eVetDarResponse\"\xd7\x02\n" +
 	"\x0fUnvetDarRequest\x12&\n" +
 	"\x0fmain_package_id\x18\x01 \x01(\tR\rmainPackageId\x12,\n" +
-	"\x0fsynchronizer_id\x18\x02 \x01(\tH\x00R\x0esynchronizerId\x88\x01\x01B\x12\n" +
+	"\x0fsynchronizer_id\x18\x02 \x01(\tH\x00R\x0esynchronizerId\x88\x01\x01\x12j\n" +
+	"\vunvet_scope\x18\x03 \x01(\x0e2I.com.digitalasset.canton.admin.participant.v30.UnvetDarRequest.UnvetScopeR\n" +
+	"unvetScope\"n\n" +
+	"\n" +
+	"UnvetScope\x12\x1b\n" +
+	"\x17UNVET_SCOPE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dUNVET_SCOPE_MAIN_PACKAGE_ONLY\x10\x01\x12 \n" +
+	"\x1cUNVET_SCOPE_ALL_DAR_PACKAGES\x10\x02B\x12\n" +
 	"\x10_synchronizer_id\"\x12\n" +
 	"\x10UnvetDarResponse2\xaa\x0e\n" +
 	"\x0ePackageService\x12\x97\x01\n" +
@@ -1555,80 +1619,83 @@ func file_com_digitalasset_canton_admin_participant_v30_package_service_proto_ra
 	return file_com_digitalasset_canton_admin_participant_v30_package_service_proto_rawDescData
 }
 
+var file_com_digitalasset_canton_admin_participant_v30_package_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_com_digitalasset_canton_admin_participant_v30_package_service_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_com_digitalasset_canton_admin_participant_v30_package_service_proto_goTypes = []any{
-	(*ListPackagesRequest)(nil),            // 0: com.digitalasset.canton.admin.participant.v30.ListPackagesRequest
-	(*PackageDescription)(nil),             // 1: com.digitalasset.canton.admin.participant.v30.PackageDescription
-	(*ListPackagesResponse)(nil),           // 2: com.digitalasset.canton.admin.participant.v30.ListPackagesResponse
-	(*GetPackageContentsRequest)(nil),      // 3: com.digitalasset.canton.admin.participant.v30.GetPackageContentsRequest
-	(*ModuleDescription)(nil),              // 4: com.digitalasset.canton.admin.participant.v30.ModuleDescription
-	(*GetPackageContentsResponse)(nil),     // 5: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse
-	(*GetPackageReferencesRequest)(nil),    // 6: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesRequest
-	(*GetPackageReferencesResponse)(nil),   // 7: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse
-	(*RemovePackageRequest)(nil),           // 8: com.digitalasset.canton.admin.participant.v30.RemovePackageRequest
-	(*RemovePackageResponse)(nil),          // 9: com.digitalasset.canton.admin.participant.v30.RemovePackageResponse
-	(*ValidateDarRequest)(nil),             // 10: com.digitalasset.canton.admin.participant.v30.ValidateDarRequest
-	(*ValidateDarResponse)(nil),            // 11: com.digitalasset.canton.admin.participant.v30.ValidateDarResponse
-	(*UploadDarRequest)(nil),               // 12: com.digitalasset.canton.admin.participant.v30.UploadDarRequest
-	(*UploadDarResponse)(nil),              // 13: com.digitalasset.canton.admin.participant.v30.UploadDarResponse
-	(*RemoveDarRequest)(nil),               // 14: com.digitalasset.canton.admin.participant.v30.RemoveDarRequest
-	(*RemoveDarResponse)(nil),              // 15: com.digitalasset.canton.admin.participant.v30.RemoveDarResponse
-	(*GetDarRequest)(nil),                  // 16: com.digitalasset.canton.admin.participant.v30.GetDarRequest
-	(*DarDescription)(nil),                 // 17: com.digitalasset.canton.admin.participant.v30.DarDescription
-	(*GetDarResponse)(nil),                 // 18: com.digitalasset.canton.admin.participant.v30.GetDarResponse
-	(*ListDarsRequest)(nil),                // 19: com.digitalasset.canton.admin.participant.v30.ListDarsRequest
-	(*ListDarsResponse)(nil),               // 20: com.digitalasset.canton.admin.participant.v30.ListDarsResponse
-	(*GetDarContentsRequest)(nil),          // 21: com.digitalasset.canton.admin.participant.v30.GetDarContentsRequest
-	(*GetDarContentsResponse)(nil),         // 22: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse
-	(*VetDarRequest)(nil),                  // 23: com.digitalasset.canton.admin.participant.v30.VetDarRequest
-	(*VetDarResponse)(nil),                 // 24: com.digitalasset.canton.admin.participant.v30.VetDarResponse
-	(*UnvetDarRequest)(nil),                // 25: com.digitalasset.canton.admin.participant.v30.UnvetDarRequest
-	(*UnvetDarResponse)(nil),               // 26: com.digitalasset.canton.admin.participant.v30.UnvetDarResponse
-	(*UploadDarRequest_UploadDarData)(nil), // 27: com.digitalasset.canton.admin.participant.v30.UploadDarRequest.UploadDarData
-	(*timestamppb.Timestamp)(nil),          // 28: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),                  // 29: google.protobuf.Empty
+	(UnvetDarRequest_UnvetScope)(0),        // 0: com.digitalasset.canton.admin.participant.v30.UnvetDarRequest.UnvetScope
+	(*ListPackagesRequest)(nil),            // 1: com.digitalasset.canton.admin.participant.v30.ListPackagesRequest
+	(*PackageDescription)(nil),             // 2: com.digitalasset.canton.admin.participant.v30.PackageDescription
+	(*ListPackagesResponse)(nil),           // 3: com.digitalasset.canton.admin.participant.v30.ListPackagesResponse
+	(*GetPackageContentsRequest)(nil),      // 4: com.digitalasset.canton.admin.participant.v30.GetPackageContentsRequest
+	(*ModuleDescription)(nil),              // 5: com.digitalasset.canton.admin.participant.v30.ModuleDescription
+	(*GetPackageContentsResponse)(nil),     // 6: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse
+	(*GetPackageReferencesRequest)(nil),    // 7: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesRequest
+	(*GetPackageReferencesResponse)(nil),   // 8: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse
+	(*RemovePackageRequest)(nil),           // 9: com.digitalasset.canton.admin.participant.v30.RemovePackageRequest
+	(*RemovePackageResponse)(nil),          // 10: com.digitalasset.canton.admin.participant.v30.RemovePackageResponse
+	(*ValidateDarRequest)(nil),             // 11: com.digitalasset.canton.admin.participant.v30.ValidateDarRequest
+	(*ValidateDarResponse)(nil),            // 12: com.digitalasset.canton.admin.participant.v30.ValidateDarResponse
+	(*UploadDarRequest)(nil),               // 13: com.digitalasset.canton.admin.participant.v30.UploadDarRequest
+	(*UploadDarResponse)(nil),              // 14: com.digitalasset.canton.admin.participant.v30.UploadDarResponse
+	(*RemoveDarRequest)(nil),               // 15: com.digitalasset.canton.admin.participant.v30.RemoveDarRequest
+	(*RemoveDarResponse)(nil),              // 16: com.digitalasset.canton.admin.participant.v30.RemoveDarResponse
+	(*GetDarRequest)(nil),                  // 17: com.digitalasset.canton.admin.participant.v30.GetDarRequest
+	(*DarDescription)(nil),                 // 18: com.digitalasset.canton.admin.participant.v30.DarDescription
+	(*GetDarResponse)(nil),                 // 19: com.digitalasset.canton.admin.participant.v30.GetDarResponse
+	(*ListDarsRequest)(nil),                // 20: com.digitalasset.canton.admin.participant.v30.ListDarsRequest
+	(*ListDarsResponse)(nil),               // 21: com.digitalasset.canton.admin.participant.v30.ListDarsResponse
+	(*GetDarContentsRequest)(nil),          // 22: com.digitalasset.canton.admin.participant.v30.GetDarContentsRequest
+	(*GetDarContentsResponse)(nil),         // 23: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse
+	(*VetDarRequest)(nil),                  // 24: com.digitalasset.canton.admin.participant.v30.VetDarRequest
+	(*VetDarResponse)(nil),                 // 25: com.digitalasset.canton.admin.participant.v30.VetDarResponse
+	(*UnvetDarRequest)(nil),                // 26: com.digitalasset.canton.admin.participant.v30.UnvetDarRequest
+	(*UnvetDarResponse)(nil),               // 27: com.digitalasset.canton.admin.participant.v30.UnvetDarResponse
+	(*UploadDarRequest_UploadDarData)(nil), // 28: com.digitalasset.canton.admin.participant.v30.UploadDarRequest.UploadDarData
+	(*timestamppb.Timestamp)(nil),          // 29: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),                  // 30: google.protobuf.Empty
 }
 var file_com_digitalasset_canton_admin_participant_v30_package_service_proto_depIdxs = []int32{
-	28, // 0: com.digitalasset.canton.admin.participant.v30.PackageDescription.uploaded_at:type_name -> google.protobuf.Timestamp
-	1,  // 1: com.digitalasset.canton.admin.participant.v30.ListPackagesResponse.package_descriptions:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
-	1,  // 2: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse.description:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
-	4,  // 3: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse.modules:type_name -> com.digitalasset.canton.admin.participant.v30.ModuleDescription
-	17, // 4: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse.dars:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
-	29, // 5: com.digitalasset.canton.admin.participant.v30.RemovePackageResponse.success:type_name -> google.protobuf.Empty
-	27, // 6: com.digitalasset.canton.admin.participant.v30.UploadDarRequest.dars:type_name -> com.digitalasset.canton.admin.participant.v30.UploadDarRequest.UploadDarData
-	17, // 7: com.digitalasset.canton.admin.participant.v30.GetDarResponse.data:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
-	17, // 8: com.digitalasset.canton.admin.participant.v30.ListDarsResponse.dars:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
-	17, // 9: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse.description:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
-	1,  // 10: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse.packages:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
-	0,  // 11: com.digitalasset.canton.admin.participant.v30.PackageService.ListPackages:input_type -> com.digitalasset.canton.admin.participant.v30.ListPackagesRequest
-	3,  // 12: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageContents:input_type -> com.digitalasset.canton.admin.participant.v30.GetPackageContentsRequest
-	6,  // 13: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageReferences:input_type -> com.digitalasset.canton.admin.participant.v30.GetPackageReferencesRequest
-	8,  // 14: com.digitalasset.canton.admin.participant.v30.PackageService.RemovePackage:input_type -> com.digitalasset.canton.admin.participant.v30.RemovePackageRequest
-	10, // 15: com.digitalasset.canton.admin.participant.v30.PackageService.ValidateDar:input_type -> com.digitalasset.canton.admin.participant.v30.ValidateDarRequest
-	12, // 16: com.digitalasset.canton.admin.participant.v30.PackageService.UploadDar:input_type -> com.digitalasset.canton.admin.participant.v30.UploadDarRequest
-	14, // 17: com.digitalasset.canton.admin.participant.v30.PackageService.RemoveDar:input_type -> com.digitalasset.canton.admin.participant.v30.RemoveDarRequest
-	16, // 18: com.digitalasset.canton.admin.participant.v30.PackageService.GetDar:input_type -> com.digitalasset.canton.admin.participant.v30.GetDarRequest
-	19, // 19: com.digitalasset.canton.admin.participant.v30.PackageService.ListDars:input_type -> com.digitalasset.canton.admin.participant.v30.ListDarsRequest
-	21, // 20: com.digitalasset.canton.admin.participant.v30.PackageService.GetDarContents:input_type -> com.digitalasset.canton.admin.participant.v30.GetDarContentsRequest
-	23, // 21: com.digitalasset.canton.admin.participant.v30.PackageService.VetDar:input_type -> com.digitalasset.canton.admin.participant.v30.VetDarRequest
-	25, // 22: com.digitalasset.canton.admin.participant.v30.PackageService.UnvetDar:input_type -> com.digitalasset.canton.admin.participant.v30.UnvetDarRequest
-	2,  // 23: com.digitalasset.canton.admin.participant.v30.PackageService.ListPackages:output_type -> com.digitalasset.canton.admin.participant.v30.ListPackagesResponse
-	5,  // 24: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageContents:output_type -> com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse
-	7,  // 25: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageReferences:output_type -> com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse
-	9,  // 26: com.digitalasset.canton.admin.participant.v30.PackageService.RemovePackage:output_type -> com.digitalasset.canton.admin.participant.v30.RemovePackageResponse
-	11, // 27: com.digitalasset.canton.admin.participant.v30.PackageService.ValidateDar:output_type -> com.digitalasset.canton.admin.participant.v30.ValidateDarResponse
-	13, // 28: com.digitalasset.canton.admin.participant.v30.PackageService.UploadDar:output_type -> com.digitalasset.canton.admin.participant.v30.UploadDarResponse
-	15, // 29: com.digitalasset.canton.admin.participant.v30.PackageService.RemoveDar:output_type -> com.digitalasset.canton.admin.participant.v30.RemoveDarResponse
-	18, // 30: com.digitalasset.canton.admin.participant.v30.PackageService.GetDar:output_type -> com.digitalasset.canton.admin.participant.v30.GetDarResponse
-	20, // 31: com.digitalasset.canton.admin.participant.v30.PackageService.ListDars:output_type -> com.digitalasset.canton.admin.participant.v30.ListDarsResponse
-	22, // 32: com.digitalasset.canton.admin.participant.v30.PackageService.GetDarContents:output_type -> com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse
-	24, // 33: com.digitalasset.canton.admin.participant.v30.PackageService.VetDar:output_type -> com.digitalasset.canton.admin.participant.v30.VetDarResponse
-	26, // 34: com.digitalasset.canton.admin.participant.v30.PackageService.UnvetDar:output_type -> com.digitalasset.canton.admin.participant.v30.UnvetDarResponse
-	23, // [23:35] is the sub-list for method output_type
-	11, // [11:23] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	29, // 0: com.digitalasset.canton.admin.participant.v30.PackageDescription.uploaded_at:type_name -> google.protobuf.Timestamp
+	2,  // 1: com.digitalasset.canton.admin.participant.v30.ListPackagesResponse.package_descriptions:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
+	2,  // 2: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse.description:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
+	5,  // 3: com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse.modules:type_name -> com.digitalasset.canton.admin.participant.v30.ModuleDescription
+	18, // 4: com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse.dars:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
+	30, // 5: com.digitalasset.canton.admin.participant.v30.RemovePackageResponse.success:type_name -> google.protobuf.Empty
+	28, // 6: com.digitalasset.canton.admin.participant.v30.UploadDarRequest.dars:type_name -> com.digitalasset.canton.admin.participant.v30.UploadDarRequest.UploadDarData
+	18, // 7: com.digitalasset.canton.admin.participant.v30.GetDarResponse.data:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
+	18, // 8: com.digitalasset.canton.admin.participant.v30.ListDarsResponse.dars:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
+	18, // 9: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse.description:type_name -> com.digitalasset.canton.admin.participant.v30.DarDescription
+	2,  // 10: com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse.packages:type_name -> com.digitalasset.canton.admin.participant.v30.PackageDescription
+	0,  // 11: com.digitalasset.canton.admin.participant.v30.UnvetDarRequest.unvet_scope:type_name -> com.digitalasset.canton.admin.participant.v30.UnvetDarRequest.UnvetScope
+	1,  // 12: com.digitalasset.canton.admin.participant.v30.PackageService.ListPackages:input_type -> com.digitalasset.canton.admin.participant.v30.ListPackagesRequest
+	4,  // 13: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageContents:input_type -> com.digitalasset.canton.admin.participant.v30.GetPackageContentsRequest
+	7,  // 14: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageReferences:input_type -> com.digitalasset.canton.admin.participant.v30.GetPackageReferencesRequest
+	9,  // 15: com.digitalasset.canton.admin.participant.v30.PackageService.RemovePackage:input_type -> com.digitalasset.canton.admin.participant.v30.RemovePackageRequest
+	11, // 16: com.digitalasset.canton.admin.participant.v30.PackageService.ValidateDar:input_type -> com.digitalasset.canton.admin.participant.v30.ValidateDarRequest
+	13, // 17: com.digitalasset.canton.admin.participant.v30.PackageService.UploadDar:input_type -> com.digitalasset.canton.admin.participant.v30.UploadDarRequest
+	15, // 18: com.digitalasset.canton.admin.participant.v30.PackageService.RemoveDar:input_type -> com.digitalasset.canton.admin.participant.v30.RemoveDarRequest
+	17, // 19: com.digitalasset.canton.admin.participant.v30.PackageService.GetDar:input_type -> com.digitalasset.canton.admin.participant.v30.GetDarRequest
+	20, // 20: com.digitalasset.canton.admin.participant.v30.PackageService.ListDars:input_type -> com.digitalasset.canton.admin.participant.v30.ListDarsRequest
+	22, // 21: com.digitalasset.canton.admin.participant.v30.PackageService.GetDarContents:input_type -> com.digitalasset.canton.admin.participant.v30.GetDarContentsRequest
+	24, // 22: com.digitalasset.canton.admin.participant.v30.PackageService.VetDar:input_type -> com.digitalasset.canton.admin.participant.v30.VetDarRequest
+	26, // 23: com.digitalasset.canton.admin.participant.v30.PackageService.UnvetDar:input_type -> com.digitalasset.canton.admin.participant.v30.UnvetDarRequest
+	3,  // 24: com.digitalasset.canton.admin.participant.v30.PackageService.ListPackages:output_type -> com.digitalasset.canton.admin.participant.v30.ListPackagesResponse
+	6,  // 25: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageContents:output_type -> com.digitalasset.canton.admin.participant.v30.GetPackageContentsResponse
+	8,  // 26: com.digitalasset.canton.admin.participant.v30.PackageService.GetPackageReferences:output_type -> com.digitalasset.canton.admin.participant.v30.GetPackageReferencesResponse
+	10, // 27: com.digitalasset.canton.admin.participant.v30.PackageService.RemovePackage:output_type -> com.digitalasset.canton.admin.participant.v30.RemovePackageResponse
+	12, // 28: com.digitalasset.canton.admin.participant.v30.PackageService.ValidateDar:output_type -> com.digitalasset.canton.admin.participant.v30.ValidateDarResponse
+	14, // 29: com.digitalasset.canton.admin.participant.v30.PackageService.UploadDar:output_type -> com.digitalasset.canton.admin.participant.v30.UploadDarResponse
+	16, // 30: com.digitalasset.canton.admin.participant.v30.PackageService.RemoveDar:output_type -> com.digitalasset.canton.admin.participant.v30.RemoveDarResponse
+	19, // 31: com.digitalasset.canton.admin.participant.v30.PackageService.GetDar:output_type -> com.digitalasset.canton.admin.participant.v30.GetDarResponse
+	21, // 32: com.digitalasset.canton.admin.participant.v30.PackageService.ListDars:output_type -> com.digitalasset.canton.admin.participant.v30.ListDarsResponse
+	23, // 33: com.digitalasset.canton.admin.participant.v30.PackageService.GetDarContents:output_type -> com.digitalasset.canton.admin.participant.v30.GetDarContentsResponse
+	25, // 34: com.digitalasset.canton.admin.participant.v30.PackageService.VetDar:output_type -> com.digitalasset.canton.admin.participant.v30.VetDarResponse
+	27, // 35: com.digitalasset.canton.admin.participant.v30.PackageService.UnvetDar:output_type -> com.digitalasset.canton.admin.participant.v30.UnvetDarResponse
+	24, // [24:36] is the sub-list for method output_type
+	12, // [12:24] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_admin_participant_v30_package_service_proto_init() }
@@ -1646,13 +1713,14 @@ func file_com_digitalasset_canton_admin_participant_v30_package_service_proto_in
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_admin_participant_v30_package_service_proto_rawDesc), len(file_com_digitalasset_canton_admin_participant_v30_package_service_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_com_digitalasset_canton_admin_participant_v30_package_service_proto_goTypes,
 		DependencyIndexes: file_com_digitalasset_canton_admin_participant_v30_package_service_proto_depIdxs,
+		EnumInfos:         file_com_digitalasset_canton_admin_participant_v30_package_service_proto_enumTypes,
 		MessageInfos:      file_com_digitalasset_canton_admin_participant_v30_package_service_proto_msgTypes,
 	}.Build()
 	File_com_digitalasset_canton_admin_participant_v30_package_service_proto = out.File

@@ -9,7 +9,7 @@ from .sequencer_authentication_service_pb2 import SequencerAuthentication
 from .sequencer_authentication_service_pb2_grpc import SequencerAuthenticationServiceStub
 from .sequencer_service_pb2 import AcknowledgeRequest, AcknowledgeResponse, AcknowledgeSignedRequest, AcknowledgeSignedResponse, DownloadTopologyStateForInitHashRequest, DownloadTopologyStateForInitHashResponse, DownloadTopologyStateForInitRequest, DownloadTopologyStateForInitResponse, GetTimeRequest, GetTimeResponse, GetTrafficStateForMemberRequest, GetTrafficStateForMemberResponse, SendAsyncRequest, SendAsyncResponse, SubscriptionRequest, SubscriptionResponse, TrafficControlErrorReason
 from .sequencer_service_pb2_grpc import SequencerServiceStub
-from .sequencer_channel_service_pb2 import ConnectToSequencerChannelRequest, ConnectToSequencerChannelResponse, PingRequest, PingResponse, SequencerChannelConnectedToAllEndpoints, SequencerChannelMetadata, SequencerChannelSessionKey, SequencerChannelSessionKeyAck
+from .sequencer_channel_service_pb2 import ConnectToSequencerChannelRequest, ConnectToSequencerChannelResponse, PingRequest, PingResponse, SequencerChannelConnectedToAllEndpoints, SequencerChannelMetadata, SequencerChannelSessionKey, SequencerChannelSessionKeyAck, SequencerChannelSessionKeyContent
 from .sequencer_channel_service_pb2_grpc import SequencerChannelServiceStub
 
 __all__ = [
@@ -38,6 +38,7 @@ __all__ = [
     "SequencerChannelServiceStub",
     "SequencerChannelSessionKey",
     "SequencerChannelSessionKeyAck",
+    "SequencerChannelSessionKeyContent",
     "SequencerConnect",
     "SequencerConnectServiceStub",
     "SequencerServiceStub",

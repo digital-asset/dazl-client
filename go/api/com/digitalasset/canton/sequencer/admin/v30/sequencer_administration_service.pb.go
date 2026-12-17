@@ -186,9 +186,10 @@ type TrafficControlStateRequest struct {
 	//
 	//	*TrafficControlStateRequest_ExactTimestamp
 	//	*TrafficControlStateRequest_RelativeTimestamp_
-	TimestampSelector isTrafficControlStateRequest_TimestampSelector `protobuf_oneof:"timestamp_selector"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	TimestampSelector        isTrafficControlStateRequest_TimestampSelector `protobuf_oneof:"timestamp_selector"`
+	IncludeOnboardingMembers bool                                           `protobuf:"varint,4,opt,name=include_onboarding_members,json=includeOnboardingMembers,proto3" json:"include_onboarding_members,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *TrafficControlStateRequest) Reset() {
@@ -251,6 +252,13 @@ func (x *TrafficControlStateRequest) GetRelativeTimestamp() TrafficControlStateR
 		}
 	}
 	return TrafficControlStateRequest_RELATIVE_TIMESTAMP_LATEST_SAFE_UNSPECIFIED
+}
+
+func (x *TrafficControlStateRequest) GetIncludeOnboardingMembers() bool {
+	if x != nil {
+		return x.IncludeOnboardingMembers
+	}
+	return false
 }
 
 type isTrafficControlStateRequest_TimestampSelector interface {
@@ -1578,11 +1586,12 @@ const file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_
 	"#GenerateAuthenticationTokenResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\fR\x05token\x129\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xa4\x03\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xe2\x03\n" +
 	"\x1aTrafficControlStateRequest\x12\x18\n" +
 	"\amembers\x18\x01 \x03(\tR\amembers\x12)\n" +
 	"\x0fexact_timestamp\x18\x02 \x01(\x04H\x00R\x0eexactTimestamp\x12\x8a\x01\n" +
-	"\x12relative_timestamp\x18\x03 \x01(\x0e2Y.com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest.RelativeTimestampH\x00R\x11relativeTimestamp\"\x9d\x01\n" +
+	"\x12relative_timestamp\x18\x03 \x01(\x0e2Y.com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest.RelativeTimestampH\x00R\x11relativeTimestamp\x12<\n" +
+	"\x1ainclude_onboarding_members\x18\x04 \x01(\bR\x18includeOnboardingMembers\"\x9d\x01\n" +
 	"\x11RelativeTimestamp\x12.\n" +
 	"*RELATIVE_TIMESTAMP_LATEST_SAFE_UNSPECIFIED\x10\x00\x12-\n" +
 	")RELATIVE_TIMESTAMP_LAST_UPDATE_PER_MEMBER\x10\x01\x12)\n" +
