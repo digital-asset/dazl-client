@@ -404,9 +404,10 @@ func (x *SequencerChannelMetadata) GetReceivingMember() string {
 }
 
 type SequencerChannelConnectedToAllEndpoints struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	MaxRequestSize uint32                 `protobuf:"varint,1,opt,name=max_request_size,json=maxRequestSize,proto3" json:"max_request_size,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *SequencerChannelConnectedToAllEndpoints) Reset() {
@@ -437,6 +438,13 @@ func (x *SequencerChannelConnectedToAllEndpoints) ProtoReflect() protoreflect.Me
 // Deprecated: Use SequencerChannelConnectedToAllEndpoints.ProtoReflect.Descriptor instead.
 func (*SequencerChannelConnectedToAllEndpoints) Descriptor() ([]byte, []int) {
 	return file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SequencerChannelConnectedToAllEndpoints) GetMaxRequestSize() uint32 {
+	if x != nil {
+		return x.MaxRequestSize
+	}
+	return 0
 }
 
 type SequencerChannelSessionKey struct {
@@ -607,8 +615,9 @@ const file_com_digitalasset_canton_sequencer_api_v30_sequencer_channel_service_p
 	"\n" +
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12+\n" +
 	"\x11initiating_member\x18\x02 \x01(\tR\x10initiatingMember\x12)\n" +
-	"\x10receiving_member\x18\x03 \x01(\tR\x0freceivingMember\")\n" +
-	"'SequencerChannelConnectedToAllEndpoints\"\xec\x01\n" +
+	"\x10receiving_member\x18\x03 \x01(\tR\x0freceivingMember\"S\n" +
+	"'SequencerChannelConnectedToAllEndpoints\x12(\n" +
+	"\x10max_request_size\x18\x01 \x01(\rR\x0emaxRequestSize\"\xec\x01\n" +
 	"\x1aSequencerChannelSessionKey\x12k\n" +
 	"\x15encrypted_session_key\x18\x01 \x01(\v27.com.digitalasset.canton.crypto.v30.AsymmetricEncryptedR\x13encryptedSessionKey\x12a\n" +
 	"\x15session_key_signature\x18\x02 \x01(\v2-.com.digitalasset.canton.crypto.v30.SignatureR\x13sessionKeySignature\"\x99\x01\n" +

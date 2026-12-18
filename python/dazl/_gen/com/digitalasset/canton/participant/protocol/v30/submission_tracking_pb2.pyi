@@ -38,26 +38,43 @@ class CommandRejected(_message.Message):
     def __init__(self) -> None: ...
 
 class SubmissionTrackingData(_message.Message):
-    __slots__ = ("transaction",)
+    __slots__ = ("transaction", "reassignment")
     TRANSACTION_FIELD_NUMBER: _ClassVar[int]
+    REASSIGNMENT_FIELD_NUMBER: _ClassVar[int]
     transaction: TransactionSubmissionTrackingData
-    def __init__(self, transaction: _Optional[_Union[TransactionSubmissionTrackingData, _Mapping]] = ...) -> None: ...
+    reassignment: ReassignmentSubmissionTrackingData
+    def __init__(self, transaction: _Optional[_Union[TransactionSubmissionTrackingData, _Mapping]] = ..., reassignment: _Optional[_Union[ReassignmentSubmissionTrackingData, _Mapping]] = ...) -> None: ...
+
+class RejectionCause(_message.Message):
+    __slots__ = ("timeout", "rejection_reason_template")
+    TIMEOUT_FIELD_NUMBER: _ClassVar[int]
+    REJECTION_REASON_TEMPLATE_FIELD_NUMBER: _ClassVar[int]
+    timeout: _empty_pb2.Empty
+    rejection_reason_template: CommandRejected.GrpcRejectionReasonTemplate
+    def __init__(self, timeout: _Optional[_Union[_empty_pb2.Empty, _Mapping]] = ..., rejection_reason_template: _Optional[_Union[CommandRejected.GrpcRejectionReasonTemplate, _Mapping]] = ...) -> None: ...
 
 class TransactionSubmissionTrackingData(_message.Message):
-    __slots__ = ("completion_info", "rejection_cause", "physical_synchronizer_id", "transaction_hash")
-    class RejectionCause(_message.Message):
-        __slots__ = ("timeout", "rejection_reason_template")
-        TIMEOUT_FIELD_NUMBER: _ClassVar[int]
-        REJECTION_REASON_TEMPLATE_FIELD_NUMBER: _ClassVar[int]
-        timeout: _empty_pb2.Empty
-        rejection_reason_template: CommandRejected.GrpcRejectionReasonTemplate
-        def __init__(self, timeout: _Optional[_Union[_empty_pb2.Empty, _Mapping]] = ..., rejection_reason_template: _Optional[_Union[CommandRejected.GrpcRejectionReasonTemplate, _Mapping]] = ...) -> None: ...
+    __slots__ = ("completion_info", "rejection_cause", "physical_synchronizer_id", "transaction_hash", "max_sequencing_time")
     COMPLETION_INFO_FIELD_NUMBER: _ClassVar[int]
     REJECTION_CAUSE_FIELD_NUMBER: _ClassVar[int]
     PHYSICAL_SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
     TRANSACTION_HASH_FIELD_NUMBER: _ClassVar[int]
+    MAX_SEQUENCING_TIME_FIELD_NUMBER: _ClassVar[int]
     completion_info: CompletionInfo
-    rejection_cause: TransactionSubmissionTrackingData.RejectionCause
+    rejection_cause: RejectionCause
     physical_synchronizer_id: str
     transaction_hash: bytes
-    def __init__(self, completion_info: _Optional[_Union[CompletionInfo, _Mapping]] = ..., rejection_cause: _Optional[_Union[TransactionSubmissionTrackingData.RejectionCause, _Mapping]] = ..., physical_synchronizer_id: _Optional[str] = ..., transaction_hash: _Optional[bytes] = ...) -> None: ...
+    max_sequencing_time: int
+    def __init__(self, completion_info: _Optional[_Union[CompletionInfo, _Mapping]] = ..., rejection_cause: _Optional[_Union[RejectionCause, _Mapping]] = ..., physical_synchronizer_id: _Optional[str] = ..., transaction_hash: _Optional[bytes] = ..., max_sequencing_time: _Optional[int] = ...) -> None: ...
+
+class ReassignmentSubmissionTrackingData(_message.Message):
+    __slots__ = ("completion_info", "rejection_cause", "physical_synchronizer_id", "max_sequencing_time")
+    COMPLETION_INFO_FIELD_NUMBER: _ClassVar[int]
+    REJECTION_CAUSE_FIELD_NUMBER: _ClassVar[int]
+    PHYSICAL_SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    MAX_SEQUENCING_TIME_FIELD_NUMBER: _ClassVar[int]
+    completion_info: CompletionInfo
+    rejection_cause: RejectionCause
+    physical_synchronizer_id: str
+    max_sequencing_time: int
+    def __init__(self, completion_info: _Optional[_Union[CompletionInfo, _Mapping]] = ..., rejection_cause: _Optional[_Union[RejectionCause, _Mapping]] = ..., physical_synchronizer_id: _Optional[str] = ..., max_sequencing_time: _Optional[int] = ...) -> None: ...

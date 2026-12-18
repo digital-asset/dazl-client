@@ -28,10 +28,11 @@ _sym_db = _symbol_database.Default()
 
 from . import object_meta_pb2 as com_dot_daml_dot_ledger_dot_api_dot_v2_dot_admin_dot_object__meta__pb2
 from .. import crypto_pb2 as com_dot_daml_dot_ledger_dot_api_dot_v2_dot_crypto__pb2
+from .. import size_config_options_pb2 as com_dot_daml_dot_ledger_dot_api_dot_v2_dot_size__config__options__pb2
 from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mask__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n;com/daml/ledger/api/v2/admin/party_management_service.proto\x12\x1c\x63om.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1a google/protobuf/field_mask.proto\"\x19\n\x17GetParticipantIdRequest\"A\n\x18GetParticipantIdResponse\x12%\n\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\"_\n\x11GetPartiesRequest\x12\x18\n\x07parties\x18\x01 \x03(\tR\x07parties\x12\x30\n\x14identity_provider_id\x18\x02 \x01(\tR\x12identityProviderId\"e\n\x12GetPartiesResponse\x12O\n\rparty_details\x18\x01 \x03(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xaa\x01\n\x17ListKnownPartiesRequest\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x05R\x08pageSize\x12\x30\n\x14identity_provider_id\x18\x01 \x01(\tR\x12identityProviderId\x12!\n\x0c\x66ilter_party\x18\x04 \x01(\tR\x0b\x66ilterParty\"\x93\x01\n\x18ListKnownPartiesResponse\x12O\n\rparty_details\x18\x01 \x03(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x85\x02\n\x14\x41llocatePartyRequest\x12\"\n\rparty_id_hint\x18\x01 \x01(\tR\x0bpartyIdHint\x12O\n\x0elocal_metadata\x18\x03 \x01(\x0b\x32(.com.daml.ledger.api.v2.admin.ObjectMetaR\rlocalMetadata\x12\x30\n\x14identity_provider_id\x18\x04 \x01(\tR\x12identityProviderId\x12\'\n\x0fsynchronizer_id\x18\x05 \x01(\tR\x0esynchronizerId\x12\x17\n\x07user_id\x18\x06 \x01(\tR\x06userIdJ\x04\x08\x02\x10\x03\"h\n\x15\x41llocatePartyResponse\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xb3\x04\n\x1c\x41llocateExternalPartyRequest\x12\"\n\x0csynchronizer\x18\x01 \x01(\tR\x0csynchronizer\x12\x85\x01\n\x17onboarding_transactions\x18\x02 \x03(\x0b\x32L.com.daml.ledger.api.v2.admin.AllocateExternalPartyRequest.SignedTransactionR\x16onboardingTransactions\x12U\n\x15multi_hash_signatures\x18\x03 \x03(\x0b\x32!.com.daml.ledger.api.v2.SignatureR\x13multiHashSignatures\x12\x30\n\x14identity_provider_id\x18\x04 \x01(\tR\x12identityProviderId\x12\x33\n\x13wait_for_allocation\x18\x05 \x01(\x08H\x00R\x11waitForAllocation\x88\x01\x01\x12\x17\n\x07user_id\x18\x06 \x01(\tR\x06userId\x1ax\n\x11SignedTransaction\x12 \n\x0btransaction\x18\x01 \x01(\x0cR\x0btransaction\x12\x41\n\nsignatures\x18\x02 \x03(\x0b\x32!.com.daml.ledger.api.v2.SignatureR\nsignaturesB\x16\n\x14_wait_for_allocation\":\n\x1d\x41llocateExternalPartyResponse\x12\x19\n\x08party_id\x18\x01 \x01(\tR\x07partyId\"\xa9\x01\n\x19UpdatePartyDetailsRequest\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\x12;\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskR\nupdateMask\"m\n\x1aUpdatePartyDetailsResponse\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xc2\x01\n\x0cPartyDetails\x12\x14\n\x05party\x18\x01 \x01(\tR\x05party\x12\x19\n\x08is_local\x18\x03 \x01(\x08R\x07isLocal\x12O\n\x0elocal_metadata\x18\x04 \x01(\x0b\x32(.com.daml.ledger.api.v2.admin.ObjectMetaR\rlocalMetadata\x12\x30\n\x14identity_provider_id\x18\x05 \x01(\tR\x12identityProviderId\"\xba\x01\n$UpdatePartyIdentityProviderIdRequest\x12\x14\n\x05party\x18\x01 \x01(\tR\x05party\x12=\n\x1bsource_identity_provider_id\x18\x02 \x01(\tR\x18sourceIdentityProviderId\x12=\n\x1btarget_identity_provider_id\x18\x03 \x01(\tR\x18targetIdentityProviderId\"\'\n%UpdatePartyIdentityProviderIdResponse\"\x84\x04\n$GenerateExternalPartyTopologyRequest\x12\"\n\x0csynchronizer\x18\x01 \x01(\tR\x0csynchronizer\x12\x1d\n\nparty_hint\x18\x02 \x01(\tR\tpartyHint\x12G\n\npublic_key\x18\x03 \x01(\x0b\x32(.com.daml.ledger.api.v2.SigningPublicKeyR\tpublicKey\x12K\n\"local_participant_observation_only\x18\x04 \x01(\x08R\x1flocalParticipantObservationOnly\x12I\n!other_confirming_participant_uids\x18\x05 \x03(\tR\x1eotherConfirmingParticipantUids\x12\x35\n\x16\x63onfirmation_threshold\x18\x06 \x01(\rR\x15\x63onfirmationThreshold\x12<\n\x1aobserving_participant_uids\x18\x07 \x03(\tR\x18observingParticipantUids\x12.\n\x10protocol_version\x18\x08 \x01(\rH\x00R\x0fprotocolVersion\x88\x01\x01\x42\x13\n\x11_protocol_version\"\xcc\x01\n%GenerateExternalPartyTopologyResponse\x12\x19\n\x08party_id\x18\x01 \x01(\tR\x07partyId\x12\x34\n\x16public_key_fingerprint\x18\x02 \x01(\tR\x14publicKeyFingerprint\x12\x33\n\x15topology_transactions\x18\x03 \x03(\x0cR\x14topologyTransactions\x12\x1d\n\nmulti_hash\x18\x04 \x01(\x0cR\tmultiHash2\xfe\x08\n\x16PartyManagementService\x12\x81\x01\n\x10GetParticipantId\x12\x35.com.daml.ledger.api.v2.admin.GetParticipantIdRequest\x1a\x36.com.daml.ledger.api.v2.admin.GetParticipantIdResponse\x12o\n\nGetParties\x12/.com.daml.ledger.api.v2.admin.GetPartiesRequest\x1a\x30.com.daml.ledger.api.v2.admin.GetPartiesResponse\x12\x81\x01\n\x10ListKnownParties\x12\x35.com.daml.ledger.api.v2.admin.ListKnownPartiesRequest\x1a\x36.com.daml.ledger.api.v2.admin.ListKnownPartiesResponse\x12x\n\rAllocateParty\x12\x32.com.daml.ledger.api.v2.admin.AllocatePartyRequest\x1a\x33.com.daml.ledger.api.v2.admin.AllocatePartyResponse\x12\x90\x01\n\x15\x41llocateExternalParty\x12:.com.daml.ledger.api.v2.admin.AllocateExternalPartyRequest\x1a;.com.daml.ledger.api.v2.admin.AllocateExternalPartyResponse\x12\x87\x01\n\x12UpdatePartyDetails\x12\x37.com.daml.ledger.api.v2.admin.UpdatePartyDetailsRequest\x1a\x38.com.daml.ledger.api.v2.admin.UpdatePartyDetailsResponse\x12\xa8\x01\n\x1dUpdatePartyIdentityProviderId\x12\x42.com.daml.ledger.api.v2.admin.UpdatePartyIdentityProviderIdRequest\x1a\x43.com.daml.ledger.api.v2.admin.UpdatePartyIdentityProviderIdResponse\x12\xa8\x01\n\x1dGenerateExternalPartyTopology\x12\x42.com.daml.ledger.api.v2.admin.GenerateExternalPartyTopologyRequest\x1a\x43.com.daml.ledger.api.v2.admin.GenerateExternalPartyTopologyResponseB\xac\x01\n\x1c\x63om.daml.ledger.api.v2.adminB PartyManagementServiceOuterClassZKgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2/admin\xaa\x02\x1c\x43om.Daml.Ledger.Api.V2.Adminb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n;com/daml/ledger/api/v2/admin/party_management_service.proto\x12\x1c\x63om.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1a\x30\x63om/daml/ledger/api/v2/size_config_options.proto\x1a google/protobuf/field_mask.proto\"\x19\n\x17GetParticipantIdRequest\"A\n\x18GetParticipantIdResponse\x12%\n\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\"_\n\x11GetPartiesRequest\x12\x18\n\x07parties\x18\x01 \x03(\tR\x07parties\x12\x30\n\x14identity_provider_id\x18\x02 \x01(\tR\x12identityProviderId\"e\n\x12GetPartiesResponse\x12O\n\rparty_details\x18\x01 \x03(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xaa\x01\n\x17ListKnownPartiesRequest\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x05R\x08pageSize\x12\x30\n\x14identity_provider_id\x18\x01 \x01(\tR\x12identityProviderId\x12!\n\x0c\x66ilter_party\x18\x04 \x01(\tR\x0b\x66ilterParty\"\x93\x01\n\x18ListKnownPartiesResponse\x12O\n\rparty_details\x18\x01 \x03(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x85\x02\n\x14\x41llocatePartyRequest\x12\"\n\rparty_id_hint\x18\x01 \x01(\tR\x0bpartyIdHint\x12O\n\x0elocal_metadata\x18\x03 \x01(\x0b\x32(.com.daml.ledger.api.v2.admin.ObjectMetaR\rlocalMetadata\x12\x30\n\x14identity_provider_id\x18\x04 \x01(\tR\x12identityProviderId\x12\'\n\x0fsynchronizer_id\x18\x05 \x01(\tR\x0esynchronizerId\x12\x17\n\x07user_id\x18\x06 \x01(\tR\x06userIdJ\x04\x08\x02\x10\x03\"h\n\x15\x41llocatePartyResponse\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xb3\x04\n\x1c\x41llocateExternalPartyRequest\x12\"\n\x0csynchronizer\x18\x01 \x01(\tR\x0csynchronizer\x12\x85\x01\n\x17onboarding_transactions\x18\x02 \x03(\x0b\x32L.com.daml.ledger.api.v2.admin.AllocateExternalPartyRequest.SignedTransactionR\x16onboardingTransactions\x12U\n\x15multi_hash_signatures\x18\x03 \x03(\x0b\x32!.com.daml.ledger.api.v2.SignatureR\x13multiHashSignatures\x12\x30\n\x14identity_provider_id\x18\x04 \x01(\tR\x12identityProviderId\x12\x33\n\x13wait_for_allocation\x18\x05 \x01(\x08H\x00R\x11waitForAllocation\x88\x01\x01\x12\x17\n\x07user_id\x18\x06 \x01(\tR\x06userId\x1ax\n\x11SignedTransaction\x12 \n\x0btransaction\x18\x01 \x01(\x0cR\x0btransaction\x12\x41\n\nsignatures\x18\x02 \x03(\x0b\x32!.com.daml.ledger.api.v2.SignatureR\nsignaturesB\x16\n\x14_wait_for_allocation\":\n\x1d\x41llocateExternalPartyResponse\x12\x19\n\x08party_id\x18\x01 \x01(\tR\x07partyId\"\xaf\x01\n\x19UpdatePartyDetailsRequest\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\x12\x41\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x04\xc0\xf3\x18\x01R\nupdateMask\"m\n\x1aUpdatePartyDetailsResponse\x12O\n\rparty_details\x18\x01 \x01(\x0b\x32*.com.daml.ledger.api.v2.admin.PartyDetailsR\x0cpartyDetails\"\xc2\x01\n\x0cPartyDetails\x12\x14\n\x05party\x18\x01 \x01(\tR\x05party\x12\x19\n\x08is_local\x18\x03 \x01(\x08R\x07isLocal\x12O\n\x0elocal_metadata\x18\x04 \x01(\x0b\x32(.com.daml.ledger.api.v2.admin.ObjectMetaR\rlocalMetadata\x12\x30\n\x14identity_provider_id\x18\x05 \x01(\tR\x12identityProviderId\"\xba\x01\n$UpdatePartyIdentityProviderIdRequest\x12\x14\n\x05party\x18\x01 \x01(\tR\x05party\x12=\n\x1bsource_identity_provider_id\x18\x02 \x01(\tR\x18sourceIdentityProviderId\x12=\n\x1btarget_identity_provider_id\x18\x03 \x01(\tR\x18targetIdentityProviderId\"\'\n%UpdatePartyIdentityProviderIdResponse\"\x84\x04\n$GenerateExternalPartyTopologyRequest\x12\"\n\x0csynchronizer\x18\x01 \x01(\tR\x0csynchronizer\x12\x1d\n\nparty_hint\x18\x02 \x01(\tR\tpartyHint\x12G\n\npublic_key\x18\x03 \x01(\x0b\x32(.com.daml.ledger.api.v2.SigningPublicKeyR\tpublicKey\x12K\n\"local_participant_observation_only\x18\x04 \x01(\x08R\x1flocalParticipantObservationOnly\x12I\n!other_confirming_participant_uids\x18\x05 \x03(\tR\x1eotherConfirmingParticipantUids\x12\x35\n\x16\x63onfirmation_threshold\x18\x06 \x01(\rR\x15\x63onfirmationThreshold\x12<\n\x1aobserving_participant_uids\x18\x07 \x03(\tR\x18observingParticipantUids\x12.\n\x10protocol_version\x18\x08 \x01(\rH\x00R\x0fprotocolVersion\x88\x01\x01\x42\x13\n\x11_protocol_version\"\xcc\x01\n%GenerateExternalPartyTopologyResponse\x12\x19\n\x08party_id\x18\x01 \x01(\tR\x07partyId\x12\x34\n\x16public_key_fingerprint\x18\x02 \x01(\tR\x14publicKeyFingerprint\x12\x33\n\x15topology_transactions\x18\x03 \x03(\x0cR\x14topologyTransactions\x12\x1d\n\nmulti_hash\x18\x04 \x01(\x0cR\tmultiHash2\xfe\x08\n\x16PartyManagementService\x12\x81\x01\n\x10GetParticipantId\x12\x35.com.daml.ledger.api.v2.admin.GetParticipantIdRequest\x1a\x36.com.daml.ledger.api.v2.admin.GetParticipantIdResponse\x12o\n\nGetParties\x12/.com.daml.ledger.api.v2.admin.GetPartiesRequest\x1a\x30.com.daml.ledger.api.v2.admin.GetPartiesResponse\x12\x81\x01\n\x10ListKnownParties\x12\x35.com.daml.ledger.api.v2.admin.ListKnownPartiesRequest\x1a\x36.com.daml.ledger.api.v2.admin.ListKnownPartiesResponse\x12x\n\rAllocateParty\x12\x32.com.daml.ledger.api.v2.admin.AllocatePartyRequest\x1a\x33.com.daml.ledger.api.v2.admin.AllocatePartyResponse\x12\x90\x01\n\x15\x41llocateExternalParty\x12:.com.daml.ledger.api.v2.admin.AllocateExternalPartyRequest\x1a;.com.daml.ledger.api.v2.admin.AllocateExternalPartyResponse\x12\x87\x01\n\x12UpdatePartyDetails\x12\x37.com.daml.ledger.api.v2.admin.UpdatePartyDetailsRequest\x1a\x38.com.daml.ledger.api.v2.admin.UpdatePartyDetailsResponse\x12\xa8\x01\n\x1dUpdatePartyIdentityProviderId\x12\x42.com.daml.ledger.api.v2.admin.UpdatePartyIdentityProviderIdRequest\x1a\x43.com.daml.ledger.api.v2.admin.UpdatePartyIdentityProviderIdResponse\x12\xa8\x01\n\x1dGenerateExternalPartyTopology\x12\x42.com.daml.ledger.api.v2.admin.GenerateExternalPartyTopologyRequest\x1a\x43.com.daml.ledger.api.v2.admin.GenerateExternalPartyTopologyResponseB\xac\x01\n\x1c\x63om.daml.ledger.api.v2.adminB PartyManagementServiceOuterClassZKgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2/admin\xaa\x02\x1c\x43om.Daml.Ledger.Api.V2.Adminb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -39,42 +40,44 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'com.daml.ledger.api.v2.admi
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\034com.daml.ledger.api.v2.adminB PartyManagementServiceOuterClassZKgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2/admin\252\002\034Com.Daml.Ledger.Api.V2.Admin'
-  _globals['_GETPARTICIPANTIDREQUEST']._serialized_start=212
-  _globals['_GETPARTICIPANTIDREQUEST']._serialized_end=237
-  _globals['_GETPARTICIPANTIDRESPONSE']._serialized_start=239
-  _globals['_GETPARTICIPANTIDRESPONSE']._serialized_end=304
-  _globals['_GETPARTIESREQUEST']._serialized_start=306
-  _globals['_GETPARTIESREQUEST']._serialized_end=401
-  _globals['_GETPARTIESRESPONSE']._serialized_start=403
-  _globals['_GETPARTIESRESPONSE']._serialized_end=504
-  _globals['_LISTKNOWNPARTIESREQUEST']._serialized_start=507
-  _globals['_LISTKNOWNPARTIESREQUEST']._serialized_end=677
-  _globals['_LISTKNOWNPARTIESRESPONSE']._serialized_start=680
-  _globals['_LISTKNOWNPARTIESRESPONSE']._serialized_end=827
-  _globals['_ALLOCATEPARTYREQUEST']._serialized_start=830
-  _globals['_ALLOCATEPARTYREQUEST']._serialized_end=1091
-  _globals['_ALLOCATEPARTYRESPONSE']._serialized_start=1093
-  _globals['_ALLOCATEPARTYRESPONSE']._serialized_end=1197
-  _globals['_ALLOCATEEXTERNALPARTYREQUEST']._serialized_start=1200
-  _globals['_ALLOCATEEXTERNALPARTYREQUEST']._serialized_end=1763
-  _globals['_ALLOCATEEXTERNALPARTYREQUEST_SIGNEDTRANSACTION']._serialized_start=1619
-  _globals['_ALLOCATEEXTERNALPARTYREQUEST_SIGNEDTRANSACTION']._serialized_end=1739
-  _globals['_ALLOCATEEXTERNALPARTYRESPONSE']._serialized_start=1765
-  _globals['_ALLOCATEEXTERNALPARTYRESPONSE']._serialized_end=1823
-  _globals['_UPDATEPARTYDETAILSREQUEST']._serialized_start=1826
-  _globals['_UPDATEPARTYDETAILSREQUEST']._serialized_end=1995
-  _globals['_UPDATEPARTYDETAILSRESPONSE']._serialized_start=1997
-  _globals['_UPDATEPARTYDETAILSRESPONSE']._serialized_end=2106
-  _globals['_PARTYDETAILS']._serialized_start=2109
-  _globals['_PARTYDETAILS']._serialized_end=2303
-  _globals['_UPDATEPARTYIDENTITYPROVIDERIDREQUEST']._serialized_start=2306
-  _globals['_UPDATEPARTYIDENTITYPROVIDERIDREQUEST']._serialized_end=2492
-  _globals['_UPDATEPARTYIDENTITYPROVIDERIDRESPONSE']._serialized_start=2494
-  _globals['_UPDATEPARTYIDENTITYPROVIDERIDRESPONSE']._serialized_end=2533
-  _globals['_GENERATEEXTERNALPARTYTOPOLOGYREQUEST']._serialized_start=2536
-  _globals['_GENERATEEXTERNALPARTYTOPOLOGYREQUEST']._serialized_end=3052
-  _globals['_GENERATEEXTERNALPARTYTOPOLOGYRESPONSE']._serialized_start=3055
-  _globals['_GENERATEEXTERNALPARTYTOPOLOGYRESPONSE']._serialized_end=3259
-  _globals['_PARTYMANAGEMENTSERVICE']._serialized_start=3262
-  _globals['_PARTYMANAGEMENTSERVICE']._serialized_end=4412
+  _globals['_UPDATEPARTYDETAILSREQUEST'].fields_by_name['update_mask']._loaded_options = None
+  _globals['_UPDATEPARTYDETAILSREQUEST'].fields_by_name['update_mask']._serialized_options = b'\300\363\030\001'
+  _globals['_GETPARTICIPANTIDREQUEST']._serialized_start=262
+  _globals['_GETPARTICIPANTIDREQUEST']._serialized_end=287
+  _globals['_GETPARTICIPANTIDRESPONSE']._serialized_start=289
+  _globals['_GETPARTICIPANTIDRESPONSE']._serialized_end=354
+  _globals['_GETPARTIESREQUEST']._serialized_start=356
+  _globals['_GETPARTIESREQUEST']._serialized_end=451
+  _globals['_GETPARTIESRESPONSE']._serialized_start=453
+  _globals['_GETPARTIESRESPONSE']._serialized_end=554
+  _globals['_LISTKNOWNPARTIESREQUEST']._serialized_start=557
+  _globals['_LISTKNOWNPARTIESREQUEST']._serialized_end=727
+  _globals['_LISTKNOWNPARTIESRESPONSE']._serialized_start=730
+  _globals['_LISTKNOWNPARTIESRESPONSE']._serialized_end=877
+  _globals['_ALLOCATEPARTYREQUEST']._serialized_start=880
+  _globals['_ALLOCATEPARTYREQUEST']._serialized_end=1141
+  _globals['_ALLOCATEPARTYRESPONSE']._serialized_start=1143
+  _globals['_ALLOCATEPARTYRESPONSE']._serialized_end=1247
+  _globals['_ALLOCATEEXTERNALPARTYREQUEST']._serialized_start=1250
+  _globals['_ALLOCATEEXTERNALPARTYREQUEST']._serialized_end=1813
+  _globals['_ALLOCATEEXTERNALPARTYREQUEST_SIGNEDTRANSACTION']._serialized_start=1669
+  _globals['_ALLOCATEEXTERNALPARTYREQUEST_SIGNEDTRANSACTION']._serialized_end=1789
+  _globals['_ALLOCATEEXTERNALPARTYRESPONSE']._serialized_start=1815
+  _globals['_ALLOCATEEXTERNALPARTYRESPONSE']._serialized_end=1873
+  _globals['_UPDATEPARTYDETAILSREQUEST']._serialized_start=1876
+  _globals['_UPDATEPARTYDETAILSREQUEST']._serialized_end=2051
+  _globals['_UPDATEPARTYDETAILSRESPONSE']._serialized_start=2053
+  _globals['_UPDATEPARTYDETAILSRESPONSE']._serialized_end=2162
+  _globals['_PARTYDETAILS']._serialized_start=2165
+  _globals['_PARTYDETAILS']._serialized_end=2359
+  _globals['_UPDATEPARTYIDENTITYPROVIDERIDREQUEST']._serialized_start=2362
+  _globals['_UPDATEPARTYIDENTITYPROVIDERIDREQUEST']._serialized_end=2548
+  _globals['_UPDATEPARTYIDENTITYPROVIDERIDRESPONSE']._serialized_start=2550
+  _globals['_UPDATEPARTYIDENTITYPROVIDERIDRESPONSE']._serialized_end=2589
+  _globals['_GENERATEEXTERNALPARTYTOPOLOGYREQUEST']._serialized_start=2592
+  _globals['_GENERATEEXTERNALPARTYTOPOLOGYREQUEST']._serialized_end=3108
+  _globals['_GENERATEEXTERNALPARTYTOPOLOGYRESPONSE']._serialized_start=3111
+  _globals['_GENERATEEXTERNALPARTYTOPOLOGYRESPONSE']._serialized_end=3315
+  _globals['_PARTYMANAGEMENTSERVICE']._serialized_start=3318
+  _globals['_PARTYMANAGEMENTSERVICE']._serialized_end=4468
 # @@protoc_insertion_point(module_scope)

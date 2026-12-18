@@ -314,11 +314,303 @@ func (x *ActiveContract) GetReassignmentCounter() int64 {
 	return 0
 }
 
+type ReassignmentSubmitterMetadata struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Submitter                string                 `protobuf:"bytes,1,opt,name=submitter,proto3" json:"submitter,omitempty"`
+	SubmittingParticipantUid string                 `protobuf:"bytes,2,opt,name=submitting_participant_uid,json=submittingParticipantUid,proto3" json:"submitting_participant_uid,omitempty"`
+	CommandId                string                 `protobuf:"bytes,3,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	SubmissionId             string                 `protobuf:"bytes,4,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
+	UserId                   string                 `protobuf:"bytes,5,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	WorkflowId               string                 `protobuf:"bytes,6,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
+	MaxSequencingTime        *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=max_sequencing_time,json=maxSequencingTime,proto3" json:"max_sequencing_time,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ReassignmentSubmitterMetadata) Reset() {
+	*x = ReassignmentSubmitterMetadata{}
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReassignmentSubmitterMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReassignmentSubmitterMetadata) ProtoMessage() {}
+
+func (x *ReassignmentSubmitterMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReassignmentSubmitterMetadata.ProtoReflect.Descriptor instead.
+func (*ReassignmentSubmitterMetadata) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ReassignmentSubmitterMetadata) GetSubmitter() string {
+	if x != nil {
+		return x.Submitter
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetSubmittingParticipantUid() string {
+	if x != nil {
+		return x.SubmittingParticipantUid
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetSubmissionId() string {
+	if x != nil {
+		return x.SubmissionId
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetWorkflowId() string {
+	if x != nil {
+		return x.WorkflowId
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmitterMetadata) GetMaxSequencingTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.MaxSequencingTime
+	}
+	return nil
+}
+
+type UnassignmentCommonData struct {
+	state                        protoimpl.MessageState         `protogen:"open.v1"`
+	Salt                         *v30.Salt                      `protobuf:"bytes,1,opt,name=salt,proto3" json:"salt,omitempty"`
+	SourcePhysicalSynchronizerId string                         `protobuf:"bytes,2,opt,name=source_physical_synchronizer_id,json=sourcePhysicalSynchronizerId,proto3" json:"source_physical_synchronizer_id,omitempty"`
+	Stakeholders                 *v301.Stakeholders             `protobuf:"bytes,3,opt,name=stakeholders,proto3" json:"stakeholders,omitempty"`
+	ReassigningParticipantUids   []string                       `protobuf:"bytes,4,rep,name=reassigning_participant_uids,json=reassigningParticipantUids,proto3" json:"reassigning_participant_uids,omitempty"`
+	Uuid                         string                         `protobuf:"bytes,5,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	SourceMediatorGroup          int32                          `protobuf:"varint,6,opt,name=source_mediator_group,json=sourceMediatorGroup,proto3" json:"source_mediator_group,omitempty"`
+	SubmitterMetadata            *ReassignmentSubmitterMetadata `protobuf:"bytes,7,opt,name=submitter_metadata,json=submitterMetadata,proto3" json:"submitter_metadata,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *UnassignmentCommonData) Reset() {
+	*x = UnassignmentCommonData{}
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnassignmentCommonData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnassignmentCommonData) ProtoMessage() {}
+
+func (x *UnassignmentCommonData) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnassignmentCommonData.ProtoReflect.Descriptor instead.
+func (*UnassignmentCommonData) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UnassignmentCommonData) GetSalt() *v30.Salt {
+	if x != nil {
+		return x.Salt
+	}
+	return nil
+}
+
+func (x *UnassignmentCommonData) GetSourcePhysicalSynchronizerId() string {
+	if x != nil {
+		return x.SourcePhysicalSynchronizerId
+	}
+	return ""
+}
+
+func (x *UnassignmentCommonData) GetStakeholders() *v301.Stakeholders {
+	if x != nil {
+		return x.Stakeholders
+	}
+	return nil
+}
+
+func (x *UnassignmentCommonData) GetReassigningParticipantUids() []string {
+	if x != nil {
+		return x.ReassigningParticipantUids
+	}
+	return nil
+}
+
+func (x *UnassignmentCommonData) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+func (x *UnassignmentCommonData) GetSourceMediatorGroup() int32 {
+	if x != nil {
+		return x.SourceMediatorGroup
+	}
+	return 0
+}
+
+func (x *UnassignmentCommonData) GetSubmitterMetadata() *ReassignmentSubmitterMetadata {
+	if x != nil {
+		return x.SubmitterMetadata
+	}
+	return nil
+}
+
+type AssignmentCommonData struct {
+	state                        protoimpl.MessageState         `protogen:"open.v1"`
+	Salt                         *v30.Salt                      `protobuf:"bytes,1,opt,name=salt,proto3" json:"salt,omitempty"`
+	SourcePhysicalSynchronizerId string                         `protobuf:"bytes,8,opt,name=source_physical_synchronizer_id,json=sourcePhysicalSynchronizerId,proto3" json:"source_physical_synchronizer_id,omitempty"`
+	TargetPhysicalSynchronizerId string                         `protobuf:"bytes,2,opt,name=target_physical_synchronizer_id,json=targetPhysicalSynchronizerId,proto3" json:"target_physical_synchronizer_id,omitempty"`
+	UnassignmentTs               *timestamppb.Timestamp         `protobuf:"bytes,9,opt,name=unassignment_ts,json=unassignmentTs,proto3" json:"unassignment_ts,omitempty"`
+	Stakeholders                 *v301.Stakeholders             `protobuf:"bytes,3,opt,name=stakeholders,proto3" json:"stakeholders,omitempty"`
+	Uuid                         string                         `protobuf:"bytes,4,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	TargetMediatorGroup          int32                          `protobuf:"varint,5,opt,name=target_mediator_group,json=targetMediatorGroup,proto3" json:"target_mediator_group,omitempty"`
+	SubmitterMetadata            *ReassignmentSubmitterMetadata `protobuf:"bytes,6,opt,name=submitter_metadata,json=submitterMetadata,proto3" json:"submitter_metadata,omitempty"`
+	ReassigningParticipantUids   []string                       `protobuf:"bytes,7,rep,name=reassigning_participant_uids,json=reassigningParticipantUids,proto3" json:"reassigning_participant_uids,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *AssignmentCommonData) Reset() {
+	*x = AssignmentCommonData{}
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AssignmentCommonData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AssignmentCommonData) ProtoMessage() {}
+
+func (x *AssignmentCommonData) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AssignmentCommonData.ProtoReflect.Descriptor instead.
+func (*AssignmentCommonData) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AssignmentCommonData) GetSalt() *v30.Salt {
+	if x != nil {
+		return x.Salt
+	}
+	return nil
+}
+
+func (x *AssignmentCommonData) GetSourcePhysicalSynchronizerId() string {
+	if x != nil {
+		return x.SourcePhysicalSynchronizerId
+	}
+	return ""
+}
+
+func (x *AssignmentCommonData) GetTargetPhysicalSynchronizerId() string {
+	if x != nil {
+		return x.TargetPhysicalSynchronizerId
+	}
+	return ""
+}
+
+func (x *AssignmentCommonData) GetUnassignmentTs() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UnassignmentTs
+	}
+	return nil
+}
+
+func (x *AssignmentCommonData) GetStakeholders() *v301.Stakeholders {
+	if x != nil {
+		return x.Stakeholders
+	}
+	return nil
+}
+
+func (x *AssignmentCommonData) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+func (x *AssignmentCommonData) GetTargetMediatorGroup() int32 {
+	if x != nil {
+		return x.TargetMediatorGroup
+	}
+	return 0
+}
+
+func (x *AssignmentCommonData) GetSubmitterMetadata() *ReassignmentSubmitterMetadata {
+	if x != nil {
+		return x.SubmitterMetadata
+	}
+	return nil
+}
+
+func (x *AssignmentCommonData) GetReassigningParticipantUids() []string {
+	if x != nil {
+		return x.ReassigningParticipantUids
+	}
+	return nil
+}
+
 var File_com_digitalasset_canton_protocol_v31_participant_reassignment_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDesc = "" +
 	"\n" +
-	"Ccom/digitalasset/canton/protocol/v31/participant_reassignment.proto\x12$com.digitalasset.canton.protocol.v31\x1a/com/digitalasset/canton/crypto/v30/crypto.proto\x1aCcom/digitalasset/canton/protocol/v30/participant_reassignment.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x96\x02\n" +
+	"Ccom/digitalasset/canton/protocol/v31/participant_reassignment.proto\x12$com.digitalasset.canton.protocol.v31\x1a/com/digitalasset/canton/crypto/v30/crypto.proto\x1a8com/digitalasset/canton/protocol/v30/common_stable.proto\x1aCcom/digitalasset/canton/protocol/v30/participant_reassignment.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x96\x02\n" +
 	"\x10UnassignmentView\x12<\n" +
 	"\x04salt\x18\x01 \x01(\v2(.com.digitalasset.canton.crypto.v30.SaltR\x04salt\x12E\n" +
 	"\x1ftarget_physical_synchronizer_id\x18\x02 \x01(\tR\x1ctargetPhysicalSynchronizerId\x12)\n" +
@@ -340,7 +632,35 @@ const file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_r
 	"\bcontract\x18\x01 \x01(\fR\bcontract\x12?\n" +
 	"\x1csource_validation_package_id\x18\x02 \x01(\tR\x19sourceValidationPackageId\x12?\n" +
 	"\x1ctarget_validation_package_id\x18\x03 \x01(\tR\x19targetValidationPackageId\x121\n" +
-	"\x14reassignment_counter\x18\x04 \x01(\x03R\x13reassignmentCounterBUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v31b\x06proto3"
+	"\x14reassignment_counter\x18\x04 \x01(\x03R\x13reassignmentCounter\"\xc5\x02\n" +
+	"\x1dReassignmentSubmitterMetadata\x12\x1c\n" +
+	"\tsubmitter\x18\x01 \x01(\tR\tsubmitter\x12<\n" +
+	"\x1asubmitting_participant_uid\x18\x02 \x01(\tR\x18submittingParticipantUid\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x03 \x01(\tR\tcommandId\x12#\n" +
+	"\rsubmission_id\x18\x04 \x01(\tR\fsubmissionId\x12\x17\n" +
+	"\auser_id\x18\x05 \x01(\tR\x06userId\x12\x1f\n" +
+	"\vworkflow_id\x18\x06 \x01(\tR\n" +
+	"workflowId\x12J\n" +
+	"\x13max_sequencing_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x11maxSequencingTime\"\xf3\x03\n" +
+	"\x16UnassignmentCommonData\x12<\n" +
+	"\x04salt\x18\x01 \x01(\v2(.com.digitalasset.canton.crypto.v30.SaltR\x04salt\x12E\n" +
+	"\x1fsource_physical_synchronizer_id\x18\x02 \x01(\tR\x1csourcePhysicalSynchronizerId\x12V\n" +
+	"\fstakeholders\x18\x03 \x01(\v22.com.digitalasset.canton.protocol.v30.StakeholdersR\fstakeholders\x12@\n" +
+	"\x1creassigning_participant_uids\x18\x04 \x03(\tR\x1areassigningParticipantUids\x12\x12\n" +
+	"\x04uuid\x18\x05 \x01(\tR\x04uuid\x122\n" +
+	"\x15source_mediator_group\x18\x06 \x01(\x05R\x13sourceMediatorGroup\x12r\n" +
+	"\x12submitter_metadata\x18\a \x01(\v2C.com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadataR\x11submitterMetadata\"\xfd\x04\n" +
+	"\x14AssignmentCommonData\x12<\n" +
+	"\x04salt\x18\x01 \x01(\v2(.com.digitalasset.canton.crypto.v30.SaltR\x04salt\x12E\n" +
+	"\x1fsource_physical_synchronizer_id\x18\b \x01(\tR\x1csourcePhysicalSynchronizerId\x12E\n" +
+	"\x1ftarget_physical_synchronizer_id\x18\x02 \x01(\tR\x1ctargetPhysicalSynchronizerId\x12C\n" +
+	"\x0funassignment_ts\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x0eunassignmentTs\x12V\n" +
+	"\fstakeholders\x18\x03 \x01(\v22.com.digitalasset.canton.protocol.v30.StakeholdersR\fstakeholders\x12\x12\n" +
+	"\x04uuid\x18\x04 \x01(\tR\x04uuid\x122\n" +
+	"\x15target_mediator_group\x18\x05 \x01(\x05R\x13targetMediatorGroup\x12r\n" +
+	"\x12submitter_metadata\x18\x06 \x01(\v2C.com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadataR\x11submitterMetadata\x12@\n" +
+	"\x1creassigning_participant_uids\x18\a \x03(\tR\x1areassigningParticipantUidsBUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v31b\x06proto3"
 
 var (
 	file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDescOnce sync.Once
@@ -354,32 +674,44 @@ func file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_ra
 	return file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_goTypes = []any{
 	(*UnassignmentView)(nil),                   // 0: com.digitalasset.canton.protocol.v31.UnassignmentView
 	(*UnassignmentData)(nil),                   // 1: com.digitalasset.canton.protocol.v31.UnassignmentData
 	(*AssignmentView)(nil),                     // 2: com.digitalasset.canton.protocol.v31.AssignmentView
 	(*ActiveContract)(nil),                     // 3: com.digitalasset.canton.protocol.v31.ActiveContract
-	(*v30.Salt)(nil),                           // 4: com.digitalasset.canton.crypto.v30.Salt
-	(*v301.ReassignmentSubmitterMetadata)(nil), // 5: com.digitalasset.canton.protocol.v30.ReassignmentSubmitterMetadata
-	(*timestamppb.Timestamp)(nil),              // 6: google.protobuf.Timestamp
-	(*v301.ReassignmentId)(nil),                // 7: com.digitalasset.canton.protocol.v30.ReassignmentId
+	(*ReassignmentSubmitterMetadata)(nil),      // 4: com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadata
+	(*UnassignmentCommonData)(nil),             // 5: com.digitalasset.canton.protocol.v31.UnassignmentCommonData
+	(*AssignmentCommonData)(nil),               // 6: com.digitalasset.canton.protocol.v31.AssignmentCommonData
+	(*v30.Salt)(nil),                           // 7: com.digitalasset.canton.crypto.v30.Salt
+	(*v301.ReassignmentSubmitterMetadata)(nil), // 8: com.digitalasset.canton.protocol.v30.ReassignmentSubmitterMetadata
+	(*timestamppb.Timestamp)(nil),              // 9: google.protobuf.Timestamp
+	(*v301.ReassignmentId)(nil),                // 10: com.digitalasset.canton.protocol.v30.ReassignmentId
+	(*v301.Stakeholders)(nil),                  // 11: com.digitalasset.canton.protocol.v30.Stakeholders
 }
 var file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_depIdxs = []int32{
-	4, // 0: com.digitalasset.canton.protocol.v31.UnassignmentView.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
-	3, // 1: com.digitalasset.canton.protocol.v31.UnassignmentView.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
-	5, // 2: com.digitalasset.canton.protocol.v31.UnassignmentData.submitter_metadata:type_name -> com.digitalasset.canton.protocol.v30.ReassignmentSubmitterMetadata
-	3, // 3: com.digitalasset.canton.protocol.v31.UnassignmentData.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
-	6, // 4: com.digitalasset.canton.protocol.v31.UnassignmentData.target_timestamp:type_name -> google.protobuf.Timestamp
-	6, // 5: com.digitalasset.canton.protocol.v31.UnassignmentData.unassignment_ts:type_name -> google.protobuf.Timestamp
-	4, // 6: com.digitalasset.canton.protocol.v31.AssignmentView.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
-	3, // 7: com.digitalasset.canton.protocol.v31.AssignmentView.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
-	7, // 8: com.digitalasset.canton.protocol.v31.AssignmentView.reassignment_id:type_name -> com.digitalasset.canton.protocol.v30.ReassignmentId
-	9, // [9:9] is the sub-list for method output_type
-	9, // [9:9] is the sub-list for method input_type
-	9, // [9:9] is the sub-list for extension type_name
-	9, // [9:9] is the sub-list for extension extendee
-	0, // [0:9] is the sub-list for field type_name
+	7,  // 0: com.digitalasset.canton.protocol.v31.UnassignmentView.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
+	3,  // 1: com.digitalasset.canton.protocol.v31.UnassignmentView.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
+	8,  // 2: com.digitalasset.canton.protocol.v31.UnassignmentData.submitter_metadata:type_name -> com.digitalasset.canton.protocol.v30.ReassignmentSubmitterMetadata
+	3,  // 3: com.digitalasset.canton.protocol.v31.UnassignmentData.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
+	9,  // 4: com.digitalasset.canton.protocol.v31.UnassignmentData.target_timestamp:type_name -> google.protobuf.Timestamp
+	9,  // 5: com.digitalasset.canton.protocol.v31.UnassignmentData.unassignment_ts:type_name -> google.protobuf.Timestamp
+	7,  // 6: com.digitalasset.canton.protocol.v31.AssignmentView.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
+	3,  // 7: com.digitalasset.canton.protocol.v31.AssignmentView.contracts:type_name -> com.digitalasset.canton.protocol.v31.ActiveContract
+	10, // 8: com.digitalasset.canton.protocol.v31.AssignmentView.reassignment_id:type_name -> com.digitalasset.canton.protocol.v30.ReassignmentId
+	9,  // 9: com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadata.max_sequencing_time:type_name -> google.protobuf.Timestamp
+	7,  // 10: com.digitalasset.canton.protocol.v31.UnassignmentCommonData.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
+	11, // 11: com.digitalasset.canton.protocol.v31.UnassignmentCommonData.stakeholders:type_name -> com.digitalasset.canton.protocol.v30.Stakeholders
+	4,  // 12: com.digitalasset.canton.protocol.v31.UnassignmentCommonData.submitter_metadata:type_name -> com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadata
+	7,  // 13: com.digitalasset.canton.protocol.v31.AssignmentCommonData.salt:type_name -> com.digitalasset.canton.crypto.v30.Salt
+	9,  // 14: com.digitalasset.canton.protocol.v31.AssignmentCommonData.unassignment_ts:type_name -> google.protobuf.Timestamp
+	11, // 15: com.digitalasset.canton.protocol.v31.AssignmentCommonData.stakeholders:type_name -> com.digitalasset.canton.protocol.v30.Stakeholders
+	4,  // 16: com.digitalasset.canton.protocol.v31.AssignmentCommonData.submitter_metadata:type_name -> com.digitalasset.canton.protocol.v31.ReassignmentSubmitterMetadata
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_init() }
@@ -393,7 +725,7 @@ func file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_in
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDesc), len(file_com_digitalasset_canton_protocol_v31_participant_reassignment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

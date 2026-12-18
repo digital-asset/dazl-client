@@ -153,6 +153,7 @@ type Value struct {
 	//	*Value_List_
 	//	*Value_Map_
 	//	*Value_TextMap_
+	//	*Value_Uint256
 	//	*Value_Record_
 	//	*Value_Variant_
 	//	*Value_Enum_
@@ -315,6 +316,15 @@ func (x *Value) GetTextMap() *Value_TextMap {
 	return nil
 }
 
+func (x *Value) GetUint256() []byte {
+	if x != nil {
+		if x, ok := x.Sum.(*Value_Uint256); ok {
+			return x.Uint256
+		}
+	}
+	return nil
+}
+
 func (x *Value) GetRecord() *Value_Record {
 	if x != nil {
 		if x, ok := x.Sum.(*Value_Record_); ok {
@@ -398,6 +408,10 @@ type Value_TextMap_ struct {
 	TextMap *Value_TextMap `protobuf:"bytes,16,opt,name=text_map,json=textMap,proto3,oneof"`
 }
 
+type Value_Uint256 struct {
+	Uint256 []byte `protobuf:"bytes,17,opt,name=uint256,proto3,oneof"`
+}
+
 type Value_Record_ struct {
 	Record *Value_Record `protobuf:"bytes,13,opt,name=record,proto3,oneof"`
 }
@@ -435,6 +449,8 @@ func (*Value_List_) isValue_Sum() {}
 func (*Value_Map_) isValue_Sum() {}
 
 func (*Value_TextMap_) isValue_Sum() {}
+
+func (*Value_Uint256) isValue_Sum() {}
 
 func (*Value_Record_) isValue_Sum() {}
 
@@ -920,7 +936,7 @@ const file_com_digitalasset_daml_lf_value_proto_rawDesc = "" +
 	"package_id\x18\x01 \x01(\tR\tpackageId\x12\x1f\n" +
 	"\vmodule_name\x18\x02 \x03(\tR\n" +
 	"moduleName\x12\x12\n" +
-	"\x04name\x18\x03 \x03(\tR\x04name\"\xbb\f\n" +
+	"\x04name\x18\x03 \x03(\tR\x04name\"\xd7\f\n" +
 	"\x05Value\x12,\n" +
 	"\x04unit\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04unit\x12\x14\n" +
 	"\x04bool\x18\x02 \x01(\bH\x00R\x04bool\x12\x16\n" +
@@ -936,7 +952,8 @@ const file_com_digitalasset_daml_lf_value_proto_rawDesc = "" +
 	" \x01(\v2..com.digitalasset.daml.lf.value.Value.OptionalH\x00R\boptional\x12@\n" +
 	"\x04list\x18\v \x01(\v2*.com.digitalasset.daml.lf.value.Value.ListH\x00R\x04list\x12=\n" +
 	"\x03map\x18\f \x01(\v2).com.digitalasset.daml.lf.value.Value.MapH\x00R\x03map\x12J\n" +
-	"\btext_map\x18\x10 \x01(\v2-.com.digitalasset.daml.lf.value.Value.TextMapH\x00R\atextMap\x12F\n" +
+	"\btext_map\x18\x10 \x01(\v2-.com.digitalasset.daml.lf.value.Value.TextMapH\x00R\atextMap\x12\x1a\n" +
+	"\auint256\x18\x11 \x01(\fH\x00R\auint256\x12F\n" +
 	"\x06record\x18\r \x01(\v2,.com.digitalasset.daml.lf.value.Value.RecordH\x00R\x06record\x12I\n" +
 	"\avariant\x18\x0e \x01(\v2-.com.digitalasset.daml.lf.value.Value.VariantH\x00R\avariant\x12@\n" +
 	"\x04enum\x18\x0f \x01(\v2*.com.digitalasset.daml.lf.value.Value.EnumH\x00R\x04enum\x1a\x9a\x01\n" +
@@ -1040,6 +1057,7 @@ func file_com_digitalasset_daml_lf_value_proto_init() {
 		(*Value_List_)(nil),
 		(*Value_Map_)(nil),
 		(*Value_TextMap_)(nil),
+		(*Value_Uint256)(nil),
 		(*Value_Record_)(nil),
 		(*Value_Variant_)(nil),
 		(*Value_Enum_)(nil),

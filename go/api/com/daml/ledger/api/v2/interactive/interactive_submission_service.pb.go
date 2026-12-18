@@ -325,6 +325,7 @@ type PrepareSubmissionRequest struct {
 	EstimateTrafficCost          *CostEstimationHints      `protobuf:"bytes,16,opt,name=estimate_traffic_cost,json=estimateTrafficCost,proto3,oneof" json:"estimate_traffic_cost,omitempty"`
 	HashingSchemeVersion         *HashingSchemeVersion     `protobuf:"varint,17,opt,name=hashing_scheme_version,json=hashingSchemeVersion,proto3,enum=com.daml.ledger.api.v2.interactive.HashingSchemeVersion,oneof" json:"hashing_scheme_version,omitempty"`
 	TapsMaxPasses                *uint32                   `protobuf:"varint,18,opt,name=taps_max_passes,json=tapsMaxPasses,proto3,oneof" json:"taps_max_passes,omitempty"`
+	AccountId                    string                    `protobuf:"bytes,19,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -462,6 +463,13 @@ func (x *PrepareSubmissionRequest) GetTapsMaxPasses() uint32 {
 		return *x.TapsMaxPasses
 	}
 	return 0
+}
+
+func (x *PrepareSubmissionRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
 }
 
 type PrepareSubmissionResponse struct {
@@ -649,6 +657,7 @@ type ExecuteSubmissionRequest struct {
 	UserId               string                                         `protobuf:"bytes,6,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	HashingSchemeVersion HashingSchemeVersion                           `protobuf:"varint,7,opt,name=hashing_scheme_version,json=hashingSchemeVersion,proto3,enum=com.daml.ledger.api.v2.interactive.HashingSchemeVersion" json:"hashing_scheme_version,omitempty"`
 	MinLedgerTime        *MinLedgerTime                                 `protobuf:"bytes,8,opt,name=min_ledger_time,json=minLedgerTime,proto3" json:"min_ledger_time,omitempty"`
+	AccountId            string                                         `protobuf:"bytes,9,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -750,6 +759,13 @@ func (x *ExecuteSubmissionRequest) GetMinLedgerTime() *MinLedgerTime {
 	return nil
 }
 
+func (x *ExecuteSubmissionRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
 type isExecuteSubmissionRequest_DeduplicationPeriod interface {
 	isExecuteSubmissionRequest_DeduplicationPeriod()
 }
@@ -817,6 +833,7 @@ type ExecuteSubmissionAndWaitRequest struct {
 	UserId               string                                                `protobuf:"bytes,6,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	HashingSchemeVersion HashingSchemeVersion                                  `protobuf:"varint,7,opt,name=hashing_scheme_version,json=hashingSchemeVersion,proto3,enum=com.daml.ledger.api.v2.interactive.HashingSchemeVersion" json:"hashing_scheme_version,omitempty"`
 	MinLedgerTime        *MinLedgerTime                                        `protobuf:"bytes,8,opt,name=min_ledger_time,json=minLedgerTime,proto3" json:"min_ledger_time,omitempty"`
+	AccountId            string                                                `protobuf:"bytes,9,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -918,6 +935,13 @@ func (x *ExecuteSubmissionAndWaitRequest) GetMinLedgerTime() *MinLedgerTime {
 	return nil
 }
 
+func (x *ExecuteSubmissionAndWaitRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
 type isExecuteSubmissionAndWaitRequest_DeduplicationPeriod interface {
 	isExecuteSubmissionAndWaitRequest_DeduplicationPeriod()
 }
@@ -1002,6 +1026,7 @@ type ExecuteSubmissionAndWaitForTransactionRequest struct {
 	HashingSchemeVersion HashingSchemeVersion                                                `protobuf:"varint,7,opt,name=hashing_scheme_version,json=hashingSchemeVersion,proto3,enum=com.daml.ledger.api.v2.interactive.HashingSchemeVersion" json:"hashing_scheme_version,omitempty"`
 	MinLedgerTime        *MinLedgerTime                                                      `protobuf:"bytes,8,opt,name=min_ledger_time,json=minLedgerTime,proto3" json:"min_ledger_time,omitempty"`
 	TransactionFormat    *v2.TransactionFormat                                               `protobuf:"bytes,9,opt,name=transaction_format,json=transactionFormat,proto3" json:"transaction_format,omitempty"`
+	AccountId            string                                                              `protobuf:"bytes,10,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -1108,6 +1133,13 @@ func (x *ExecuteSubmissionAndWaitForTransactionRequest) GetTransactionFormat() *
 		return x.TransactionFormat
 	}
 	return nil
+}
+
+func (x *ExecuteSubmissionAndWaitForTransactionRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
 }
 
 type isExecuteSubmissionAndWaitForTransactionRequest_DeduplicationPeriod interface {
@@ -1976,7 +2008,7 @@ var File_com_daml_ledger_api_v2_interactive_interactive_submission_service_proto
 
 const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_proto_rawDesc = "" +
 	"\n" +
-	"Gcom/daml/ledger/api/v2/interactive/interactive_submission_service.proto\x12\"com.daml.ledger.api.v2.interactive\x1a%com/daml/ledger/api/v2/commands.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1aKcom/daml/ledger/api/v2/interactive/interactive_submission_common_data.proto\x1aScom/daml/ledger/api/v2/interactive/transaction/v1/interactive_submission_data.proto\x1a.com/daml/ledger/api/v2/package_reference.proto\x1a(com/daml/ledger/api/v2/transaction.proto\x1a/com/daml/ledger/api/v2/transaction_filter.proto\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x90\x01\n" +
+	"Gcom/daml/ledger/api/v2/interactive/interactive_submission_service.proto\x12\"com.daml.ledger.api.v2.interactive\x1a%com/daml/ledger/api/v2/commands.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1aKcom/daml/ledger/api/v2/interactive/interactive_submission_common_data.proto\x1aScom/daml/ledger/api/v2/interactive/transaction/v1/interactive_submission_data.proto\x1a.com/daml/ledger/api/v2/package_reference.proto\x1a0com/daml/ledger/api/v2/size_config_options.proto\x1a(com/daml/ledger/api/v2/transaction.proto\x1a/com/daml/ledger/api/v2/transaction_filter.proto\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x90\x01\n" +
 	"\x13CostEstimationHints\x12\x1a\n" +
 	"\bdisabled\x18\x01 \x01(\bR\bdisabled\x12]\n" +
 	"\x13expected_signatures\x18\x02 \x03(\x0e2,.com.daml.ledger.api.v2.SigningAlgorithmSpecR\x12expectedSignatures\"\xea\x04\n" +
@@ -1994,7 +2026,7 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	",confirmation_request_traffic_cost_estimation\x18\x02 \x01(\x04R(confirmationRequestTrafficCostEstimation\x12`\n" +
 	"-confirmation_response_traffic_cost_estimation\x18\x03 \x01(\x04R)confirmationResponseTrafficCostEstimation\x12A\n" +
 	"\x1dtotal_traffic_cost_estimation\x18\x04 \x01(\x04R\x1atotalTrafficCostEstimation\x12c\n" +
-	"\x12reassignment_costs\x18\x05 \x03(\v24.com.daml.ledger.api.v2.interactive.ReassignmentCostR\x11reassignmentCosts\"\xac\b\n" +
+	"\x12reassignment_costs\x18\x05 \x03(\v24.com.daml.ledger.api.v2.interactive.ReassignmentCostR\x11reassignmentCosts\"\xcb\b\n" +
 	"\x18PrepareSubmissionRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1d\n" +
 	"\n" +
@@ -2012,7 +2044,9 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	"\x16prefetch_contract_keys\x18\x0f \x03(\v2+.com.daml.ledger.api.v2.PrefetchContractKeyR\x14prefetchContractKeys\x12p\n" +
 	"\x15estimate_traffic_cost\x18\x10 \x01(\v27.com.daml.ledger.api.v2.interactive.CostEstimationHintsH\x01R\x13estimateTrafficCost\x88\x01\x01\x12s\n" +
 	"\x16hashing_scheme_version\x18\x11 \x01(\x0e28.com.daml.ledger.api.v2.interactive.HashingSchemeVersionH\x02R\x14hashingSchemeVersion\x88\x01\x01\x12+\n" +
-	"\x0ftaps_max_passes\x18\x12 \x01(\rH\x03R\rtapsMaxPasses\x88\x01\x01B\x12\n" +
+	"\x0ftaps_max_passes\x18\x12 \x01(\rH\x03R\rtapsMaxPasses\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x13 \x01(\tR\taccountIdB\x12\n" +
 	"\x10_max_record_timeB\x18\n" +
 	"\x16_estimate_traffic_costB\x19\n" +
 	"\x17_hashing_scheme_versionB\x12\n" +
@@ -2033,7 +2067,7 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	"\x0fPartySignatures\x12Y\n" +
 	"\n" +
 	"signatures\x18\x01 \x03(\v29.com.daml.ledger.api.v2.interactive.SinglePartySignaturesR\n" +
-	"signatures\"\x90\x05\n" +
+	"signatures\"\xaf\x05\n" +
 	"\x18ExecuteSubmissionRequest\x12j\n" +
 	"\x14prepared_transaction\x18\x01 \x01(\v27.com.daml.ledger.api.v2.interactive.PreparedTransactionR\x13preparedTransaction\x12^\n" +
 	"\x10party_signatures\x18\x02 \x01(\v23.com.daml.ledger.api.v2.interactive.PartySignaturesR\x0fpartySignatures\x12R\n" +
@@ -2042,9 +2076,11 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	"\rsubmission_id\x18\x05 \x01(\tR\fsubmissionId\x12\x17\n" +
 	"\auser_id\x18\x06 \x01(\tR\x06userId\x12n\n" +
 	"\x16hashing_scheme_version\x18\a \x01(\x0e28.com.daml.ledger.api.v2.interactive.HashingSchemeVersionR\x14hashingSchemeVersion\x12Y\n" +
-	"\x0fmin_ledger_time\x18\b \x01(\v21.com.daml.ledger.api.v2.interactive.MinLedgerTimeR\rminLedgerTimeB\x16\n" +
+	"\x0fmin_ledger_time\x18\b \x01(\v21.com.daml.ledger.api.v2.interactive.MinLedgerTimeR\rminLedgerTime\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\t \x01(\tR\taccountIdB\x16\n" +
 	"\x14deduplication_period\"\x1b\n" +
-	"\x19ExecuteSubmissionResponse\"\x97\x05\n" +
+	"\x19ExecuteSubmissionResponse\"\xb6\x05\n" +
 	"\x1fExecuteSubmissionAndWaitRequest\x12j\n" +
 	"\x14prepared_transaction\x18\x01 \x01(\v27.com.daml.ledger.api.v2.interactive.PreparedTransactionR\x13preparedTransaction\x12^\n" +
 	"\x10party_signatures\x18\x02 \x01(\v23.com.daml.ledger.api.v2.interactive.PartySignaturesR\x0fpartySignatures\x12R\n" +
@@ -2053,11 +2089,13 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	"\rsubmission_id\x18\x05 \x01(\tR\fsubmissionId\x12\x17\n" +
 	"\auser_id\x18\x06 \x01(\tR\x06userId\x12n\n" +
 	"\x16hashing_scheme_version\x18\a \x01(\x0e28.com.daml.ledger.api.v2.interactive.HashingSchemeVersionR\x14hashingSchemeVersion\x12Y\n" +
-	"\x0fmin_ledger_time\x18\b \x01(\v21.com.daml.ledger.api.v2.interactive.MinLedgerTimeR\rminLedgerTimeB\x16\n" +
+	"\x0fmin_ledger_time\x18\b \x01(\v21.com.daml.ledger.api.v2.interactive.MinLedgerTimeR\rminLedgerTime\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\t \x01(\tR\taccountIdB\x16\n" +
 	"\x14deduplication_period\"l\n" +
 	" ExecuteSubmissionAndWaitResponse\x12\x1b\n" +
 	"\tupdate_id\x18\x01 \x01(\tR\bupdateId\x12+\n" +
-	"\x11completion_offset\x18\x02 \x01(\x03R\x10completionOffset\"\xff\x05\n" +
+	"\x11completion_offset\x18\x02 \x01(\x03R\x10completionOffset\"\x9e\x06\n" +
 	"-ExecuteSubmissionAndWaitForTransactionRequest\x12j\n" +
 	"\x14prepared_transaction\x18\x01 \x01(\v27.com.daml.ledger.api.v2.interactive.PreparedTransactionR\x13preparedTransaction\x12^\n" +
 	"\x10party_signatures\x18\x02 \x01(\v23.com.daml.ledger.api.v2.interactive.PartySignaturesR\x0fpartySignatures\x12R\n" +
@@ -2067,16 +2105,19 @@ const file_com_daml_ledger_api_v2_interactive_interactive_submission_service_pro
 	"\auser_id\x18\x06 \x01(\tR\x06userId\x12n\n" +
 	"\x16hashing_scheme_version\x18\a \x01(\x0e28.com.daml.ledger.api.v2.interactive.HashingSchemeVersionR\x14hashingSchemeVersion\x12Y\n" +
 	"\x0fmin_ledger_time\x18\b \x01(\v21.com.daml.ledger.api.v2.interactive.MinLedgerTimeR\rminLedgerTime\x12X\n" +
-	"\x12transaction_format\x18\t \x01(\v2).com.daml.ledger.api.v2.TransactionFormatR\x11transactionFormatB\x16\n" +
+	"\x12transaction_format\x18\t \x01(\v2).com.daml.ledger.api.v2.TransactionFormatR\x11transactionFormat\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\n" +
+	" \x01(\tR\taccountIdB\x16\n" +
 	"\x14deduplication_period\"w\n" +
 	".ExecuteSubmissionAndWaitForTransactionResponse\x12E\n" +
 	"\vtransaction\x18\x01 \x01(\v2#.com.daml.ledger.api.v2.TransactionR\vtransaction\"\xb0\x01\n" +
 	"\rMinLedgerTime\x12K\n" +
 	"\x13min_ledger_time_abs\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\x10minLedgerTimeAbs\x12J\n" +
 	"\x13min_ledger_time_rel\x18\x02 \x01(\v2\x19.google.protobuf.DurationH\x00R\x10minLedgerTimeRelB\x06\n" +
-	"\x04time\"\xb6\x01\n" +
-	"\x13PreparedTransaction\x12U\n" +
-	"\vtransaction\x18\x01 \x01(\v23.com.daml.ledger.api.v2.interactive.DamlTransactionR\vtransaction\x12H\n" +
+	"\x04time\"\xbc\x01\n" +
+	"\x13PreparedTransaction\x12[\n" +
+	"\vtransaction\x18\x01 \x01(\v23.com.daml.ledger.api.v2.interactive.DamlTransactionB\x04\xc0\xf3\x18\x01R\vtransaction\x12H\n" +
 	"\bmetadata\x18\x02 \x01(\v2,.com.daml.ledger.api.v2.interactive.MetadataR\bmetadata\"\x92\t\n" +
 	"\bMetadata\x12a\n" +
 	"\x0esubmitter_info\x18\x02 \x01(\v2:.com.daml.ledger.api.v2.interactive.Metadata.SubmitterInfoR\rsubmitterInfo\x12'\n" +

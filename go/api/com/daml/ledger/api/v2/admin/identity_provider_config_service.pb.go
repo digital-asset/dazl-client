@@ -9,6 +9,7 @@
 package admin
 
 import (
+	_ "github.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -536,7 +537,7 @@ var File_com_daml_ledger_api_v2_admin_identity_provider_config_service_proto pro
 
 const file_com_daml_ledger_api_v2_admin_identity_provider_config_service_proto_rawDesc = "" +
 	"\n" +
-	"Ccom/daml/ledger/api/v2/admin/identity_provider_config_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a google/protobuf/field_mask.proto\"\xc0\x01\n" +
+	"Ccom/daml/ledger/api/v2/admin/identity_provider_config_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a0com/daml/ledger/api/v2/size_config_options.proto\x1a google/protobuf/field_mask.proto\"\xc0\x01\n" +
 	"\x16IdentityProviderConfig\x120\n" +
 	"\x14identity_provider_id\x18\x01 \x01(\tR\x12identityProviderId\x12%\n" +
 	"\x0eis_deactivated\x18\x02 \x01(\bR\risDeactivated\x12\x16\n" +
@@ -553,10 +554,10 @@ const file_com_daml_ledger_api_v2_admin_identity_provider_config_service_proto_r
 	"\x18identity_provider_config\x18\x01 \x01(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x16identityProviderConfig\"$\n" +
 	"\"ListIdentityProviderConfigsRequest\"\x97\x01\n" +
 	"#ListIdentityProviderConfigsResponse\x12p\n" +
-	"\x19identity_provider_configs\x18\x01 \x03(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x17identityProviderConfigs\"\xd2\x01\n" +
+	"\x19identity_provider_configs\x18\x01 \x03(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x17identityProviderConfigs\"\xd8\x01\n" +
 	"#UpdateIdentityProviderConfigRequest\x12n\n" +
-	"\x18identity_provider_config\x18\x01 \x01(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x16identityProviderConfig\x12;\n" +
-	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"\x18identity_provider_config\x18\x01 \x01(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x16identityProviderConfig\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xc0\xf3\x18\x01R\n" +
 	"updateMask\"\x96\x01\n" +
 	"$UpdateIdentityProviderConfigResponse\x12n\n" +
 	"\x18identity_provider_config\x18\x01 \x01(\v24.com.daml.ledger.api.v2.admin.IdentityProviderConfigR\x16identityProviderConfig\"W\n" +

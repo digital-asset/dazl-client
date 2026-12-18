@@ -631,13 +631,15 @@ func (*SetLsuTrafficControlStateResponse) Descriptor() ([]byte, []int) {
 }
 
 type IndividualThroughputCapConfig struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	GlobalTpsCap     float64                `protobuf:"fixed64,1,opt,name=global_tps_cap,json=globalTpsCap,proto3" json:"global_tps_cap,omitempty"`
-	GlobalKbpsCap    float64                `protobuf:"fixed64,2,opt,name=global_kbps_cap,json=globalKbpsCap,proto3" json:"global_kbps_cap,omitempty"`
-	PerClientTpsCap  float64                `protobuf:"fixed64,3,opt,name=per_client_tps_cap,json=perClientTpsCap,proto3" json:"per_client_tps_cap,omitempty"`
-	PerClientKbpsCap float64                `protobuf:"fixed64,4,opt,name=per_client_kbps_cap,json=perClientKbpsCap,proto3" json:"per_client_kbps_cap,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	GlobalTpsCap             float64                `protobuf:"fixed64,1,opt,name=global_tps_cap,json=globalTpsCap,proto3" json:"global_tps_cap,omitempty"`
+	GlobalKbpsCap            float64                `protobuf:"fixed64,2,opt,name=global_kbps_cap,json=globalKbpsCap,proto3" json:"global_kbps_cap,omitempty"`
+	PerClientTpsCap          float64                `protobuf:"fixed64,3,opt,name=per_client_tps_cap,json=perClientTpsCap,proto3" json:"per_client_tps_cap,omitempty"`
+	PerClientKbpsCap         float64                `protobuf:"fixed64,4,opt,name=per_client_kbps_cap,json=perClientKbpsCap,proto3" json:"per_client_kbps_cap,omitempty"`
+	ObservationPeriodSeconds int32                  `protobuf:"varint,5,opt,name=observation_period_seconds,json=observationPeriodSeconds,proto3" json:"observation_period_seconds,omitempty"`
+	RequestType              string                 `protobuf:"bytes,6,opt,name=request_type,json=requestType,proto3" json:"request_type,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *IndividualThroughputCapConfig) Reset() {
@@ -698,9 +700,23 @@ func (x *IndividualThroughputCapConfig) GetPerClientKbpsCap() float64 {
 	return 0
 }
 
+func (x *IndividualThroughputCapConfig) GetObservationPeriodSeconds() int32 {
+	if x != nil {
+		return x.ObservationPeriodSeconds
+	}
+	return 0
+}
+
+func (x *IndividualThroughputCapConfig) GetRequestType() string {
+	if x != nil {
+		return x.RequestType
+	}
+	return ""
+}
+
 type SetThroughputCapRequest struct {
 	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Type          string                         `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Name          string                         `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Config        *IndividualThroughputCapConfig `protobuf:"bytes,2,opt,name=config,proto3" json:"config,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -736,9 +752,9 @@ func (*SetThroughputCapRequest) Descriptor() ([]byte, []int) {
 	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *SetThroughputCapRequest) GetType() string {
+func (x *SetThroughputCapRequest) GetName() string {
 	if x != nil {
-		return x.Type
+		return x.Name
 	}
 	return ""
 }
@@ -788,7 +804,7 @@ func (*SetThroughputCapResponse) Descriptor() ([]byte, []int) {
 
 type GetThroughputCapRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -823,9 +839,9 @@ func (*GetThroughputCapRequest) Descriptor() ([]byte, []int) {
 	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *GetThroughputCapRequest) GetType() string {
+func (x *GetThroughputCapRequest) GetName() string {
 	if x != nil {
-		return x.Type
+		return x.Name
 	}
 	return ""
 }
@@ -874,6 +890,86 @@ func (x *GetThroughputCapResponse) GetConfig() *IndividualThroughputCapConfig {
 	return nil
 }
 
+type ListThroughputCapsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListThroughputCapsRequest) Reset() {
+	*x = ListThroughputCapsRequest{}
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListThroughputCapsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListThroughputCapsRequest) ProtoMessage() {}
+
+func (x *ListThroughputCapsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListThroughputCapsRequest.ProtoReflect.Descriptor instead.
+func (*ListThroughputCapsRequest) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{16}
+}
+
+type ListThroughputCapsResponse struct {
+	state         protoimpl.MessageState                    `protogen:"open.v1"`
+	Configs       map[string]*IndividualThroughputCapConfig `protobuf:"bytes,1,rep,name=configs,proto3" json:"configs,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListThroughputCapsResponse) Reset() {
+	*x = ListThroughputCapsResponse{}
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListThroughputCapsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListThroughputCapsResponse) ProtoMessage() {}
+
+func (x *ListThroughputCapsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListThroughputCapsResponse.ProtoReflect.Descriptor instead.
+func (*ListThroughputCapsResponse) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListThroughputCapsResponse) GetConfigs() map[string]*IndividualThroughputCapConfig {
+	if x != nil {
+		return x.Configs
+	}
+	return nil
+}
+
 type SnapshotRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Timestamp     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
@@ -883,7 +979,7 @@ type SnapshotRequest struct {
 
 func (x *SnapshotRequest) Reset() {
 	*x = SnapshotRequest{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[16]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -895,7 +991,7 @@ func (x *SnapshotRequest) String() string {
 func (*SnapshotRequest) ProtoMessage() {}
 
 func (x *SnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[16]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -908,7 +1004,7 @@ func (x *SnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotRequest.ProtoReflect.Descriptor instead.
 func (*SnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{16}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SnapshotRequest) GetTimestamp() *timestamppb.Timestamp {
@@ -932,7 +1028,7 @@ type SnapshotResponse struct {
 
 func (x *SnapshotResponse) Reset() {
 	*x = SnapshotResponse{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[17]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -944,7 +1040,7 @@ func (x *SnapshotResponse) String() string {
 func (*SnapshotResponse) ProtoMessage() {}
 
 func (x *SnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[17]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -957,7 +1053,7 @@ func (x *SnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotResponse.ProtoReflect.Descriptor instead.
 func (*SnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{17}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SnapshotResponse) GetValue() isSnapshotResponse_Value {
@@ -1029,7 +1125,7 @@ type OnboardingStateV2Request struct {
 
 func (x *OnboardingStateV2Request) Reset() {
 	*x = OnboardingStateV2Request{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[18]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1041,7 +1137,7 @@ func (x *OnboardingStateV2Request) String() string {
 func (*OnboardingStateV2Request) ProtoMessage() {}
 
 func (x *OnboardingStateV2Request) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[18]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1054,7 +1150,7 @@ func (x *OnboardingStateV2Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnboardingStateV2Request.ProtoReflect.Descriptor instead.
 func (*OnboardingStateV2Request) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{18}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *OnboardingStateV2Request) GetRequest() isOnboardingStateV2Request_Request {
@@ -1107,7 +1203,7 @@ type OnboardingStateV2Response struct {
 
 func (x *OnboardingStateV2Response) Reset() {
 	*x = OnboardingStateV2Response{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[19]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1119,7 +1215,7 @@ func (x *OnboardingStateV2Response) String() string {
 func (*OnboardingStateV2Response) ProtoMessage() {}
 
 func (x *OnboardingStateV2Response) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[19]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1132,7 +1228,7 @@ func (x *OnboardingStateV2Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnboardingStateV2Response.ProtoReflect.Descriptor instead.
 func (*OnboardingStateV2Response) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{19}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *OnboardingStateV2Response) GetOnboardingStateForSequencer() []byte {
@@ -1153,7 +1249,7 @@ type OnboardingStateForSequencerV2 struct {
 
 func (x *OnboardingStateForSequencerV2) Reset() {
 	*x = OnboardingStateForSequencerV2{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1165,7 +1261,7 @@ func (x *OnboardingStateForSequencerV2) String() string {
 func (*OnboardingStateForSequencerV2) ProtoMessage() {}
 
 func (x *OnboardingStateForSequencerV2) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1178,7 +1274,7 @@ func (x *OnboardingStateForSequencerV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnboardingStateForSequencerV2.ProtoReflect.Descriptor instead.
 func (*OnboardingStateForSequencerV2) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{20}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OnboardingStateForSequencerV2) GetTopologyTransaction() []byte {
@@ -1210,7 +1306,7 @@ type PruningStatusRequest struct {
 
 func (x *PruningStatusRequest) Reset() {
 	*x = PruningStatusRequest{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[21]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1222,7 +1318,7 @@ func (x *PruningStatusRequest) String() string {
 func (*PruningStatusRequest) ProtoMessage() {}
 
 func (x *PruningStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[21]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1235,7 +1331,7 @@ func (x *PruningStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PruningStatusRequest.ProtoReflect.Descriptor instead.
 func (*PruningStatusRequest) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{21}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{23}
 }
 
 type PruningStatusResponse struct {
@@ -1247,7 +1343,7 @@ type PruningStatusResponse struct {
 
 func (x *PruningStatusResponse) Reset() {
 	*x = PruningStatusResponse{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[22]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1259,7 +1355,7 @@ func (x *PruningStatusResponse) String() string {
 func (*PruningStatusResponse) ProtoMessage() {}
 
 func (x *PruningStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[22]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1272,7 +1368,7 @@ func (x *PruningStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PruningStatusResponse.ProtoReflect.Descriptor instead.
 func (*PruningStatusResponse) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{22}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PruningStatusResponse) GetPruningStatus() *SequencerPruningStatus {
@@ -1291,7 +1387,7 @@ type DisableMemberRequest struct {
 
 func (x *DisableMemberRequest) Reset() {
 	*x = DisableMemberRequest{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[23]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1303,7 +1399,7 @@ func (x *DisableMemberRequest) String() string {
 func (*DisableMemberRequest) ProtoMessage() {}
 
 func (x *DisableMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[23]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1316,7 +1412,7 @@ func (x *DisableMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableMemberRequest.ProtoReflect.Descriptor instead.
 func (*DisableMemberRequest) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{23}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DisableMemberRequest) GetMember() string {
@@ -1334,7 +1430,7 @@ type DisableMemberResponse struct {
 
 func (x *DisableMemberResponse) Reset() {
 	*x = DisableMemberResponse{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[24]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1346,7 +1442,7 @@ func (x *DisableMemberResponse) String() string {
 func (*DisableMemberResponse) ProtoMessage() {}
 
 func (x *DisableMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[24]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1359,7 +1455,7 @@ func (x *DisableMemberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableMemberResponse.ProtoReflect.Descriptor instead.
 func (*DisableMemberResponse) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{24}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{26}
 }
 
 type PerformLsuSequencingTestRequest struct {
@@ -1371,7 +1467,7 @@ type PerformLsuSequencingTestRequest struct {
 
 func (x *PerformLsuSequencingTestRequest) Reset() {
 	*x = PerformLsuSequencingTestRequest{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[25]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1383,7 +1479,7 @@ func (x *PerformLsuSequencingTestRequest) String() string {
 func (*PerformLsuSequencingTestRequest) ProtoMessage() {}
 
 func (x *PerformLsuSequencingTestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[25]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1396,7 +1492,7 @@ func (x *PerformLsuSequencingTestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformLsuSequencingTestRequest.ProtoReflect.Descriptor instead.
 func (*PerformLsuSequencingTestRequest) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{25}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PerformLsuSequencingTestRequest) GetRecipientMediatorGroup() int32 {
@@ -1414,7 +1510,7 @@ type PerformLsuSequencingTestResponse struct {
 
 func (x *PerformLsuSequencingTestResponse) Reset() {
 	*x = PerformLsuSequencingTestResponse{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[26]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1426,7 +1522,7 @@ func (x *PerformLsuSequencingTestResponse) String() string {
 func (*PerformLsuSequencingTestResponse) ProtoMessage() {}
 
 func (x *PerformLsuSequencingTestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[26]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1439,7 +1535,7 @@ func (x *PerformLsuSequencingTestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformLsuSequencingTestResponse.ProtoReflect.Descriptor instead.
 func (*PerformLsuSequencingTestResponse) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{26}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{28}
 }
 
 type SnapshotResponse_Success struct {
@@ -1451,7 +1547,7 @@ type SnapshotResponse_Success struct {
 
 func (x *SnapshotResponse_Success) Reset() {
 	*x = SnapshotResponse_Success{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[29]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1463,7 +1559,7 @@ func (x *SnapshotResponse_Success) String() string {
 func (*SnapshotResponse_Success) ProtoMessage() {}
 
 func (x *SnapshotResponse_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[29]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1476,7 +1572,7 @@ func (x *SnapshotResponse_Success) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotResponse_Success.ProtoReflect.Descriptor instead.
 func (*SnapshotResponse_Success) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{17, 0}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *SnapshotResponse_Success) GetState() *SequencerSnapshot {
@@ -1495,7 +1591,7 @@ type SnapshotResponse_Failure struct {
 
 func (x *SnapshotResponse_Failure) Reset() {
 	*x = SnapshotResponse_Failure{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[30]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1507,7 +1603,7 @@ func (x *SnapshotResponse_Failure) String() string {
 func (*SnapshotResponse_Failure) ProtoMessage() {}
 
 func (x *SnapshotResponse_Failure) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[30]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1520,7 +1616,7 @@ func (x *SnapshotResponse_Failure) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SnapshotResponse_Failure.ProtoReflect.Descriptor instead.
 func (*SnapshotResponse_Failure) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{17, 1}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{19, 1}
 }
 
 func (x *SnapshotResponse_Failure) GetReason() string {
@@ -1539,7 +1635,7 @@ type SnapshotResponse_VersionedSuccess struct {
 
 func (x *SnapshotResponse_VersionedSuccess) Reset() {
 	*x = SnapshotResponse_VersionedSuccess{}
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[31]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1551,7 +1647,7 @@ func (x *SnapshotResponse_VersionedSuccess) String() string {
 func (*SnapshotResponse_VersionedSuccess) ProtoMessage() {}
 
 func (x *SnapshotResponse_VersionedSuccess) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[31]
+	mi := &file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1564,7 +1660,7 @@ func (x *SnapshotResponse_VersionedSuccess) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SnapshotResponse_VersionedSuccess.ProtoReflect.Descriptor instead.
 func (*SnapshotResponse_VersionedSuccess) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{17, 2}
+	return file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDescGZIP(), []int{19, 2}
 }
 
 func (x *SnapshotResponse_VersionedSuccess) GetSnapshot() []byte {
@@ -1620,20 +1716,28 @@ const file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_
 	"\x11lsu_traffic_state\x18\x01 \x01(\fR\x0flsuTrafficState\"N\n" +
 	" SetLsuTrafficControlStateRequest\x12*\n" +
 	"\x11lsu_traffic_state\x18\x01 \x01(\fR\x0flsuTrafficState\"#\n" +
-	"!SetLsuTrafficControlStateResponse\"\xc9\x01\n" +
+	"!SetLsuTrafficControlStateResponse\"\xaa\x02\n" +
 	"\x1dIndividualThroughputCapConfig\x12$\n" +
 	"\x0eglobal_tps_cap\x18\x01 \x01(\x01R\fglobalTpsCap\x12&\n" +
 	"\x0fglobal_kbps_cap\x18\x02 \x01(\x01R\rglobalKbpsCap\x12+\n" +
 	"\x12per_client_tps_cap\x18\x03 \x01(\x01R\x0fperClientTpsCap\x12-\n" +
-	"\x13per_client_kbps_cap\x18\x04 \x01(\x01R\x10perClientKbpsCap\"\x91\x01\n" +
+	"\x13per_client_kbps_cap\x18\x04 \x01(\x01R\x10perClientKbpsCap\x12<\n" +
+	"\x1aobservation_period_seconds\x18\x05 \x01(\x05R\x18observationPeriodSeconds\x12!\n" +
+	"\frequest_type\x18\x06 \x01(\tR\vrequestType\"\x91\x01\n" +
 	"\x17SetThroughputCapRequest\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12b\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12b\n" +
 	"\x06config\x18\x02 \x01(\v2J.com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfigR\x06config\"\x1a\n" +
 	"\x18SetThroughputCapResponse\"-\n" +
 	"\x17GetThroughputCapRequest\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\"~\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"~\n" +
 	"\x18GetThroughputCapResponse\x12b\n" +
-	"\x06config\x18\x01 \x01(\v2J.com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfigR\x06config\"K\n" +
+	"\x06config\x18\x01 \x01(\v2J.com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfigR\x06config\"\x1b\n" +
+	"\x19ListThroughputCapsRequest\"\x95\x02\n" +
+	"\x1aListThroughputCapsResponse\x12n\n" +
+	"\aconfigs\x18\x01 \x03(\v2T.com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse.ConfigsEntryR\aconfigs\x1a\x86\x01\n" +
+	"\fConfigsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12`\n" +
+	"\x05value\x18\x02 \x01(\v2J.com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfigR\x05value:\x028\x01\"K\n" +
 	"\x0fSnapshotRequest\x128\n" +
 	"\ttimestamp\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\"\x94\x04\n" +
 	"\x10SnapshotResponse\x12a\n" +
@@ -1667,7 +1771,7 @@ const file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_
 	"\x15DisableMemberResponse\"[\n" +
 	"\x1fPerformLsuSequencingTestRequest\x128\n" +
 	"\x18recipient_mediator_group\x18\x01 \x01(\x05R\x16recipientMediatorGroup\"\"\n" +
-	" PerformLsuSequencingTestResponse2\x94\x10\n" +
+	" PerformLsuSequencingTestResponse2\xbc\x11\n" +
 	"\x1eSequencerAdministrationService\x12\x96\x01\n" +
 	"\rPruningStatus\x12A.com.digitalasset.canton.sequencer.admin.v30.PruningStatusRequest\x1aB.com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse\x12\xa8\x01\n" +
 	"\x13TrafficControlState\x12G.com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest\x1aH.com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse\x12\xa8\x01\n" +
@@ -1675,7 +1779,8 @@ const file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_
 	"\x19GetLsuTrafficControlState\x12M.com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateRequest\x1aN.com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateResponse\x12\xba\x01\n" +
 	"\x19SetLsuTrafficControlState\x12M.com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateRequest\x1aN.com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateResponse\x12\x9f\x01\n" +
 	"\x10SetThroughputCap\x12D.com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapRequest\x1aE.com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapResponse\x12\x9f\x01\n" +
-	"\x10GetThroughputCap\x12D.com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapRequest\x1aE.com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse\x12\x87\x01\n" +
+	"\x10GetThroughputCap\x12D.com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapRequest\x1aE.com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse\x12\xa5\x01\n" +
+	"\x12ListThroughputCaps\x12F.com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsRequest\x1aG.com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse\x12\x87\x01\n" +
 	"\bSnapshot\x12<.com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest\x1a=.com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse\x12\xa4\x01\n" +
 	"\x11OnboardingStateV2\x12E.com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request\x1aF.com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Response0\x01\x12\x96\x01\n" +
 	"\rDisableMember\x12A.com.digitalasset.canton.sequencer.admin.v30.DisableMemberRequest\x1aB.com.digitalasset.canton.sequencer.admin.v30.DisableMemberResponse\x12\xc0\x01\n" +
@@ -1695,7 +1800,7 @@ func file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_s
 }
 
 var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_goTypes = []any{
 	(TrafficControlStateRequest_RelativeTimestamp)(0), // 0: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest.RelativeTimestamp
 	(*GenerateAuthenticationTokenRequest)(nil),        // 1: com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenRequest
@@ -1714,76 +1819,83 @@ var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_se
 	(*SetThroughputCapResponse)(nil),                  // 14: com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapResponse
 	(*GetThroughputCapRequest)(nil),                   // 15: com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapRequest
 	(*GetThroughputCapResponse)(nil),                  // 16: com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse
-	(*SnapshotRequest)(nil),                           // 17: com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest
-	(*SnapshotResponse)(nil),                          // 18: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse
-	(*OnboardingStateV2Request)(nil),                  // 19: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request
-	(*OnboardingStateV2Response)(nil),                 // 20: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Response
-	(*OnboardingStateForSequencerV2)(nil),             // 21: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateForSequencerV2
-	(*PruningStatusRequest)(nil),                      // 22: com.digitalasset.canton.sequencer.admin.v30.PruningStatusRequest
-	(*PruningStatusResponse)(nil),                     // 23: com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse
-	(*DisableMemberRequest)(nil),                      // 24: com.digitalasset.canton.sequencer.admin.v30.DisableMemberRequest
-	(*DisableMemberResponse)(nil),                     // 25: com.digitalasset.canton.sequencer.admin.v30.DisableMemberResponse
-	(*PerformLsuSequencingTestRequest)(nil),           // 26: com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestRequest
-	(*PerformLsuSequencingTestResponse)(nil),          // 27: com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestResponse
-	nil,                                               // 28: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry
-	nil,                                               // 29: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry
-	(*SnapshotResponse_Success)(nil),                  // 30: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success
-	(*SnapshotResponse_Failure)(nil),                  // 31: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Failure
-	(*SnapshotResponse_VersionedSuccess)(nil),         // 32: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.VersionedSuccess
-	(*durationpb.Duration)(nil),                       // 33: google.protobuf.Duration
-	(*timestamppb.Timestamp)(nil),                     // 34: google.protobuf.Timestamp
-	(*SequencerSnapshot)(nil),                         // 35: com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
-	(*SequencerPruningStatus)(nil),                    // 36: com.digitalasset.canton.sequencer.admin.v30.SequencerPruningStatus
-	(*v30.TrafficState)(nil),                          // 37: com.digitalasset.canton.protocol.v30.TrafficState
+	(*ListThroughputCapsRequest)(nil),                 // 17: com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsRequest
+	(*ListThroughputCapsResponse)(nil),                // 18: com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse
+	(*SnapshotRequest)(nil),                           // 19: com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest
+	(*SnapshotResponse)(nil),                          // 20: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse
+	(*OnboardingStateV2Request)(nil),                  // 21: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request
+	(*OnboardingStateV2Response)(nil),                 // 22: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Response
+	(*OnboardingStateForSequencerV2)(nil),             // 23: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateForSequencerV2
+	(*PruningStatusRequest)(nil),                      // 24: com.digitalasset.canton.sequencer.admin.v30.PruningStatusRequest
+	(*PruningStatusResponse)(nil),                     // 25: com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse
+	(*DisableMemberRequest)(nil),                      // 26: com.digitalasset.canton.sequencer.admin.v30.DisableMemberRequest
+	(*DisableMemberResponse)(nil),                     // 27: com.digitalasset.canton.sequencer.admin.v30.DisableMemberResponse
+	(*PerformLsuSequencingTestRequest)(nil),           // 28: com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestRequest
+	(*PerformLsuSequencingTestResponse)(nil),          // 29: com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestResponse
+	nil,                                               // 30: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry
+	nil,                                               // 31: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry
+	nil,                                               // 32: com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse.ConfigsEntry
+	(*SnapshotResponse_Success)(nil),                  // 33: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success
+	(*SnapshotResponse_Failure)(nil),                  // 34: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Failure
+	(*SnapshotResponse_VersionedSuccess)(nil),         // 35: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.VersionedSuccess
+	(*durationpb.Duration)(nil),                       // 36: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil),                     // 37: google.protobuf.Timestamp
+	(*SequencerSnapshot)(nil),                         // 38: com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
+	(*SequencerPruningStatus)(nil),                    // 39: com.digitalasset.canton.sequencer.admin.v30.SequencerPruningStatus
+	(*v30.TrafficState)(nil),                          // 40: com.digitalasset.canton.protocol.v30.TrafficState
 }
 var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_depIdxs = []int32{
-	33, // 0: com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenRequest.expires_in:type_name -> google.protobuf.Duration
-	34, // 1: com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	36, // 0: com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenRequest.expires_in:type_name -> google.protobuf.Duration
+	37, // 1: com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest.relative_timestamp:type_name -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest.RelativeTimestamp
-	28, // 3: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.traffic_states:type_name -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry
-	34, // 4: com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateRequest.timestamp:type_name -> google.protobuf.Timestamp
-	29, // 5: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.lsu_traffic_states:type_name -> com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry
+	30, // 3: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.traffic_states:type_name -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry
+	37, // 4: com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateRequest.timestamp:type_name -> google.protobuf.Timestamp
+	31, // 5: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.lsu_traffic_states:type_name -> com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry
 	12, // 6: com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapRequest.config:type_name -> com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfig
 	12, // 7: com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse.config:type_name -> com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfig
-	34, // 8: com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest.timestamp:type_name -> google.protobuf.Timestamp
-	30, // 9: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.success:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success
-	31, // 10: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.failure:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Failure
-	32, // 11: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.versioned_success:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.VersionedSuccess
-	34, // 12: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request.timestamp:type_name -> google.protobuf.Timestamp
-	35, // 13: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateForSequencerV2.sequencer_snapshot:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
-	36, // 14: com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse.pruning_status:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerPruningStatus
-	37, // 15: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry.value:type_name -> com.digitalasset.canton.protocol.v30.TrafficState
-	37, // 16: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry.value:type_name -> com.digitalasset.canton.protocol.v30.TrafficState
-	35, // 17: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success.state:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
-	22, // 18: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PruningStatus:input_type -> com.digitalasset.canton.sequencer.admin.v30.PruningStatusRequest
-	3,  // 19: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.TrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest
-	5,  // 20: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetTrafficPurchased:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetTrafficPurchasedRequest
-	7,  // 21: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetLsuTrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateRequest
-	10, // 22: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetLsuTrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateRequest
-	13, // 23: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetThroughputCap:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapRequest
-	15, // 24: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetThroughputCap:input_type -> com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapRequest
-	17, // 25: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.Snapshot:input_type -> com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest
-	19, // 26: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.OnboardingStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request
-	24, // 27: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.DisableMember:input_type -> com.digitalasset.canton.sequencer.admin.v30.DisableMemberRequest
-	1,  // 28: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GenerateAuthenticationToken:input_type -> com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenRequest
-	26, // 29: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PerformLsuSequencingTest:input_type -> com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestRequest
-	23, // 30: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PruningStatus:output_type -> com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse
-	4,  // 31: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.TrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse
-	6,  // 32: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetTrafficPurchased:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetTrafficPurchasedResponse
-	9,  // 33: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetLsuTrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateResponse
-	11, // 34: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetLsuTrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateResponse
-	14, // 35: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetThroughputCap:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapResponse
-	16, // 36: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetThroughputCap:output_type -> com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse
-	18, // 37: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.Snapshot:output_type -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse
-	20, // 38: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.OnboardingStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Response
-	25, // 39: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.DisableMember:output_type -> com.digitalasset.canton.sequencer.admin.v30.DisableMemberResponse
-	2,  // 40: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GenerateAuthenticationToken:output_type -> com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenResponse
-	27, // 41: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PerformLsuSequencingTest:output_type -> com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestResponse
-	30, // [30:42] is the sub-list for method output_type
-	18, // [18:30] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	32, // 8: com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse.configs:type_name -> com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse.ConfigsEntry
+	37, // 9: com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest.timestamp:type_name -> google.protobuf.Timestamp
+	33, // 10: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.success:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success
+	34, // 11: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.failure:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Failure
+	35, // 12: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.versioned_success:type_name -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.VersionedSuccess
+	37, // 13: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request.timestamp:type_name -> google.protobuf.Timestamp
+	38, // 14: com.digitalasset.canton.sequencer.admin.v30.OnboardingStateForSequencerV2.sequencer_snapshot:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
+	39, // 15: com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse.pruning_status:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerPruningStatus
+	40, // 16: com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse.TrafficStatesEntry.value:type_name -> com.digitalasset.canton.protocol.v30.TrafficState
+	40, // 17: com.digitalasset.canton.sequencer.admin.v30.LsuTrafficState.LsuTrafficStatesEntry.value:type_name -> com.digitalasset.canton.protocol.v30.TrafficState
+	12, // 18: com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse.ConfigsEntry.value:type_name -> com.digitalasset.canton.sequencer.admin.v30.IndividualThroughputCapConfig
+	38, // 19: com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse.Success.state:type_name -> com.digitalasset.canton.sequencer.admin.v30.SequencerSnapshot
+	24, // 20: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PruningStatus:input_type -> com.digitalasset.canton.sequencer.admin.v30.PruningStatusRequest
+	3,  // 21: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.TrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateRequest
+	5,  // 22: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetTrafficPurchased:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetTrafficPurchasedRequest
+	7,  // 23: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetLsuTrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateRequest
+	10, // 24: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetLsuTrafficControlState:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateRequest
+	13, // 25: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetThroughputCap:input_type -> com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapRequest
+	15, // 26: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetThroughputCap:input_type -> com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapRequest
+	17, // 27: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.ListThroughputCaps:input_type -> com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsRequest
+	19, // 28: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.Snapshot:input_type -> com.digitalasset.canton.sequencer.admin.v30.SnapshotRequest
+	21, // 29: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.OnboardingStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Request
+	26, // 30: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.DisableMember:input_type -> com.digitalasset.canton.sequencer.admin.v30.DisableMemberRequest
+	1,  // 31: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GenerateAuthenticationToken:input_type -> com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenRequest
+	28, // 32: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PerformLsuSequencingTest:input_type -> com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestRequest
+	25, // 33: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PruningStatus:output_type -> com.digitalasset.canton.sequencer.admin.v30.PruningStatusResponse
+	4,  // 34: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.TrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.TrafficControlStateResponse
+	6,  // 35: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetTrafficPurchased:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetTrafficPurchasedResponse
+	9,  // 36: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetLsuTrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.GetLsuTrafficControlStateResponse
+	11, // 37: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetLsuTrafficControlState:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetLsuTrafficControlStateResponse
+	14, // 38: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.SetThroughputCap:output_type -> com.digitalasset.canton.sequencer.admin.v30.SetThroughputCapResponse
+	16, // 39: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GetThroughputCap:output_type -> com.digitalasset.canton.sequencer.admin.v30.GetThroughputCapResponse
+	18, // 40: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.ListThroughputCaps:output_type -> com.digitalasset.canton.sequencer.admin.v30.ListThroughputCapsResponse
+	20, // 41: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.Snapshot:output_type -> com.digitalasset.canton.sequencer.admin.v30.SnapshotResponse
+	22, // 42: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.OnboardingStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.OnboardingStateV2Response
+	27, // 43: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.DisableMember:output_type -> com.digitalasset.canton.sequencer.admin.v30.DisableMemberResponse
+	2,  // 44: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.GenerateAuthenticationToken:output_type -> com.digitalasset.canton.sequencer.admin.v30.GenerateAuthenticationTokenResponse
+	29, // 45: com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService.PerformLsuSequencingTest:output_type -> com.digitalasset.canton.sequencer.admin.v30.PerformLsuSequencingTestResponse
+	33, // [33:46] is the sub-list for method output_type
+	20, // [20:33] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() {
@@ -1799,23 +1911,23 @@ func file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_s
 		(*TrafficControlStateRequest_RelativeTimestamp_)(nil),
 	}
 	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[6].OneofWrappers = []any{}
-	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[17].OneofWrappers = []any{
+	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[19].OneofWrappers = []any{
 		(*SnapshotResponse_Success_)(nil),
 		(*SnapshotResponse_Failure_)(nil),
 		(*SnapshotResponse_VersionedSuccess_)(nil),
 	}
-	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[18].OneofWrappers = []any{
+	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20].OneofWrappers = []any{
 		(*OnboardingStateV2Request_SequencerUid)(nil),
 		(*OnboardingStateV2Request_Timestamp)(nil),
 	}
-	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[20].OneofWrappers = []any{}
+	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_msgTypes[22].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDesc), len(file_com_digitalasset_canton_sequencer_admin_v30_sequencer_administration_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   32,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

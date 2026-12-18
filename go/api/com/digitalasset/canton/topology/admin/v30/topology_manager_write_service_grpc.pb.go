@@ -27,6 +27,7 @@ const (
 	TopologyManagerWriteService_ImportTopologySnapshotV2_FullMethodName     = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/ImportTopologySnapshotV2"
 	TopologyManagerWriteService_SignTransactions_FullMethodName             = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/SignTransactions"
 	TopologyManagerWriteService_GenerateTransactions_FullMethodName         = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/GenerateTransactions"
+	TopologyManagerWriteService_GenerateAndSignTransactions_FullMethodName  = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/GenerateAndSignTransactions"
 	TopologyManagerWriteService_CreateTemporaryTopologyStore_FullMethodName = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/CreateTemporaryTopologyStore"
 	TopologyManagerWriteService_DropTemporaryTopologyStore_FullMethodName   = "/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/DropTemporaryTopologyStore"
 )
@@ -42,6 +43,7 @@ type TopologyManagerWriteServiceClient interface {
 	ImportTopologySnapshotV2(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[ImportTopologySnapshotV2Request, ImportTopologySnapshotV2Response], error)
 	SignTransactions(ctx context.Context, in *SignTransactionsRequest, opts ...grpc.CallOption) (*SignTransactionsResponse, error)
 	GenerateTransactions(ctx context.Context, in *GenerateTransactionsRequest, opts ...grpc.CallOption) (*GenerateTransactionsResponse, error)
+	GenerateAndSignTransactions(ctx context.Context, in *GenerateAndSignTransactionsRequest, opts ...grpc.CallOption) (*GenerateAndSignTransactionsResponse, error)
 	CreateTemporaryTopologyStore(ctx context.Context, in *CreateTemporaryTopologyStoreRequest, opts ...grpc.CallOption) (*CreateTemporaryTopologyStoreResponse, error)
 	DropTemporaryTopologyStore(ctx context.Context, in *DropTemporaryTopologyStoreRequest, opts ...grpc.CallOption) (*DropTemporaryTopologyStoreResponse, error)
 }
@@ -121,6 +123,16 @@ func (c *topologyManagerWriteServiceClient) GenerateTransactions(ctx context.Con
 	return out, nil
 }
 
+func (c *topologyManagerWriteServiceClient) GenerateAndSignTransactions(ctx context.Context, in *GenerateAndSignTransactionsRequest, opts ...grpc.CallOption) (*GenerateAndSignTransactionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GenerateAndSignTransactionsResponse)
+	err := c.cc.Invoke(ctx, TopologyManagerWriteService_GenerateAndSignTransactions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *topologyManagerWriteServiceClient) CreateTemporaryTopologyStore(ctx context.Context, in *CreateTemporaryTopologyStoreRequest, opts ...grpc.CallOption) (*CreateTemporaryTopologyStoreResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateTemporaryTopologyStoreResponse)
@@ -152,6 +164,7 @@ type TopologyManagerWriteServiceServer interface {
 	ImportTopologySnapshotV2(grpc.ClientStreamingServer[ImportTopologySnapshotV2Request, ImportTopologySnapshotV2Response]) error
 	SignTransactions(context.Context, *SignTransactionsRequest) (*SignTransactionsResponse, error)
 	GenerateTransactions(context.Context, *GenerateTransactionsRequest) (*GenerateTransactionsResponse, error)
+	GenerateAndSignTransactions(context.Context, *GenerateAndSignTransactionsRequest) (*GenerateAndSignTransactionsResponse, error)
 	CreateTemporaryTopologyStore(context.Context, *CreateTemporaryTopologyStoreRequest) (*CreateTemporaryTopologyStoreResponse, error)
 	DropTemporaryTopologyStore(context.Context, *DropTemporaryTopologyStoreRequest) (*DropTemporaryTopologyStoreResponse, error)
 	mustEmbedUnimplementedTopologyManagerWriteServiceServer()
@@ -181,6 +194,9 @@ func (UnimplementedTopologyManagerWriteServiceServer) SignTransactions(context.C
 }
 func (UnimplementedTopologyManagerWriteServiceServer) GenerateTransactions(context.Context, *GenerateTransactionsRequest) (*GenerateTransactionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateTransactions not implemented")
+}
+func (UnimplementedTopologyManagerWriteServiceServer) GenerateAndSignTransactions(context.Context, *GenerateAndSignTransactionsRequest) (*GenerateAndSignTransactionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GenerateAndSignTransactions not implemented")
 }
 func (UnimplementedTopologyManagerWriteServiceServer) CreateTemporaryTopologyStore(context.Context, *CreateTemporaryTopologyStoreRequest) (*CreateTemporaryTopologyStoreResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateTemporaryTopologyStore not implemented")
@@ -296,6 +312,24 @@ func _TopologyManagerWriteService_GenerateTransactions_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TopologyManagerWriteService_GenerateAndSignTransactions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GenerateAndSignTransactionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TopologyManagerWriteServiceServer).GenerateAndSignTransactions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TopologyManagerWriteService_GenerateAndSignTransactions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TopologyManagerWriteServiceServer).GenerateAndSignTransactions(ctx, req.(*GenerateAndSignTransactionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _TopologyManagerWriteService_CreateTemporaryTopologyStore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateTemporaryTopologyStoreRequest)
 	if err := dec(in); err != nil {
@@ -354,6 +388,10 @@ var TopologyManagerWriteService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GenerateTransactions",
 			Handler:    _TopologyManagerWriteService_GenerateTransactions_Handler,
+		},
+		{
+			MethodName: "GenerateAndSignTransactions",
+			Handler:    _TopologyManagerWriteService_GenerateAndSignTransactions_Handler,
 		},
 		{
 			MethodName: "CreateTemporaryTopologyStore",

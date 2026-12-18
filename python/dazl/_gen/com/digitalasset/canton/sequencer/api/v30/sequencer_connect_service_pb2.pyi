@@ -5,6 +5,7 @@
 from ....protocol.v30 import topology_pb2 as _topology_pb2
 from ....protocol.v31 import sequencing_pb2 as _sequencing_pb2
 from ....protocol.v32 import sequencing_pb2 as _sequencing_pb2_1
+from ....protocol.v33 import sequencing_pb2 as _sequencing_pb2_1_1
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -48,12 +49,14 @@ class SequencerConnect(_message.Message):
         __slots__ = ()
         def __init__(self) -> None: ...
     class GetSynchronizerParametersResponse(_message.Message):
-        __slots__ = ("v31", "v32")
+        __slots__ = ("v31", "v32", "v33")
         V31_FIELD_NUMBER: _ClassVar[int]
         V32_FIELD_NUMBER: _ClassVar[int]
+        V33_FIELD_NUMBER: _ClassVar[int]
         v31: _sequencing_pb2.StaticSynchronizerParameters
         v32: _sequencing_pb2_1.StaticSynchronizerParameters
-        def __init__(self, v31: _Optional[_Union[_sequencing_pb2.StaticSynchronizerParameters, _Mapping]] = ..., v32: _Optional[_Union[_sequencing_pb2_1.StaticSynchronizerParameters, _Mapping]] = ...) -> None: ...
+        v33: _sequencing_pb2_1_1.StaticSynchronizerParameters
+        def __init__(self, v31: _Optional[_Union[_sequencing_pb2.StaticSynchronizerParameters, _Mapping]] = ..., v32: _Optional[_Union[_sequencing_pb2_1.StaticSynchronizerParameters, _Mapping]] = ..., v33: _Optional[_Union[_sequencing_pb2_1_1.StaticSynchronizerParameters, _Mapping]] = ...) -> None: ...
     class VerifyActiveRequest(_message.Message):
         __slots__ = ()
         def __init__(self) -> None: ...

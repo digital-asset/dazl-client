@@ -1660,6 +1660,444 @@ func (x *GetIntervalsBehindForCounterParticipantsResponse) GetIntervalsBehind() 
 	return nil
 }
 
+type LookupComputedAcsDigestsRequest struct {
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	SynchronizerId             string                 `protobuf:"bytes,1,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	TimeRange                  *TimeRange             `protobuf:"bytes,2,opt,name=time_range,json=timeRange,proto3" json:"time_range,omitempty"`
+	CounterparticipantId       string                 `protobuf:"bytes,3,opt,name=counterparticipant_id,json=counterparticipantId,proto3" json:"counterparticipant_id,omitempty"`
+	IncludeIntermediateDigests bool                   `protobuf:"varint,4,opt,name=include_intermediate_digests,json=includeIntermediateDigests,proto3" json:"include_intermediate_digests,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *LookupComputedAcsDigestsRequest) Reset() {
+	*x = LookupComputedAcsDigestsRequest{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LookupComputedAcsDigestsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LookupComputedAcsDigestsRequest) ProtoMessage() {}
+
+func (x *LookupComputedAcsDigestsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LookupComputedAcsDigestsRequest.ProtoReflect.Descriptor instead.
+func (*LookupComputedAcsDigestsRequest) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *LookupComputedAcsDigestsRequest) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *LookupComputedAcsDigestsRequest) GetTimeRange() *TimeRange {
+	if x != nil {
+		return x.TimeRange
+	}
+	return nil
+}
+
+func (x *LookupComputedAcsDigestsRequest) GetCounterparticipantId() string {
+	if x != nil {
+		return x.CounterparticipantId
+	}
+	return ""
+}
+
+func (x *LookupComputedAcsDigestsRequest) GetIncludeIntermediateDigests() bool {
+	if x != nil {
+		return x.IncludeIntermediateDigests
+	}
+	return false
+}
+
+type LookupComputedAcsDigestsResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SynchronizerId string                 `protobuf:"bytes,1,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	Digests        []*ComputedAcsDigest   `protobuf:"bytes,2,rep,name=digests,proto3" json:"digests,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *LookupComputedAcsDigestsResponse) Reset() {
+	*x = LookupComputedAcsDigestsResponse{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LookupComputedAcsDigestsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LookupComputedAcsDigestsResponse) ProtoMessage() {}
+
+func (x *LookupComputedAcsDigestsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LookupComputedAcsDigestsResponse.ProtoReflect.Descriptor instead.
+func (*LookupComputedAcsDigestsResponse) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *LookupComputedAcsDigestsResponse) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *LookupComputedAcsDigestsResponse) GetDigests() []*ComputedAcsDigest {
+	if x != nil {
+		return x.Digests
+	}
+	return nil
+}
+
+type ComputedAcsDigest struct {
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	CounterparticipantId     string                 `protobuf:"bytes,1,opt,name=counterparticipant_id,json=counterparticipantId,proto3" json:"counterparticipant_id,omitempty"`
+	Validity                 *TimeRange             `protobuf:"bytes,2,opt,name=validity,proto3" json:"validity,omitempty"`
+	IsIntermediateCheckpoint bool                   `protobuf:"varint,3,opt,name=is_intermediate_checkpoint,json=isIntermediateCheckpoint,proto3" json:"is_intermediate_checkpoint,omitempty"`
+	DigestHash               []byte                 `protobuf:"bytes,4,opt,name=digest_hash,json=digestHash,proto3" json:"digest_hash,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ComputedAcsDigest) Reset() {
+	*x = ComputedAcsDigest{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComputedAcsDigest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComputedAcsDigest) ProtoMessage() {}
+
+func (x *ComputedAcsDigest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComputedAcsDigest.ProtoReflect.Descriptor instead.
+func (*ComputedAcsDigest) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ComputedAcsDigest) GetCounterparticipantId() string {
+	if x != nil {
+		return x.CounterparticipantId
+	}
+	return ""
+}
+
+func (x *ComputedAcsDigest) GetValidity() *TimeRange {
+	if x != nil {
+		return x.Validity
+	}
+	return nil
+}
+
+func (x *ComputedAcsDigest) GetIsIntermediateCheckpoint() bool {
+	if x != nil {
+		return x.IsIntermediateCheckpoint
+	}
+	return false
+}
+
+func (x *ComputedAcsDigest) GetDigestHash() []byte {
+	if x != nil {
+		return x.DigestHash
+	}
+	return nil
+}
+
+type LookupAcsCommitmentStatesRequest struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	SynchronizerId       string                 `protobuf:"bytes,1,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	TimeRange            *TimeRange             `protobuf:"bytes,2,opt,name=time_range,json=timeRange,proto3" json:"time_range,omitempty"`
+	CounterparticipantId string                 `protobuf:"bytes,3,opt,name=counterparticipant_id,json=counterparticipantId,proto3" json:"counterparticipant_id,omitempty"`
+	Limit                uint32                 `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *LookupAcsCommitmentStatesRequest) Reset() {
+	*x = LookupAcsCommitmentStatesRequest{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LookupAcsCommitmentStatesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LookupAcsCommitmentStatesRequest) ProtoMessage() {}
+
+func (x *LookupAcsCommitmentStatesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LookupAcsCommitmentStatesRequest.ProtoReflect.Descriptor instead.
+func (*LookupAcsCommitmentStatesRequest) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *LookupAcsCommitmentStatesRequest) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *LookupAcsCommitmentStatesRequest) GetTimeRange() *TimeRange {
+	if x != nil {
+		return x.TimeRange
+	}
+	return nil
+}
+
+func (x *LookupAcsCommitmentStatesRequest) GetCounterparticipantId() string {
+	if x != nil {
+		return x.CounterparticipantId
+	}
+	return ""
+}
+
+func (x *LookupAcsCommitmentStatesRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type LookupAcsCommitmentStatesResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	SynchronizerId      string                 `protobuf:"bytes,1,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	AcsCommitmentStates []*AcsCommitmentState  `protobuf:"bytes,2,rep,name=acs_commitment_states,json=acsCommitmentStates,proto3" json:"acs_commitment_states,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *LookupAcsCommitmentStatesResponse) Reset() {
+	*x = LookupAcsCommitmentStatesResponse{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LookupAcsCommitmentStatesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LookupAcsCommitmentStatesResponse) ProtoMessage() {}
+
+func (x *LookupAcsCommitmentStatesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LookupAcsCommitmentStatesResponse.ProtoReflect.Descriptor instead.
+func (*LookupAcsCommitmentStatesResponse) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *LookupAcsCommitmentStatesResponse) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *LookupAcsCommitmentStatesResponse) GetAcsCommitmentStates() []*AcsCommitmentState {
+	if x != nil {
+		return x.AcsCommitmentStates
+	}
+	return nil
+}
+
+type AcsCommitmentState struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	CounterparticipantId string                 `protobuf:"bytes,1,opt,name=counterparticipant_id,json=counterparticipantId,proto3" json:"counterparticipant_id,omitempty"`
+	Validity             *TimeRange             `protobuf:"bytes,2,opt,name=validity,proto3" json:"validity,omitempty"`
+	// Types that are valid to be assigned to State:
+	//
+	//	*AcsCommitmentState_Outstanding_
+	//	*AcsCommitmentState_Mismatch_
+	//	*AcsCommitmentState_Match_
+	//	*AcsCommitmentState_Unexpected_
+	State         isAcsCommitmentState_State `protobuf_oneof:"state"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentState) Reset() {
+	*x = AcsCommitmentState{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentState) ProtoMessage() {}
+
+func (x *AcsCommitmentState) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentState.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentState) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *AcsCommitmentState) GetCounterparticipantId() string {
+	if x != nil {
+		return x.CounterparticipantId
+	}
+	return ""
+}
+
+func (x *AcsCommitmentState) GetValidity() *TimeRange {
+	if x != nil {
+		return x.Validity
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState) GetState() isAcsCommitmentState_State {
+	if x != nil {
+		return x.State
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState) GetOutstanding() *AcsCommitmentState_Outstanding {
+	if x != nil {
+		if x, ok := x.State.(*AcsCommitmentState_Outstanding_); ok {
+			return x.Outstanding
+		}
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState) GetMismatch() *AcsCommitmentState_Mismatch {
+	if x != nil {
+		if x, ok := x.State.(*AcsCommitmentState_Mismatch_); ok {
+			return x.Mismatch
+		}
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState) GetMatch() *AcsCommitmentState_Match {
+	if x != nil {
+		if x, ok := x.State.(*AcsCommitmentState_Match_); ok {
+			return x.Match
+		}
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState) GetUnexpected() *AcsCommitmentState_Unexpected {
+	if x != nil {
+		if x, ok := x.State.(*AcsCommitmentState_Unexpected_); ok {
+			return x.Unexpected
+		}
+	}
+	return nil
+}
+
+type isAcsCommitmentState_State interface {
+	isAcsCommitmentState_State()
+}
+
+type AcsCommitmentState_Outstanding_ struct {
+	Outstanding *AcsCommitmentState_Outstanding `protobuf:"bytes,3,opt,name=outstanding,proto3,oneof"`
+}
+
+type AcsCommitmentState_Mismatch_ struct {
+	Mismatch *AcsCommitmentState_Mismatch `protobuf:"bytes,4,opt,name=mismatch,proto3,oneof"`
+}
+
+type AcsCommitmentState_Match_ struct {
+	Match *AcsCommitmentState_Match `protobuf:"bytes,5,opt,name=match,proto3,oneof"`
+}
+
+type AcsCommitmentState_Unexpected_ struct {
+	Unexpected *AcsCommitmentState_Unexpected `protobuf:"bytes,6,opt,name=unexpected,proto3,oneof"`
+}
+
+func (*AcsCommitmentState_Outstanding_) isAcsCommitmentState_State() {}
+
+func (*AcsCommitmentState_Mismatch_) isAcsCommitmentState_State() {}
+
+func (*AcsCommitmentState_Match_) isAcsCommitmentState_State() {}
+
+func (*AcsCommitmentState_Unexpected_) isAcsCommitmentState_State() {}
+
 type CountInFlightRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	SynchronizerId string                 `protobuf:"bytes,1,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
@@ -1669,7 +2107,7 @@ type CountInFlightRequest struct {
 
 func (x *CountInFlightRequest) Reset() {
 	*x = CountInFlightRequest{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[28]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1681,7 +2119,7 @@ func (x *CountInFlightRequest) String() string {
 func (*CountInFlightRequest) ProtoMessage() {}
 
 func (x *CountInFlightRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[28]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1694,7 +2132,7 @@ func (x *CountInFlightRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountInFlightRequest.ProtoReflect.Descriptor instead.
 func (*CountInFlightRequest) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{28}
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CountInFlightRequest) GetSynchronizerId() string {
@@ -1714,7 +2152,7 @@ type CountInFlightResponse struct {
 
 func (x *CountInFlightResponse) Reset() {
 	*x = CountInFlightResponse{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[29]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1726,7 +2164,7 @@ func (x *CountInFlightResponse) String() string {
 func (*CountInFlightResponse) ProtoMessage() {}
 
 func (x *CountInFlightResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[29]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1739,7 +2177,7 @@ func (x *CountInFlightResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountInFlightResponse.ProtoReflect.Descriptor instead.
 func (*CountInFlightResponse) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{29}
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CountInFlightResponse) GetPendingSubmissions() uint32 {
@@ -1773,7 +2211,7 @@ type ContractState_SynchronizerState struct {
 
 func (x *ContractState_SynchronizerState) Reset() {
 	*x = ContractState_SynchronizerState{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[30]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1785,7 +2223,7 @@ func (x *ContractState_SynchronizerState) String() string {
 func (*ContractState_SynchronizerState) ProtoMessage() {}
 
 func (x *ContractState_SynchronizerState) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[30]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1902,7 +2340,7 @@ type ContractState_Created struct {
 
 func (x *ContractState_Created) Reset() {
 	*x = ContractState_Created{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[31]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1914,7 +2352,7 @@ func (x *ContractState_Created) String() string {
 func (*ContractState_Created) ProtoMessage() {}
 
 func (x *ContractState_Created) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[31]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1940,7 +2378,7 @@ type ContractState_Assigned struct {
 
 func (x *ContractState_Assigned) Reset() {
 	*x = ContractState_Assigned{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[32]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1952,7 +2390,7 @@ func (x *ContractState_Assigned) String() string {
 func (*ContractState_Assigned) ProtoMessage() {}
 
 func (x *ContractState_Assigned) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[32]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1990,7 +2428,7 @@ type ContractState_Archived struct {
 
 func (x *ContractState_Archived) Reset() {
 	*x = ContractState_Archived{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[33]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2002,7 +2440,7 @@ func (x *ContractState_Archived) String() string {
 func (*ContractState_Archived) ProtoMessage() {}
 
 func (x *ContractState_Archived) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[33]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2029,7 +2467,7 @@ type ContractState_Unassigned struct {
 
 func (x *ContractState_Unassigned) Reset() {
 	*x = ContractState_Unassigned{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[34]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2041,7 +2479,7 @@ func (x *ContractState_Unassigned) String() string {
 func (*ContractState_Unassigned) ProtoMessage() {}
 
 func (x *ContractState_Unassigned) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[34]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2086,7 +2524,7 @@ type ContractState_Unknown struct {
 
 func (x *ContractState_Unknown) Reset() {
 	*x = ContractState_Unknown{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[35]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2098,7 +2536,7 @@ func (x *ContractState_Unknown) String() string {
 func (*ContractState_Unknown) ProtoMessage() {}
 
 func (x *ContractState_Unknown) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[35]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2123,7 +2561,7 @@ type ContractState_ReassignmentId struct {
 
 func (x *ContractState_ReassignmentId) Reset() {
 	*x = ContractState_ReassignmentId{}
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[36]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2135,7 +2573,7 @@ func (x *ContractState_ReassignmentId) String() string {
 func (*ContractState_ReassignmentId) ProtoMessage() {}
 
 func (x *ContractState_ReassignmentId) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[36]
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2156,6 +2594,190 @@ func (x *ContractState_ReassignmentId) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+type AcsCommitmentState_Outstanding struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ExpectedDigestHash []byte                 `protobuf:"bytes,1,opt,name=expected_digest_hash,json=expectedDigestHash,proto3" json:"expected_digest_hash,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentState_Outstanding) Reset() {
+	*x = AcsCommitmentState_Outstanding{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentState_Outstanding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentState_Outstanding) ProtoMessage() {}
+
+func (x *AcsCommitmentState_Outstanding) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentState_Outstanding.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentState_Outstanding) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{33, 0}
+}
+
+func (x *AcsCommitmentState_Outstanding) GetExpectedDigestHash() []byte {
+	if x != nil {
+		return x.ExpectedDigestHash
+	}
+	return nil
+}
+
+type AcsCommitmentState_Mismatch struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ExpectedDigestHash []byte                 `protobuf:"bytes,1,opt,name=expected_digest_hash,json=expectedDigestHash,proto3" json:"expected_digest_hash,omitempty"`
+	ReceivedDigestHash []byte                 `protobuf:"bytes,2,opt,name=received_digest_hash,json=receivedDigestHash,proto3" json:"received_digest_hash,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentState_Mismatch) Reset() {
+	*x = AcsCommitmentState_Mismatch{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentState_Mismatch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentState_Mismatch) ProtoMessage() {}
+
+func (x *AcsCommitmentState_Mismatch) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentState_Mismatch.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentState_Mismatch) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{33, 1}
+}
+
+func (x *AcsCommitmentState_Mismatch) GetExpectedDigestHash() []byte {
+	if x != nil {
+		return x.ExpectedDigestHash
+	}
+	return nil
+}
+
+func (x *AcsCommitmentState_Mismatch) GetReceivedDigestHash() []byte {
+	if x != nil {
+		return x.ReceivedDigestHash
+	}
+	return nil
+}
+
+type AcsCommitmentState_Match struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DigestHash    []byte                 `protobuf:"bytes,1,opt,name=digest_hash,json=digestHash,proto3" json:"digest_hash,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentState_Match) Reset() {
+	*x = AcsCommitmentState_Match{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentState_Match) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentState_Match) ProtoMessage() {}
+
+func (x *AcsCommitmentState_Match) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentState_Match.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentState_Match) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{33, 2}
+}
+
+func (x *AcsCommitmentState_Match) GetDigestHash() []byte {
+	if x != nil {
+		return x.DigestHash
+	}
+	return nil
+}
+
+type AcsCommitmentState_Unexpected struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ReceivedDigestHash []byte                 `protobuf:"bytes,1,opt,name=received_digest_hash,json=receivedDigestHash,proto3" json:"received_digest_hash,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentState_Unexpected) Reset() {
+	*x = AcsCommitmentState_Unexpected{}
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentState_Unexpected) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentState_Unexpected) ProtoMessage() {}
+
+func (x *AcsCommitmentState_Unexpected) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentState_Unexpected.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentState_Unexpected) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDescGZIP(), []int{33, 3}
+}
+
+func (x *AcsCommitmentState_Unexpected) GetReceivedDigestHash() []byte {
+	if x != nil {
+		return x.ReceivedDigestHash
+	}
+	return nil
 }
 
 var File_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto protoreflect.FileDescriptor
@@ -2292,7 +2914,52 @@ const file_com_digitalasset_canton_admin_participant_v30_participant_inspection_
 	"\n" +
 	"_threshold\"\xa4\x01\n" +
 	"0GetIntervalsBehindForCounterParticipantsResponse\x12p\n" +
-	"\x10intervals_behind\x18\x01 \x03(\v2E.com.digitalasset.canton.admin.participant.v30.CounterParticipantInfoR\x0fintervalsBehind\"?\n" +
+	"\x10intervals_behind\x18\x01 \x03(\v2E.com.digitalasset.canton.admin.participant.v30.CounterParticipantInfoR\x0fintervalsBehind\"\x9a\x02\n" +
+	"\x1fLookupComputedAcsDigestsRequest\x12'\n" +
+	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\x12W\n" +
+	"\n" +
+	"time_range\x18\x02 \x01(\v28.com.digitalasset.canton.admin.participant.v30.TimeRangeR\ttimeRange\x123\n" +
+	"\x15counterparticipant_id\x18\x03 \x01(\tR\x14counterparticipantId\x12@\n" +
+	"\x1cinclude_intermediate_digests\x18\x04 \x01(\bR\x1aincludeIntermediateDigests\"\xa7\x01\n" +
+	" LookupComputedAcsDigestsResponse\x12'\n" +
+	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\x12Z\n" +
+	"\adigests\x18\x02 \x03(\v2@.com.digitalasset.canton.admin.participant.v30.ComputedAcsDigestR\adigests\"\xfd\x01\n" +
+	"\x11ComputedAcsDigest\x123\n" +
+	"\x15counterparticipant_id\x18\x01 \x01(\tR\x14counterparticipantId\x12T\n" +
+	"\bvalidity\x18\x02 \x01(\v28.com.digitalasset.canton.admin.participant.v30.TimeRangeR\bvalidity\x12<\n" +
+	"\x1ais_intermediate_checkpoint\x18\x03 \x01(\bR\x18isIntermediateCheckpoint\x12\x1f\n" +
+	"\vdigest_hash\x18\x04 \x01(\fR\n" +
+	"digestHash\"\xef\x01\n" +
+	" LookupAcsCommitmentStatesRequest\x12'\n" +
+	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\x12W\n" +
+	"\n" +
+	"time_range\x18\x02 \x01(\v28.com.digitalasset.canton.admin.participant.v30.TimeRangeR\ttimeRange\x123\n" +
+	"\x15counterparticipant_id\x18\x03 \x01(\tR\x14counterparticipantId\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\rR\x05limit\"\xc3\x01\n" +
+	"!LookupAcsCommitmentStatesResponse\x12'\n" +
+	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\x12u\n" +
+	"\x15acs_commitment_states\x18\x02 \x03(\v2A.com.digitalasset.canton.admin.participant.v30.AcsCommitmentStateR\x13acsCommitmentStates\"\xf1\x06\n" +
+	"\x12AcsCommitmentState\x123\n" +
+	"\x15counterparticipant_id\x18\x01 \x01(\tR\x14counterparticipantId\x12T\n" +
+	"\bvalidity\x18\x02 \x01(\v28.com.digitalasset.canton.admin.participant.v30.TimeRangeR\bvalidity\x12q\n" +
+	"\voutstanding\x18\x03 \x01(\v2M.com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.OutstandingH\x00R\voutstanding\x12h\n" +
+	"\bmismatch\x18\x04 \x01(\v2J.com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.MismatchH\x00R\bmismatch\x12_\n" +
+	"\x05match\x18\x05 \x01(\v2G.com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.MatchH\x00R\x05match\x12n\n" +
+	"\n" +
+	"unexpected\x18\x06 \x01(\v2L.com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.UnexpectedH\x00R\n" +
+	"unexpected\x1a?\n" +
+	"\vOutstanding\x120\n" +
+	"\x14expected_digest_hash\x18\x01 \x01(\fR\x12expectedDigestHash\x1an\n" +
+	"\bMismatch\x120\n" +
+	"\x14expected_digest_hash\x18\x01 \x01(\fR\x12expectedDigestHash\x120\n" +
+	"\x14received_digest_hash\x18\x02 \x01(\fR\x12receivedDigestHash\x1a(\n" +
+	"\x05Match\x12\x1f\n" +
+	"\vdigest_hash\x18\x01 \x01(\fR\n" +
+	"digestHash\x1a>\n" +
+	"\n" +
+	"Unexpected\x120\n" +
+	"\x14received_digest_hash\x18\x01 \x01(\fR\x12receivedDigestHashB\a\n" +
+	"\x05state\"?\n" +
 	"\x14CountInFlightRequest\x12'\n" +
 	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\"{\n" +
 	"\x15CountInFlightResponse\x12/\n" +
@@ -2308,7 +2975,7 @@ const file_com_digitalasset_canton_admin_participant_v30_participant_inspection_
 	"!SENT_COMMITMENT_STATE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bSENT_COMMITMENT_STATE_MATCH\x10\x01\x12\"\n" +
 	"\x1eSENT_COMMITMENT_STATE_MISMATCH\x10\x02\x12&\n" +
-	"\"SENT_COMMITMENT_STATE_NOT_COMPARED\x10\x032\x83\x0e\n" +
+	"\"SENT_COMMITMENT_STATE_NOT_COMPARED\x10\x032\x82\x11\n" +
 	"\x1cParticipantInspectionService\x12\xa9\x01\n" +
 	"\x12LookupOffsetByTime\x12H.com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeRequest\x1aI.com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeResponse\x12\x9f\x01\n" +
 	"\x0eOpenCommitment\x12D.com.digitalasset.canton.admin.participant.v30.OpenCommitmentRequest\x1aE.com.digitalasset.canton.admin.participant.v30.OpenCommitmentResponse0\x01\x12\xc3\x01\n" +
@@ -2317,7 +2984,9 @@ const file_com_digitalasset_canton_admin_participant_v30_participant_inspection_
 	"\x1cLookupReceivedAcsCommitments\x12R.com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsRequest\x1aS.com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsResponse\x12\xdc\x01\n" +
 	"#SetConfigForSlowCounterParticipants\x12Y.com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsRequest\x1aZ.com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsResponse\x12\xdc\x01\n" +
 	"#GetConfigForSlowCounterParticipants\x12Y.com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsRequest\x1aZ.com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsResponse\x12\xeb\x01\n" +
-	"(GetIntervalsBehindForCounterParticipants\x12^.com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsRequest\x1a_.com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse\x12\x9a\x01\n" +
+	"(GetIntervalsBehindForCounterParticipants\x12^.com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsRequest\x1a_.com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse\x12\xbb\x01\n" +
+	"\x18LookupComputedAcsDigests\x12N.com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsRequest\x1aO.com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsResponse\x12\xbe\x01\n" +
+	"\x19LookupAcsCommitmentStates\x12O.com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesRequest\x1aP.com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesResponse\x12\x9a\x01\n" +
 	"\rCountInFlight\x12C.com.digitalasset.canton.admin.participant.v30.CountInFlightRequest\x1aD.com.digitalasset.canton.admin.participant.v30.CountInFlightResponseB^Z\\github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/admin/participant/v30b\x06proto3"
 
 var (
@@ -2333,7 +3002,7 @@ func file_com_digitalasset_canton_admin_participant_v30_participant_inspection_s
 }
 
 var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
 var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_goTypes = []any{
 	(ReceivedCommitmentState)(0),                             // 0: com.digitalasset.canton.admin.participant.v30.ReceivedCommitmentState
 	(SentCommitmentState)(0),                                 // 1: com.digitalasset.canton.admin.participant.v30.SentCommitmentState
@@ -2365,31 +3034,41 @@ var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_se
 	(*CounterParticipantInfo)(nil),                           // 27: com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo
 	(*GetIntervalsBehindForCounterParticipantsRequest)(nil),  // 28: com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsRequest
 	(*GetIntervalsBehindForCounterParticipantsResponse)(nil), // 29: com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse
-	(*CountInFlightRequest)(nil),                             // 30: com.digitalasset.canton.admin.participant.v30.CountInFlightRequest
-	(*CountInFlightResponse)(nil),                            // 31: com.digitalasset.canton.admin.participant.v30.CountInFlightResponse
-	(*ContractState_SynchronizerState)(nil),                  // 32: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState
-	(*ContractState_Created)(nil),                            // 33: com.digitalasset.canton.admin.participant.v30.ContractState.Created
-	(*ContractState_Assigned)(nil),                           // 34: com.digitalasset.canton.admin.participant.v30.ContractState.Assigned
-	(*ContractState_Archived)(nil),                           // 35: com.digitalasset.canton.admin.participant.v30.ContractState.Archived
-	(*ContractState_Unassigned)(nil),                         // 36: com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned
-	(*ContractState_Unknown)(nil),                            // 37: com.digitalasset.canton.admin.participant.v30.ContractState.Unknown
-	(*ContractState_ReassignmentId)(nil),                     // 38: com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
-	(*timestamppb.Timestamp)(nil),                            // 39: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),                              // 40: google.protobuf.Duration
+	(*LookupComputedAcsDigestsRequest)(nil),                  // 30: com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsRequest
+	(*LookupComputedAcsDigestsResponse)(nil),                 // 31: com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsResponse
+	(*ComputedAcsDigest)(nil),                                // 32: com.digitalasset.canton.admin.participant.v30.ComputedAcsDigest
+	(*LookupAcsCommitmentStatesRequest)(nil),                 // 33: com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesRequest
+	(*LookupAcsCommitmentStatesResponse)(nil),                // 34: com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesResponse
+	(*AcsCommitmentState)(nil),                               // 35: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState
+	(*CountInFlightRequest)(nil),                             // 36: com.digitalasset.canton.admin.participant.v30.CountInFlightRequest
+	(*CountInFlightResponse)(nil),                            // 37: com.digitalasset.canton.admin.participant.v30.CountInFlightResponse
+	(*ContractState_SynchronizerState)(nil),                  // 38: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState
+	(*ContractState_Created)(nil),                            // 39: com.digitalasset.canton.admin.participant.v30.ContractState.Created
+	(*ContractState_Assigned)(nil),                           // 40: com.digitalasset.canton.admin.participant.v30.ContractState.Assigned
+	(*ContractState_Archived)(nil),                           // 41: com.digitalasset.canton.admin.participant.v30.ContractState.Archived
+	(*ContractState_Unassigned)(nil),                         // 42: com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned
+	(*ContractState_Unknown)(nil),                            // 43: com.digitalasset.canton.admin.participant.v30.ContractState.Unknown
+	(*ContractState_ReassignmentId)(nil),                     // 44: com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
+	(*AcsCommitmentState_Outstanding)(nil),                   // 45: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Outstanding
+	(*AcsCommitmentState_Mismatch)(nil),                      // 46: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Mismatch
+	(*AcsCommitmentState_Match)(nil),                         // 47: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Match
+	(*AcsCommitmentState_Unexpected)(nil),                    // 48: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Unexpected
+	(*timestamppb.Timestamp)(nil),                            // 49: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),                              // 50: google.protobuf.Duration
 }
 var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_depIdxs = []int32{
-	39, // 0: com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeRequest.timestamp:type_name -> google.protobuf.Timestamp
-	39, // 1: com.digitalasset.canton.admin.participant.v30.OpenCommitmentRequest.period_end_tick:type_name -> google.protobuf.Timestamp
-	39, // 2: com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsRequest.timestamp:type_name -> google.protobuf.Timestamp
-	32, // 3: com.digitalasset.canton.admin.participant.v30.CommitmentContract.states:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState
+	49, // 0: com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeRequest.timestamp:type_name -> google.protobuf.Timestamp
+	49, // 1: com.digitalasset.canton.admin.participant.v30.OpenCommitmentRequest.period_end_tick:type_name -> google.protobuf.Timestamp
+	49, // 2: com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsRequest.timestamp:type_name -> google.protobuf.Timestamp
+	38, // 3: com.digitalasset.canton.admin.participant.v30.CommitmentContract.states:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState
 	14, // 4: com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsRequest.time_ranges:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerTimeRange
 	0,  // 5: com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsRequest.commitment_state:type_name -> com.digitalasset.canton.admin.participant.v30.ReceivedCommitmentState
 	17, // 6: com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsResponse.received:type_name -> com.digitalasset.canton.admin.participant.v30.ReceivedAcsCommitmentPerSynchronizer
-	39, // 7: com.digitalasset.canton.admin.participant.v30.TimeRange.from_exclusive:type_name -> google.protobuf.Timestamp
-	39, // 8: com.digitalasset.canton.admin.participant.v30.TimeRange.to_inclusive:type_name -> google.protobuf.Timestamp
+	49, // 7: com.digitalasset.canton.admin.participant.v30.TimeRange.from_exclusive:type_name -> google.protobuf.Timestamp
+	49, // 8: com.digitalasset.canton.admin.participant.v30.TimeRange.to_inclusive:type_name -> google.protobuf.Timestamp
 	13, // 9: com.digitalasset.canton.admin.participant.v30.SynchronizerTimeRange.interval:type_name -> com.digitalasset.canton.admin.participant.v30.TimeRange
-	39, // 10: com.digitalasset.canton.admin.participant.v30.Interval.start_tick_exclusive:type_name -> google.protobuf.Timestamp
-	39, // 11: com.digitalasset.canton.admin.participant.v30.Interval.end_tick_inclusive:type_name -> google.protobuf.Timestamp
+	49, // 10: com.digitalasset.canton.admin.participant.v30.Interval.start_tick_exclusive:type_name -> google.protobuf.Timestamp
+	49, // 11: com.digitalasset.canton.admin.participant.v30.Interval.end_tick_inclusive:type_name -> google.protobuf.Timestamp
 	15, // 12: com.digitalasset.canton.admin.participant.v30.ReceivedAcsCommitment.interval:type_name -> com.digitalasset.canton.admin.participant.v30.Interval
 	0,  // 13: com.digitalasset.canton.admin.participant.v30.ReceivedAcsCommitment.state:type_name -> com.digitalasset.canton.admin.participant.v30.ReceivedCommitmentState
 	16, // 14: com.digitalasset.canton.admin.participant.v30.ReceivedAcsCommitmentPerSynchronizer.received:type_name -> com.digitalasset.canton.admin.participant.v30.ReceivedAcsCommitment
@@ -2401,39 +3080,53 @@ var file_com_digitalasset_canton_admin_participant_v30_participant_inspection_se
 	19, // 20: com.digitalasset.canton.admin.participant.v30.LookupSentAcsCommitmentsResponse.sent:type_name -> com.digitalasset.canton.admin.participant.v30.SentAcsCommitmentPerSynchronizer
 	22, // 21: com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsRequest.configs:type_name -> com.digitalasset.canton.admin.participant.v30.SlowCounterParticipantSynchronizerConfig
 	22, // 22: com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsResponse.configs:type_name -> com.digitalasset.canton.admin.participant.v30.SlowCounterParticipantSynchronizerConfig
-	40, // 23: com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo.behind_since:type_name -> google.protobuf.Duration
-	39, // 24: com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo.as_of_sequencing_timestamp:type_name -> google.protobuf.Timestamp
+	50, // 23: com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo.behind_since:type_name -> google.protobuf.Duration
+	49, // 24: com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo.as_of_sequencing_timestamp:type_name -> google.protobuf.Timestamp
 	27, // 25: com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse.intervals_behind:type_name -> com.digitalasset.canton.admin.participant.v30.CounterParticipantInfo
-	33, // 26: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.created:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Created
-	35, // 27: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.archived:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Archived
-	36, // 28: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.unassigned:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned
-	34, // 29: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.assigned:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Assigned
-	37, // 30: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.unknown:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Unknown
-	38, // 31: com.digitalasset.canton.admin.participant.v30.ContractState.Assigned.reassignment_id:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
-	38, // 32: com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned.reassignment_id:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
-	2,  // 33: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupOffsetByTime:input_type -> com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeRequest
-	4,  // 34: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.OpenCommitment:input_type -> com.digitalasset.canton.admin.participant.v30.OpenCommitmentRequest
-	7,  // 35: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.InspectCommitmentContracts:input_type -> com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsRequest
-	20, // 36: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupSentAcsCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.LookupSentAcsCommitmentsRequest
-	11, // 37: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupReceivedAcsCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsRequest
-	23, // 38: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.SetConfigForSlowCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsRequest
-	25, // 39: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetConfigForSlowCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsRequest
-	28, // 40: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetIntervalsBehindForCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsRequest
-	30, // 41: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.CountInFlight:input_type -> com.digitalasset.canton.admin.participant.v30.CountInFlightRequest
-	3,  // 42: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupOffsetByTime:output_type -> com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeResponse
-	5,  // 43: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.OpenCommitment:output_type -> com.digitalasset.canton.admin.participant.v30.OpenCommitmentResponse
-	8,  // 44: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.InspectCommitmentContracts:output_type -> com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsResponse
-	21, // 45: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupSentAcsCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.LookupSentAcsCommitmentsResponse
-	12, // 46: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupReceivedAcsCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsResponse
-	24, // 47: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.SetConfigForSlowCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsResponse
-	26, // 48: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetConfigForSlowCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsResponse
-	29, // 49: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetIntervalsBehindForCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse
-	31, // 50: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.CountInFlight:output_type -> com.digitalasset.canton.admin.participant.v30.CountInFlightResponse
-	42, // [42:51] is the sub-list for method output_type
-	33, // [33:42] is the sub-list for method input_type
-	33, // [33:33] is the sub-list for extension type_name
-	33, // [33:33] is the sub-list for extension extendee
-	0,  // [0:33] is the sub-list for field type_name
+	13, // 26: com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsRequest.time_range:type_name -> com.digitalasset.canton.admin.participant.v30.TimeRange
+	32, // 27: com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsResponse.digests:type_name -> com.digitalasset.canton.admin.participant.v30.ComputedAcsDigest
+	13, // 28: com.digitalasset.canton.admin.participant.v30.ComputedAcsDigest.validity:type_name -> com.digitalasset.canton.admin.participant.v30.TimeRange
+	13, // 29: com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesRequest.time_range:type_name -> com.digitalasset.canton.admin.participant.v30.TimeRange
+	35, // 30: com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesResponse.acs_commitment_states:type_name -> com.digitalasset.canton.admin.participant.v30.AcsCommitmentState
+	13, // 31: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.validity:type_name -> com.digitalasset.canton.admin.participant.v30.TimeRange
+	45, // 32: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.outstanding:type_name -> com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Outstanding
+	46, // 33: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.mismatch:type_name -> com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Mismatch
+	47, // 34: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.match:type_name -> com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Match
+	48, // 35: com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.unexpected:type_name -> com.digitalasset.canton.admin.participant.v30.AcsCommitmentState.Unexpected
+	39, // 36: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.created:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Created
+	41, // 37: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.archived:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Archived
+	42, // 38: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.unassigned:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned
+	40, // 39: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.assigned:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Assigned
+	43, // 40: com.digitalasset.canton.admin.participant.v30.ContractState.SynchronizerState.unknown:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.Unknown
+	44, // 41: com.digitalasset.canton.admin.participant.v30.ContractState.Assigned.reassignment_id:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
+	44, // 42: com.digitalasset.canton.admin.participant.v30.ContractState.Unassigned.reassignment_id:type_name -> com.digitalasset.canton.admin.participant.v30.ContractState.ReassignmentId
+	2,  // 43: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupOffsetByTime:input_type -> com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeRequest
+	4,  // 44: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.OpenCommitment:input_type -> com.digitalasset.canton.admin.participant.v30.OpenCommitmentRequest
+	7,  // 45: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.InspectCommitmentContracts:input_type -> com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsRequest
+	20, // 46: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupSentAcsCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.LookupSentAcsCommitmentsRequest
+	11, // 47: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupReceivedAcsCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsRequest
+	23, // 48: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.SetConfigForSlowCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsRequest
+	25, // 49: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetConfigForSlowCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsRequest
+	28, // 50: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetIntervalsBehindForCounterParticipants:input_type -> com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsRequest
+	30, // 51: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupComputedAcsDigests:input_type -> com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsRequest
+	33, // 52: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupAcsCommitmentStates:input_type -> com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesRequest
+	36, // 53: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.CountInFlight:input_type -> com.digitalasset.canton.admin.participant.v30.CountInFlightRequest
+	3,  // 54: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupOffsetByTime:output_type -> com.digitalasset.canton.admin.participant.v30.LookupOffsetByTimeResponse
+	5,  // 55: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.OpenCommitment:output_type -> com.digitalasset.canton.admin.participant.v30.OpenCommitmentResponse
+	8,  // 56: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.InspectCommitmentContracts:output_type -> com.digitalasset.canton.admin.participant.v30.InspectCommitmentContractsResponse
+	21, // 57: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupSentAcsCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.LookupSentAcsCommitmentsResponse
+	12, // 58: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupReceivedAcsCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.LookupReceivedAcsCommitmentsResponse
+	24, // 59: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.SetConfigForSlowCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.SetConfigForSlowCounterParticipantsResponse
+	26, // 60: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetConfigForSlowCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.GetConfigForSlowCounterParticipantsResponse
+	29, // 61: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.GetIntervalsBehindForCounterParticipants:output_type -> com.digitalasset.canton.admin.participant.v30.GetIntervalsBehindForCounterParticipantsResponse
+	31, // 62: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupComputedAcsDigests:output_type -> com.digitalasset.canton.admin.participant.v30.LookupComputedAcsDigestsResponse
+	34, // 63: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.LookupAcsCommitmentStates:output_type -> com.digitalasset.canton.admin.participant.v30.LookupAcsCommitmentStatesResponse
+	37, // 64: com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService.CountInFlight:output_type -> com.digitalasset.canton.admin.participant.v30.CountInFlightResponse
+	54, // [54:65] is the sub-list for method output_type
+	43, // [43:54] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() {
@@ -2449,7 +3142,13 @@ func file_com_digitalasset_canton_admin_participant_v30_participant_inspection_s
 	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[14].OneofWrappers = []any{}
 	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[16].OneofWrappers = []any{}
 	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[26].OneofWrappers = []any{}
-	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[30].OneofWrappers = []any{
+	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[33].OneofWrappers = []any{
+		(*AcsCommitmentState_Outstanding_)(nil),
+		(*AcsCommitmentState_Mismatch_)(nil),
+		(*AcsCommitmentState_Match_)(nil),
+		(*AcsCommitmentState_Unexpected_)(nil),
+	}
+	file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_msgTypes[36].OneofWrappers = []any{
 		(*ContractState_SynchronizerState_Created)(nil),
 		(*ContractState_SynchronizerState_Archived)(nil),
 		(*ContractState_SynchronizerState_Unassigned)(nil),
@@ -2462,7 +3161,7 @@ func file_com_digitalasset_canton_admin_participant_v30_participant_inspection_s
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDesc), len(file_com_digitalasset_canton_admin_participant_v30_participant_inspection_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   37,
+			NumMessages:   47,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

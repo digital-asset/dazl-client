@@ -8,7 +8,7 @@ from .value_pb2 import Enum, GenMap, Identifier, List, Optional, Record, RecordF
 from .event_pb2 import ArchivedEvent, CreatedEvent, Event, ExercisedEvent, InterfaceView
 from .contract_service_pb2 import GetContractRequest, GetContractResponse
 from .contract_service_pb2_grpc import ContractServiceStub
-from .transaction_filter_pb2 import CumulativeFilter, EventFormat, Filters, InterfaceFilter, ParticipantAuthorizationTopologyFormat, TemplateFilter, TopologyFormat, TransactionFormat, TransactionShape, UpdateFormat, WildcardFilter
+from .transaction_filter_pb2 import ContractIdFilter, CumulativeFilter, EventFormat, Filters, InterfaceFilter, ParticipantAuthorizationTopologyFormat, TemplateFilter, TopologyFormat, TransactionFormat, TransactionShape, UpdateFormat, WildcardFilter
 from .event_query_service_pb2 import Archived, Created, GetEventsByContractIdRequest, GetEventsByContractIdResponse
 from .event_query_service_pb2_grpc import EventQueryServiceStub
 from .package_reference_pb2 import PackageReference, PriorTopologySerial, VettedPackage, VettedPackages
@@ -16,7 +16,7 @@ from .package_service_pb2 import GetPackageRequest, GetPackageResponse, GetPacka
 from .package_service_pb2_grpc import PackageServiceStub
 from .offset_checkpoint_pb2 import OffsetCheckpoint, SynchronizerTime
 from .reassignment_pb2 import AssignedEvent, Reassignment, ReassignmentEvent, UnassignedEvent
-from .state_service_pb2 import ActiveContract, ConvertRecordTimeToOffsetRequest, ConvertRecordTimeToOffsetResponse, GetActiveContractsPageRequest, GetActiveContractsPageResponse, GetActiveContractsRequest, GetActiveContractsResponse, GetConnectedSynchronizersRequest, GetConnectedSynchronizersResponse, GetLatestPrunedOffsetsRequest, GetLatestPrunedOffsetsResponse, GetLedgerEndRequest, GetLedgerEndResponse, IncompleteAssigned, IncompleteUnassigned, ParticipantPermission
+from .state_service_pb2 import ActiveContract, ConvertRecordTimeToOffsetRequest, ConvertRecordTimeToOffsetResponse, GetActiveContractsPageRequest, GetActiveContractsPageResponse, GetActiveContractsRequest, GetActiveContractsResponse, GetConnectedSynchronizersRequest, GetConnectedSynchronizersResponse, GetHostedPartiesPageRequest, GetHostedPartiesPageResponse, GetHostedPartiesRequest, GetHostedPartiesResponse, GetLatestPrunedOffsetsRequest, GetLatestPrunedOffsetsResponse, GetLedgerEndRequest, GetLedgerEndResponse, HostedPartiesFilter, HostedParty, HostingParticipant, HostingState, IncompleteAssigned, IncompleteUnassigned, ParticipantPermission
 from .state_service_pb2_grpc import StateServiceStub
 from .topology_transaction_pb2 import ParticipantAuthorizationAdded, ParticipantAuthorizationChanged, ParticipantAuthorizationOnboarding, ParticipantAuthorizationRevoked, TopologyEvent, TopologyTransaction
 from .transaction_pb2 import Transaction
@@ -52,6 +52,7 @@ __all__ = [
     "Completion",
     "CompletionStreamRequest",
     "CompletionStreamResponse",
+    "ContractIdFilter",
     "ContractServiceStub",
     "ConvertRecordTimeToOffsetRequest",
     "ConvertRecordTimeToOffsetResponse",
@@ -89,6 +90,10 @@ __all__ = [
     "GetContractResponse",
     "GetEventsByContractIdRequest",
     "GetEventsByContractIdResponse",
+    "GetHostedPartiesPageRequest",
+    "GetHostedPartiesPageResponse",
+    "GetHostedPartiesRequest",
+    "GetHostedPartiesResponse",
     "GetJwksRequest",
     "GetJwksResponse",
     "GetLatestPrunedOffsetsRequest",
@@ -110,6 +115,10 @@ __all__ = [
     "GetUpdatesRequest",
     "GetUpdatesResponse",
     "HashFunction",
+    "HostedPartiesFilter",
+    "HostedParty",
+    "HostingParticipant",
+    "HostingState",
     "Identifier",
     "IncompleteAssigned",
     "IncompleteUnassigned",

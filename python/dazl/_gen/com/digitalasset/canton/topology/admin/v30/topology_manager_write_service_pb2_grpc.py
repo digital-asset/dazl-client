@@ -68,6 +68,11 @@ class TopologyManagerWriteServiceStub:
                 request_serializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsRequest.SerializeToString,
                 response_deserializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsResponse.FromString,
                 _registered_method=True)
+        self.GenerateAndSignTransactions = channel.unary_unary(
+                '/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/GenerateAndSignTransactions',
+                request_serializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsRequest.SerializeToString,
+                response_deserializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsResponse.FromString,
+                _registered_method=True)
         self.CreateTemporaryTopologyStore = channel.unary_unary(
                 '/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/CreateTemporaryTopologyStore',
                 request_serializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.CreateTemporaryTopologyStoreRequest.SerializeToString,
@@ -119,6 +124,12 @@ class TopologyManagerWriteServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GenerateAndSignTransactions(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def CreateTemporaryTopologyStore(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -163,6 +174,11 @@ def add_TopologyManagerWriteServiceServicer_to_server(servicer, server):
                     servicer.GenerateTransactions,
                     request_deserializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsRequest.FromString,
                     response_serializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsResponse.SerializeToString,
+            ),
+            'GenerateAndSignTransactions': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateAndSignTransactions,
+                    request_deserializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsRequest.FromString,
+                    response_serializer=com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsResponse.SerializeToString,
             ),
             'CreateTemporaryTopologyStore': grpc.unary_unary_rpc_method_handler(
                     servicer.CreateTemporaryTopologyStore,
@@ -337,6 +353,33 @@ class TopologyManagerWriteService:
             '/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/GenerateTransactions',
             com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsRequest.SerializeToString,
             com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateTransactionsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateAndSignTransactions(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/com.digitalasset.canton.topology.admin.v30.TopologyManagerWriteService/GenerateAndSignTransactions',
+            com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsRequest.SerializeToString,
+            com_dot_digitalasset_dot_canton_dot_topology_dot_admin_dot_v30_dot_topology__manager__write__service__pb2.GenerateAndSignTransactionsResponse.FromString,
             options,
             channel_credentials,
             insecure,

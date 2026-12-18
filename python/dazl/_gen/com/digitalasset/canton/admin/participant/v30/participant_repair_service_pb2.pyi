@@ -217,7 +217,7 @@ class RepairCommitmentsStatus(_message.Message):
     def __init__(self, synchronizer_id: _Optional[str] = ..., error_message: _Optional[str] = ..., completed_repair_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class PerformLateLsuRequest(_message.Message):
-    __slots__ = ("physical_synchronizer_id", "successor")
+    __slots__ = ("physical_synchronizer_id", "successor", "force_flags")
     class Successor(_message.Message):
         __slots__ = ("physical_synchronizer_id", "announced_upgrade_time", "config", "sequencer_connection_validation")
         PHYSICAL_SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -231,9 +231,11 @@ class PerformLateLsuRequest(_message.Message):
         def __init__(self, physical_synchronizer_id: _Optional[str] = ..., announced_upgrade_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., config: _Optional[_Union[_synchronizer_connectivity_service_pb2.SynchronizerConnectionConfig, _Mapping]] = ..., sequencer_connection_validation: _Optional[_Union[_sequencer_connection_pb2.SequencerConnectionValidation, str]] = ...) -> None: ...
     PHYSICAL_SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
     SUCCESSOR_FIELD_NUMBER: _ClassVar[int]
+    FORCE_FLAGS_FIELD_NUMBER: _ClassVar[int]
     physical_synchronizer_id: str
     successor: PerformLateLsuRequest.Successor
-    def __init__(self, physical_synchronizer_id: _Optional[str] = ..., successor: _Optional[_Union[PerformLateLsuRequest.Successor, _Mapping]] = ...) -> None: ...
+    force_flags: _containers.RepeatedScalarFieldContainer[_synchronizer_connectivity_service_pb2.LsuForceFlag]
+    def __init__(self, physical_synchronizer_id: _Optional[str] = ..., successor: _Optional[_Union[PerformLateLsuRequest.Successor, _Mapping]] = ..., force_flags: _Optional[_Iterable[_Union[_synchronizer_connectivity_service_pb2.LsuForceFlag, str]]] = ...) -> None: ...
 
 class PerformLateLsuResponse(_message.Message):
     __slots__ = ()

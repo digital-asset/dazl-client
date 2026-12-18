@@ -119,7 +119,7 @@ class AcsReplicationStatus(_message.Message):
     def __init__(self, parameters: _Optional[_Union[AcsReplicationStatus.AcsReplicationParameters, _Mapping]] = ..., not_proposed: _Optional[_Union[AcsReplicationStatus.AgreementNotProposed, _Mapping]] = ..., proposed: _Optional[_Union[AcsReplicationStatus.AgreementProposed, _Mapping]] = ..., exists: _Optional[_Union[AcsReplicationStatus.AgreementExists, _Mapping]] = ..., archived: _Optional[_Union[AcsReplicationStatus.AgreementArchived, _Mapping]] = ..., proposal_sent: _Optional[_Union[AcsReplicationStatus.AgreementProposalSent, _Mapping]] = ..., ptp_topology_transaction: _Optional[_Union[AcsReplicationStatus.PartyToParticipantTopologyTransaction, _Mapping]] = ..., replication: _Optional[_Union[AcsReplicationStatus.AcsReplicationProgress, _Mapping]] = ..., has_completed: _Optional[bool] = ..., error_message: _Optional[_Union[AcsReplicationStatus.AcsReplicationError, _Mapping]] = ...) -> None: ...
 
 class AcsReplicationTargetParticipantMessage(_message.Message):
-    __slots__ = ("initialize", "send_acs_up_to")
+    __slots__ = ("initialize", "send_acs_up_to", "cancel")
     class Initialize(_message.Message):
         __slots__ = ("initial_contract_ordinal_inclusive",)
         INITIAL_CONTRACT_ORDINAL_INCLUSIVE_FIELD_NUMBER: _ClassVar[int]
@@ -130,14 +130,21 @@ class AcsReplicationTargetParticipantMessage(_message.Message):
         MAX_CONTRACT_ORDINAL_INCLUSIVE_FIELD_NUMBER: _ClassVar[int]
         max_contract_ordinal_inclusive: int
         def __init__(self, max_contract_ordinal_inclusive: _Optional[int] = ...) -> None: ...
+    class Cancel(_message.Message):
+        __slots__ = ("reason",)
+        REASON_FIELD_NUMBER: _ClassVar[int]
+        reason: str
+        def __init__(self, reason: _Optional[str] = ...) -> None: ...
     INITIALIZE_FIELD_NUMBER: _ClassVar[int]
     SEND_ACS_UP_TO_FIELD_NUMBER: _ClassVar[int]
+    CANCEL_FIELD_NUMBER: _ClassVar[int]
     initialize: AcsReplicationTargetParticipantMessage.Initialize
     send_acs_up_to: AcsReplicationTargetParticipantMessage.SendAcsUpTo
-    def __init__(self, initialize: _Optional[_Union[AcsReplicationTargetParticipantMessage.Initialize, _Mapping]] = ..., send_acs_up_to: _Optional[_Union[AcsReplicationTargetParticipantMessage.SendAcsUpTo, _Mapping]] = ...) -> None: ...
+    cancel: AcsReplicationTargetParticipantMessage.Cancel
+    def __init__(self, initialize: _Optional[_Union[AcsReplicationTargetParticipantMessage.Initialize, _Mapping]] = ..., send_acs_up_to: _Optional[_Union[AcsReplicationTargetParticipantMessage.SendAcsUpTo, _Mapping]] = ..., cancel: _Optional[_Union[AcsReplicationTargetParticipantMessage.Cancel, _Mapping]] = ...) -> None: ...
 
 class AcsReplicationSourceParticipantMessage(_message.Message):
-    __slots__ = ("acs_batch", "end_of_acs")
+    __slots__ = ("acs_batch", "end_of_acs", "error")
     class AcsBatch(_message.Message):
         __slots__ = ("contracts",)
         CONTRACTS_FIELD_NUMBER: _ClassVar[int]
@@ -150,11 +157,18 @@ class AcsReplicationSourceParticipantMessage(_message.Message):
         acs_digest: bytes
         signature: _crypto_pb2.Signature
         def __init__(self, acs_digest: _Optional[bytes] = ..., signature: _Optional[_Union[_crypto_pb2.Signature, _Mapping]] = ...) -> None: ...
+    class Error(_message.Message):
+        __slots__ = ("reason",)
+        REASON_FIELD_NUMBER: _ClassVar[int]
+        reason: str
+        def __init__(self, reason: _Optional[str] = ...) -> None: ...
     ACS_BATCH_FIELD_NUMBER: _ClassVar[int]
     END_OF_ACS_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
     acs_batch: AcsReplicationSourceParticipantMessage.AcsBatch
     end_of_acs: AcsReplicationSourceParticipantMessage.EndOfAcs
-    def __init__(self, acs_batch: _Optional[_Union[AcsReplicationSourceParticipantMessage.AcsBatch, _Mapping]] = ..., end_of_acs: _Optional[_Union[AcsReplicationSourceParticipantMessage.EndOfAcs, _Mapping]] = ...) -> None: ...
+    error: AcsReplicationSourceParticipantMessage.Error
+    def __init__(self, acs_batch: _Optional[_Union[AcsReplicationSourceParticipantMessage.AcsBatch, _Mapping]] = ..., end_of_acs: _Optional[_Union[AcsReplicationSourceParticipantMessage.EndOfAcs, _Mapping]] = ..., error: _Optional[_Union[AcsReplicationSourceParticipantMessage.Error, _Mapping]] = ...) -> None: ...
 
 class AcsDigest(_message.Message):
     __slots__ = ("acs_hash", "get_acs_args", "source_participant_uid", "agreed_at")

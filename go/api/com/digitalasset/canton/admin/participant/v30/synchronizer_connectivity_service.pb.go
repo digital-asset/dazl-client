@@ -28,6 +28,52 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type LsuForceFlag int32
+
+const (
+	LsuForceFlag_LSU_FORCE_FLAG_UNSPECIFIED                  LsuForceFlag = 0
+	LsuForceFlag_LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL LsuForceFlag = 1
+)
+
+// Enum value maps for LsuForceFlag.
+var (
+	LsuForceFlag_name = map[int32]string{
+		0: "LSU_FORCE_FLAG_UNSPECIFIED",
+		1: "LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL",
+	}
+	LsuForceFlag_value = map[string]int32{
+		"LSU_FORCE_FLAG_UNSPECIFIED":                  0,
+		"LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL": 1,
+	}
+)
+
+func (x LsuForceFlag) Enum() *LsuForceFlag {
+	p := new(LsuForceFlag)
+	*p = x
+	return p
+}
+
+func (x LsuForceFlag) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (LsuForceFlag) Descriptor() protoreflect.EnumDescriptor {
+	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[0].Descriptor()
+}
+
+func (LsuForceFlag) Type() protoreflect.EnumType {
+	return &file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[0]
+}
+
+func (x LsuForceFlag) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use LsuForceFlag.Descriptor instead.
+func (LsuForceFlag) EnumDescriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_rawDescGZIP(), []int{0}
+}
+
 type RegisterSynchronizerRequest_SynchronizerConnection int32
 
 const (
@@ -61,11 +107,11 @@ func (x RegisterSynchronizerRequest_SynchronizerConnection) String() string {
 }
 
 func (RegisterSynchronizerRequest_SynchronizerConnection) Descriptor() protoreflect.EnumDescriptor {
-	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[0].Descriptor()
+	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[1].Descriptor()
 }
 
 func (RegisterSynchronizerRequest_SynchronizerConnection) Type() protoreflect.EnumType {
-	return &file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[0]
+	return &file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[1]
 }
 
 func (x RegisterSynchronizerRequest_SynchronizerConnection) Number() protoreflect.EnumNumber {
@@ -122,11 +168,11 @@ func (x ListRegisteredSynchronizersResponse_Status) String() string {
 }
 
 func (ListRegisteredSynchronizersResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[1].Descriptor()
+	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[2].Descriptor()
 }
 
 func (ListRegisteredSynchronizersResponse_Status) Type() protoreflect.EnumType {
-	return &file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[1]
+	return &file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes[2]
 }
 
 func (x ListRegisteredSynchronizersResponse_Status) Number() protoreflect.EnumNumber {
@@ -149,6 +195,7 @@ type SynchronizerConnectionConfig struct {
 	MaxRetryDelay                     *durationpb.Duration                `protobuf:"bytes,7,opt,name=max_retry_delay,json=maxRetryDelay,proto3" json:"max_retry_delay,omitempty"`
 	TimeTracker                       *v301.SynchronizerTimeTrackerConfig `protobuf:"bytes,8,opt,name=time_tracker,json=timeTracker,proto3" json:"time_tracker,omitempty"`
 	InitializeFromTrustedSynchronizer bool                                `protobuf:"varint,10,opt,name=initialize_from_trusted_synchronizer,json=initializeFromTrustedSynchronizer,proto3" json:"initialize_from_trusted_synchronizer,omitempty"`
+	DisableAuthorizedStoreDispatching bool                                `protobuf:"varint,11,opt,name=disable_authorized_store_dispatching,json=disableAuthorizedStoreDispatching,proto3" json:"disable_authorized_store_dispatching,omitempty"`
 	unknownFields                     protoimpl.UnknownFields
 	sizeCache                         protoimpl.SizeCache
 }
@@ -242,6 +289,13 @@ func (x *SynchronizerConnectionConfig) GetTimeTracker() *v301.SynchronizerTimeTr
 func (x *SynchronizerConnectionConfig) GetInitializeFromTrustedSynchronizer() bool {
 	if x != nil {
 		return x.InitializeFromTrustedSynchronizer
+	}
+	return false
+}
+
+func (x *SynchronizerConnectionConfig) GetDisableAuthorizedStoreDispatching() bool {
+	if x != nil {
+		return x.DisableAuthorizedStoreDispatching
 	}
 	return false
 }
@@ -1232,6 +1286,7 @@ type PerformManualLsuRequest struct {
 	//	*PerformManualLsuRequest_SequencerSuccessors_
 	//	*PerformManualLsuRequest_Config
 	SuccessorConnectionConfiguration isPerformManualLsuRequest_SuccessorConnectionConfiguration `protobuf_oneof:"successor_connection_configuration"`
+	ForceFlags                       []LsuForceFlag                                             `protobuf:"varint,6,rep,packed,name=force_flags,json=forceFlags,proto3,enum=com.digitalasset.canton.admin.participant.v30.LsuForceFlag" json:"force_flags,omitempty"`
 	unknownFields                    protoimpl.UnknownFields
 	sizeCache                        protoimpl.SizeCache
 }
@@ -1308,6 +1363,13 @@ func (x *PerformManualLsuRequest) GetConfig() *SynchronizerConnectionConfig {
 		if x, ok := x.SuccessorConnectionConfiguration.(*PerformManualLsuRequest_Config); ok {
 			return x.Config
 		}
+	}
+	return nil
+}
+
+func (x *PerformManualLsuRequest) GetForceFlags() []LsuForceFlag {
+	if x != nil {
+		return x.ForceFlags
 	}
 	return nil
 }
@@ -1609,7 +1671,7 @@ var File_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity
 
 const file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_rawDesc = "" +
 	"\n" +
-	"Ucom/digitalasset/canton/admin/participant/v30/synchronizer_connectivity_service.proto\x12-com.digitalasset.canton.admin.participant.v30\x1aFcom/digitalasset/canton/admin/sequencer/v30/sequencer_connection.proto\x1a@com/digitalasset/canton/admin/time/v30/time_tracker_config.proto\x1a7com/digitalasset/canton/admin/topology/v30/common.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8b\x05\n" +
+	"Ucom/digitalasset/canton/admin/participant/v30/synchronizer_connectivity_service.proto\x12-com.digitalasset.canton.admin.participant.v30\x1aFcom/digitalasset/canton/admin/sequencer/v30/sequencer_connection.proto\x1a@com/digitalasset/canton/admin/time/v30/time_tracker_config.proto\x1a7com/digitalasset/canton/admin/topology/v30/common.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdc\x05\n" +
 	"\x1cSynchronizerConnectionConfig\x12-\n" +
 	"\x12synchronizer_alias\x18\x01 \x01(\tR\x11synchronizerAlias\x12v\n" +
 	"\x15sequencer_connections\x18\x02 \x01(\v2A.com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionsR\x14sequencerConnections\x12%\n" +
@@ -1620,7 +1682,8 @@ const file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivi
 	"\x0fmax_retry_delay\x18\a \x01(\v2\x19.google.protobuf.DurationR\rmaxRetryDelay\x12h\n" +
 	"\ftime_tracker\x18\b \x01(\v2E.com.digitalasset.canton.admin.time.v30.SynchronizerTimeTrackerConfigR\vtimeTracker\x12O\n" +
 	"$initialize_from_trusted_synchronizer\x18\n" +
-	" \x01(\bR!initializeFromTrustedSynchronizer\"H\n" +
+	" \x01(\bR!initializeFromTrustedSynchronizer\x12O\n" +
+	"$disable_authorized_store_dispatching\x18\v \x01(\bR!disableAuthorizedStoreDispatching\"H\n" +
 	"\x1dReconnectSynchronizersRequest\x12'\n" +
 	"\x0fignore_failures\x18\x01 \x01(\bR\x0eignoreFailures\" \n" +
 	"\x1eReconnectSynchronizersResponse\"\xfa\x04\n" +
@@ -1692,13 +1755,15 @@ const file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivi
 	"\x18physical_synchronizer_id\x18\x02 \x01(\tR\x16physicalSynchronizerId\">\n" +
 	"\rLogoutRequest\x12-\n" +
 	"\x12synchronizer_alias\x18\x01 \x01(\tR\x11synchronizerAlias\"\x10\n" +
-	"\x0eLogoutResponse\"\xea\a\n" +
+	"\x0eLogoutResponse\"\xc8\b\n" +
 	"\x17PerformManualLsuRequest\x128\n" +
 	"\x18physical_synchronizer_id\x18\x01 \x01(\tR\x16physicalSynchronizerId\x12K\n" +
 	"\"successor_physical_synchronizer_id\x18\x02 \x01(\tR\x1fsuccessorPhysicalSynchronizerId\x12B\n" +
 	"\fupgrade_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\vupgradeTime\x88\x01\x01\x12\x8f\x01\n" +
 	"\x14sequencer_successors\x18\x04 \x01(\v2Z.com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessorsH\x00R\x13sequencerSuccessors\x12e\n" +
-	"\x06config\x18\x05 \x01(\v2K.com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfigH\x00R\x06config\x1a\x92\x01\n" +
+	"\x06config\x18\x05 \x01(\v2K.com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfigH\x00R\x06config\x12\\\n" +
+	"\vforce_flags\x18\x06 \x03(\x0e2;.com.digitalasset.canton.admin.participant.v30.LsuForceFlagR\n" +
+	"forceFlags\x1a\x92\x01\n" +
 	"\x13SequencerConnection\x12\x1c\n" +
 	"\tendpoints\x18\x01 \x03(\tR\tendpoints\x12?\n" +
 	"\x19custom_trust_certificates\x18\x02 \x01(\fH\x00R\x17customTrustCertificates\x88\x01\x01B\x1c\n" +
@@ -1712,7 +1777,10 @@ const file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivi
 	"\x05value\x18\x02 \x01(\v2Z.com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerConnectionR\x05value:\x028\x01B$\n" +
 	"\"successor_connection_configurationB\x0f\n" +
 	"\r_upgrade_time\"\x1a\n" +
-	"\x18PerformManualLsuResponse2\xf9\x10\n" +
+	"\x18PerformManualLsuResponse*_\n" +
+	"\fLsuForceFlag\x12\x1e\n" +
+	"\x1aLSU_FORCE_FLAG_UNSPECIFIED\x10\x00\x12/\n" +
+	"+LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL\x10\x012\xf9\x10\n" +
 	"\x1fSynchronizerConnectivityService\x12\xac\x01\n" +
 	"\x13ConnectSynchronizer\x12I.com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest\x1aJ.com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerResponse\x12\xaf\x01\n" +
 	"\x14RegisterSynchronizer\x12J.com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest\x1aK.com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerResponse\x12\xb5\x01\n" +
@@ -1739,99 +1807,101 @@ func file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivit
 	return file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_goTypes = []any{
-	(RegisterSynchronizerRequest_SynchronizerConnection)(0), // 0: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.SynchronizerConnection
-	(ListRegisteredSynchronizersResponse_Status)(0),         // 1: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Status
-	(*SynchronizerConnectionConfig)(nil),                    // 2: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	(*ReconnectSynchronizersRequest)(nil),                   // 3: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersRequest
-	(*ReconnectSynchronizersResponse)(nil),                  // 4: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersResponse
-	(*RegisterSynchronizerRequest)(nil),                     // 5: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest
-	(*RegisterSynchronizerResponse)(nil),                    // 6: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerResponse
-	(*ModifySynchronizerRequest)(nil),                       // 7: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest
-	(*ModifySynchronizerResponse)(nil),                      // 8: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerResponse
-	(*ListRegisteredSynchronizersRequest)(nil),              // 9: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersRequest
-	(*ListRegisteredSynchronizersResponse)(nil),             // 10: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse
-	(*ReconnectSynchronizerRequest)(nil),                    // 11: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerRequest
-	(*ReconnectSynchronizerResponse)(nil),                   // 12: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerResponse
-	(*ConnectSynchronizerRequest)(nil),                      // 13: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest
-	(*ConnectSynchronizerResponse)(nil),                     // 14: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerResponse
-	(*DisconnectSynchronizerRequest)(nil),                   // 15: com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerRequest
-	(*DisconnectSynchronizerResponse)(nil),                  // 16: com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerResponse
-	(*DisconnectAllSynchronizersRequest)(nil),               // 17: com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersRequest
-	(*DisconnectAllSynchronizersResponse)(nil),              // 18: com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersResponse
-	(*ListConnectedSynchronizersRequest)(nil),               // 19: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersRequest
-	(*ListConnectedSynchronizersResponse)(nil),              // 20: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse
-	(*GetSynchronizerIdRequest)(nil),                        // 21: com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdRequest
-	(*GetSynchronizerIdResponse)(nil),                       // 22: com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdResponse
-	(*LogoutRequest)(nil),                                   // 23: com.digitalasset.canton.admin.participant.v30.LogoutRequest
-	(*LogoutResponse)(nil),                                  // 24: com.digitalasset.canton.admin.participant.v30.LogoutResponse
-	(*PerformManualLsuRequest)(nil),                         // 25: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest
-	(*PerformManualLsuResponse)(nil),                        // 26: com.digitalasset.canton.admin.participant.v30.PerformManualLsuResponse
-	(*ListRegisteredSynchronizersResponse_Result)(nil),      // 27: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result
-	(*ListConnectedSynchronizersResponse_Result)(nil),       // 28: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.Result
-	(*PerformManualLsuRequest_SequencerConnection)(nil),     // 29: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerConnection
-	(*PerformManualLsuRequest_SequencerSuccessors)(nil),     // 30: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors
-	nil,                              // 31: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry
-	(*v30.SequencerConnections)(nil), // 32: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
-	(*durationpb.Duration)(nil),      // 33: google.protobuf.Duration
-	(*v301.SynchronizerTimeTrackerConfig)(nil), // 34: com.digitalasset.canton.admin.time.v30.SynchronizerTimeTrackerConfig
-	(v30.SequencerConnectionValidation)(0),     // 35: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	(*timestamppb.Timestamp)(nil),              // 36: google.protobuf.Timestamp
-	(*v302.SynchronizerPredecessor)(nil),       // 37: com.digitalasset.canton.admin.topology.v30.SynchronizerPredecessor
+	(LsuForceFlag)(0), // 0: com.digitalasset.canton.admin.participant.v30.LsuForceFlag
+	(RegisterSynchronizerRequest_SynchronizerConnection)(0), // 1: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.SynchronizerConnection
+	(ListRegisteredSynchronizersResponse_Status)(0),         // 2: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Status
+	(*SynchronizerConnectionConfig)(nil),                    // 3: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	(*ReconnectSynchronizersRequest)(nil),                   // 4: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersRequest
+	(*ReconnectSynchronizersResponse)(nil),                  // 5: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersResponse
+	(*RegisterSynchronizerRequest)(nil),                     // 6: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest
+	(*RegisterSynchronizerResponse)(nil),                    // 7: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerResponse
+	(*ModifySynchronizerRequest)(nil),                       // 8: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest
+	(*ModifySynchronizerResponse)(nil),                      // 9: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerResponse
+	(*ListRegisteredSynchronizersRequest)(nil),              // 10: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersRequest
+	(*ListRegisteredSynchronizersResponse)(nil),             // 11: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse
+	(*ReconnectSynchronizerRequest)(nil),                    // 12: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerRequest
+	(*ReconnectSynchronizerResponse)(nil),                   // 13: com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerResponse
+	(*ConnectSynchronizerRequest)(nil),                      // 14: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest
+	(*ConnectSynchronizerResponse)(nil),                     // 15: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerResponse
+	(*DisconnectSynchronizerRequest)(nil),                   // 16: com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerRequest
+	(*DisconnectSynchronizerResponse)(nil),                  // 17: com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerResponse
+	(*DisconnectAllSynchronizersRequest)(nil),               // 18: com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersRequest
+	(*DisconnectAllSynchronizersResponse)(nil),              // 19: com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersResponse
+	(*ListConnectedSynchronizersRequest)(nil),               // 20: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersRequest
+	(*ListConnectedSynchronizersResponse)(nil),              // 21: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse
+	(*GetSynchronizerIdRequest)(nil),                        // 22: com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdRequest
+	(*GetSynchronizerIdResponse)(nil),                       // 23: com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdResponse
+	(*LogoutRequest)(nil),                                   // 24: com.digitalasset.canton.admin.participant.v30.LogoutRequest
+	(*LogoutResponse)(nil),                                  // 25: com.digitalasset.canton.admin.participant.v30.LogoutResponse
+	(*PerformManualLsuRequest)(nil),                         // 26: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest
+	(*PerformManualLsuResponse)(nil),                        // 27: com.digitalasset.canton.admin.participant.v30.PerformManualLsuResponse
+	(*ListRegisteredSynchronizersResponse_Result)(nil),      // 28: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result
+	(*ListConnectedSynchronizersResponse_Result)(nil),       // 29: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.Result
+	(*PerformManualLsuRequest_SequencerConnection)(nil),     // 30: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerConnection
+	(*PerformManualLsuRequest_SequencerSuccessors)(nil),     // 31: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors
+	nil,                              // 32: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry
+	(*v30.SequencerConnections)(nil), // 33: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
+	(*durationpb.Duration)(nil),      // 34: google.protobuf.Duration
+	(*v301.SynchronizerTimeTrackerConfig)(nil), // 35: com.digitalasset.canton.admin.time.v30.SynchronizerTimeTrackerConfig
+	(v30.SequencerConnectionValidation)(0),     // 36: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	(*timestamppb.Timestamp)(nil),              // 37: google.protobuf.Timestamp
+	(*v302.SynchronizerPredecessor)(nil),       // 38: com.digitalasset.canton.admin.topology.v30.SynchronizerPredecessor
 }
 var file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_depIdxs = []int32{
-	32, // 0: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.sequencer_connections:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
-	33, // 1: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.initial_retry_delay:type_name -> google.protobuf.Duration
-	33, // 2: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.max_retry_delay:type_name -> google.protobuf.Duration
-	34, // 3: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.time_tracker:type_name -> com.digitalasset.canton.admin.time.v30.SynchronizerTimeTrackerConfig
-	2,  // 4: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	0,  // 5: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.synchronizer_connection:type_name -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.SynchronizerConnection
-	35, // 6: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	2,  // 7: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest.new_config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	35, // 8: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	27, // 9: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.results:type_name -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result
-	2,  // 10: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	35, // 11: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	28, // 12: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.connected_synchronizers:type_name -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.Result
-	36, // 13: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.upgrade_time:type_name -> google.protobuf.Timestamp
-	30, // 14: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.sequencer_successors:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors
-	2,  // 15: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	2,  // 16: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	1,  // 17: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.status:type_name -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Status
-	37, // 18: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.synchronizer_predecessor:type_name -> com.digitalasset.canton.admin.topology.v30.SynchronizerPredecessor
-	31, // 19: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.successors:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry
-	29, // 20: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry.value:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerConnection
-	13, // 21: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ConnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest
-	5,  // 22: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.RegisterSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest
-	3,  // 23: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersRequest
-	11, // 24: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerRequest
-	7,  // 25: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ModifySynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest
-	15, // 26: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerRequest
-	17, // 27: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectAllSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersRequest
-	23, // 28: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.Logout:input_type -> com.digitalasset.canton.admin.participant.v30.LogoutRequest
-	19, // 29: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListConnectedSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersRequest
-	9,  // 30: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListRegisteredSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersRequest
-	21, // 31: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.GetSynchronizerId:input_type -> com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdRequest
-	25, // 32: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.PerformManualLsu:input_type -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest
-	14, // 33: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ConnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerResponse
-	6,  // 34: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.RegisterSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerResponse
-	4,  // 35: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersResponse
-	12, // 36: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerResponse
-	8,  // 37: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ModifySynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ModifySynchronizerResponse
-	16, // 38: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerResponse
-	18, // 39: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectAllSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersResponse
-	24, // 40: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.Logout:output_type -> com.digitalasset.canton.admin.participant.v30.LogoutResponse
-	20, // 41: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListConnectedSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse
-	10, // 42: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListRegisteredSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse
-	22, // 43: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.GetSynchronizerId:output_type -> com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdResponse
-	26, // 44: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.PerformManualLsu:output_type -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuResponse
-	33, // [33:45] is the sub-list for method output_type
-	21, // [21:33] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	33, // 0: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.sequencer_connections:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
+	34, // 1: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.initial_retry_delay:type_name -> google.protobuf.Duration
+	34, // 2: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.max_retry_delay:type_name -> google.protobuf.Duration
+	35, // 3: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig.time_tracker:type_name -> com.digitalasset.canton.admin.time.v30.SynchronizerTimeTrackerConfig
+	3,  // 4: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	1,  // 5: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.synchronizer_connection:type_name -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.SynchronizerConnection
+	36, // 6: com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	3,  // 7: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest.new_config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	36, // 8: com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	28, // 9: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.results:type_name -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result
+	3,  // 10: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	36, // 11: com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	29, // 12: com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.connected_synchronizers:type_name -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse.Result
+	37, // 13: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.upgrade_time:type_name -> google.protobuf.Timestamp
+	31, // 14: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.sequencer_successors:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors
+	3,  // 15: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	0,  // 16: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.force_flags:type_name -> com.digitalasset.canton.admin.participant.v30.LsuForceFlag
+	3,  // 17: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	2,  // 18: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.status:type_name -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Status
+	38, // 19: com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse.Result.synchronizer_predecessor:type_name -> com.digitalasset.canton.admin.topology.v30.SynchronizerPredecessor
+	32, // 20: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.successors:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry
+	30, // 21: com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerSuccessors.SuccessorsEntry.value:type_name -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest.SequencerConnection
+	14, // 22: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ConnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerRequest
+	6,  // 23: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.RegisterSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerRequest
+	4,  // 24: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersRequest
+	12, // 25: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerRequest
+	8,  // 26: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ModifySynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.ModifySynchronizerRequest
+	16, // 27: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerRequest
+	18, // 28: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectAllSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersRequest
+	24, // 29: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.Logout:input_type -> com.digitalasset.canton.admin.participant.v30.LogoutRequest
+	20, // 30: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListConnectedSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersRequest
+	10, // 31: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListRegisteredSynchronizers:input_type -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersRequest
+	22, // 32: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.GetSynchronizerId:input_type -> com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdRequest
+	26, // 33: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.PerformManualLsu:input_type -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuRequest
+	15, // 34: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ConnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ConnectSynchronizerResponse
+	7,  // 35: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.RegisterSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.RegisterSynchronizerResponse
+	5,  // 36: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizersResponse
+	13, // 37: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ReconnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ReconnectSynchronizerResponse
+	9,  // 38: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ModifySynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.ModifySynchronizerResponse
+	17, // 39: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.DisconnectSynchronizerResponse
+	19, // 40: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.DisconnectAllSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.DisconnectAllSynchronizersResponse
+	25, // 41: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.Logout:output_type -> com.digitalasset.canton.admin.participant.v30.LogoutResponse
+	21, // 42: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListConnectedSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ListConnectedSynchronizersResponse
+	11, // 43: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.ListRegisteredSynchronizers:output_type -> com.digitalasset.canton.admin.participant.v30.ListRegisteredSynchronizersResponse
+	23, // 44: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.GetSynchronizerId:output_type -> com.digitalasset.canton.admin.participant.v30.GetSynchronizerIdResponse
+	27, // 45: com.digitalasset.canton.admin.participant.v30.SynchronizerConnectivityService.PerformManualLsu:output_type -> com.digitalasset.canton.admin.participant.v30.PerformManualLsuResponse
+	34, // [34:46] is the sub-list for method output_type
+	22, // [22:34] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() {
@@ -1853,7 +1923,7 @@ func file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivit
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_rawDesc), len(file_com_digitalasset_canton_admin_participant_v30_synchronizer_connectivity_service_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,

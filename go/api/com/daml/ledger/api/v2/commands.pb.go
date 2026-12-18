@@ -484,6 +484,7 @@ type Commands struct {
 	PackageIdSelectionPreference []string                       `protobuf:"bytes,14,rep,name=package_id_selection_preference,json=packageIdSelectionPreference,proto3" json:"package_id_selection_preference,omitempty"`
 	PrefetchContractKeys         []*PrefetchContractKey         `protobuf:"bytes,15,rep,name=prefetch_contract_keys,json=prefetchContractKeys,proto3" json:"prefetch_contract_keys,omitempty"`
 	TapsMaxPasses                *uint32                        `protobuf:"varint,16,opt,name=taps_max_passes,json=tapsMaxPasses,proto3,oneof" json:"taps_max_passes,omitempty"`
+	AccountId                    string                         `protobuf:"bytes,17,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -641,6 +642,13 @@ func (x *Commands) GetTapsMaxPasses() uint32 {
 	return 0
 }
 
+func (x *Commands) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
 type isCommands_DeduplicationPeriod interface {
 	isCommands_DeduplicationPeriod()
 }
@@ -721,43 +729,43 @@ var File_com_daml_ledger_api_v2_commands_proto protoreflect.FileDescriptor
 
 const file_com_daml_ledger_api_v2_commands_proto_rawDesc = "" +
 	"\n" +
-	"%com/daml/ledger/api/v2/commands.proto\x12\x16com.daml.ledger.api.v2\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x02\n" +
+	"%com/daml/ledger/api/v2/commands.proto\x12\x16com.daml.ledger.api.v2\x1a0com/daml/ledger/api/v2/size_config_options.proto\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x02\n" +
 	"\aCommand\x12?\n" +
 	"\x06create\x18\x01 \x01(\v2%.com.daml.ledger.api.v2.CreateCommandH\x00R\x06create\x12E\n" +
 	"\bexercise\x18\x02 \x01(\v2'.com.daml.ledger.api.v2.ExerciseCommandH\x00R\bexercise\x12V\n" +
 	"\x0fexercise_by_key\x18\x04 \x01(\v2,.com.daml.ledger.api.v2.ExerciseByKeyCommandH\x00R\rexerciseByKey\x12b\n" +
 	"\x13create_and_exercise\x18\x03 \x01(\v20.com.daml.ledger.api.v2.CreateAndExerciseCommandH\x00R\x11createAndExerciseB\t\n" +
-	"\acommand\"\x9f\x01\n" +
+	"\acommand\"\xa5\x01\n" +
 	"\rCreateCommand\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
-	"templateId\x12I\n" +
-	"\x10create_arguments\x18\x02 \x01(\v2\x1e.com.daml.ledger.api.v2.RecordR\x0fcreateArguments\"\xd7\x01\n" +
+	"templateId\x12O\n" +
+	"\x10create_arguments\x18\x02 \x01(\v2\x1e.com.daml.ledger.api.v2.RecordB\x04\xc0\xf3\x18\x01R\x0fcreateArguments\"\xdd\x01\n" +
 	"\x0fExerciseCommand\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
 	"templateId\x12\x1f\n" +
 	"\vcontract_id\x18\x02 \x01(\tR\n" +
 	"contractId\x12\x16\n" +
-	"\x06choice\x18\x03 \x01(\tR\x06choice\x12F\n" +
-	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueR\x0echoiceArgument\"\xfd\x01\n" +
+	"\x06choice\x18\x03 \x01(\tR\x06choice\x12L\n" +
+	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0echoiceArgument\"\x89\x02\n" +
 	"\x14ExerciseByKeyCommand\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
-	"templateId\x12@\n" +
-	"\fcontract_key\x18\x02 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueR\vcontractKey\x12\x16\n" +
-	"\x06choice\x18\x03 \x01(\tR\x06choice\x12F\n" +
-	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueR\x0echoiceArgument\"\x8a\x02\n" +
+	"templateId\x12F\n" +
+	"\fcontract_key\x18\x02 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\vcontractKey\x12\x16\n" +
+	"\x06choice\x18\x03 \x01(\tR\x06choice\x12L\n" +
+	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0echoiceArgument\"\x96\x02\n" +
 	"\x18CreateAndExerciseCommand\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
-	"templateId\x12I\n" +
-	"\x10create_arguments\x18\x02 \x01(\v2\x1e.com.daml.ledger.api.v2.RecordR\x0fcreateArguments\x12\x16\n" +
-	"\x06choice\x18\x03 \x01(\tR\x06choice\x12F\n" +
-	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueR\x0echoiceArgument\"\xd0\x01\n" +
+	"templateId\x12O\n" +
+	"\x10create_arguments\x18\x02 \x01(\v2\x1e.com.daml.ledger.api.v2.RecordB\x04\xc0\xf3\x18\x01R\x0fcreateArguments\x12\x16\n" +
+	"\x06choice\x18\x03 \x01(\tR\x06choice\x12L\n" +
+	"\x0fchoice_argument\x18\x04 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0echoiceArgument\"\xd0\x01\n" +
 	"\x11DisclosedContract\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
 	"templateId\x12\x1f\n" +
 	"\vcontract_id\x18\x02 \x01(\tR\n" +
 	"contractId\x12,\n" +
 	"\x12created_event_blob\x18\x03 \x01(\fR\x10createdEventBlob\x12'\n" +
-	"\x0fsynchronizer_id\x18\x04 \x01(\tR\x0esynchronizerId\"\x9b\a\n" +
+	"\x0fsynchronizer_id\x18\x04 \x01(\tR\x0esynchronizerId\"\xba\a\n" +
 	"\bCommands\x12\x1f\n" +
 	"\vworkflow_id\x18\x01 \x01(\tR\n" +
 	"workflowId\x12\x17\n" +
@@ -777,13 +785,15 @@ const file_com_daml_ledger_api_v2_commands_proto_rawDesc = "" +
 	"\x0fsynchronizer_id\x18\r \x01(\tR\x0esynchronizerId\x12E\n" +
 	"\x1fpackage_id_selection_preference\x18\x0e \x03(\tR\x1cpackageIdSelectionPreference\x12a\n" +
 	"\x16prefetch_contract_keys\x18\x0f \x03(\v2+.com.daml.ledger.api.v2.PrefetchContractKeyR\x14prefetchContractKeys\x12+\n" +
-	"\x0ftaps_max_passes\x18\x10 \x01(\rH\x01R\rtapsMaxPasses\x88\x01\x01B\x16\n" +
+	"\x0ftaps_max_passes\x18\x10 \x01(\rH\x01R\rtapsMaxPasses\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x11 \x01(\tR\taccountIdB\x16\n" +
 	"\x14deduplication_periodB\x12\n" +
-	"\x10_taps_max_passes\"\xc1\x01\n" +
+	"\x10_taps_max_passes\"\xc7\x01\n" +
 	"\x13PrefetchContractKey\x12C\n" +
 	"\vtemplate_id\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.IdentifierR\n" +
-	"templateId\x12@\n" +
-	"\fcontract_key\x18\x02 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueR\vcontractKey\x12\x19\n" +
+	"templateId\x12F\n" +
+	"\fcontract_key\x18\x02 \x01(\v2\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\vcontractKey\x12\x19\n" +
 	"\x05limit\x18\x03 \x01(\rH\x00R\x05limit\x88\x01\x01B\b\n" +
 	"\x06_limitB\x8c\x01\n" +
 	"\x16com.daml.ledger.api.v2B\x12CommandsOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\xaa\x02\x16Com.Daml.Ledger.Api.V2b\x06proto3"
@@ -852,6 +862,7 @@ func file_com_daml_ledger_api_v2_commands_proto_init() {
 	if File_com_daml_ledger_api_v2_commands_proto != nil {
 		return
 	}
+	file_com_daml_ledger_api_v2_size_config_options_proto_init()
 	file_com_daml_ledger_api_v2_value_proto_init()
 	file_com_daml_ledger_api_v2_commands_proto_msgTypes[0].OneofWrappers = []any{
 		(*Command_Create)(nil),

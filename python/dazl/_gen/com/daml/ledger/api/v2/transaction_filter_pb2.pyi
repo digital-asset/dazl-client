@@ -61,8 +61,18 @@ class TemplateFilter(_message.Message):
     include_created_event_blob: bool
     def __init__(self, template_id: _Optional[_Union[_value_pb2.Identifier, _Mapping]] = ..., include_created_event_blob: _Optional[bool] = ...) -> None: ...
 
+class ContractIdFilter(_message.Message):
+    __slots__ = ("contract_id", "include_created_event_blob", "include_interface_views")
+    CONTRACT_ID_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_CREATED_EVENT_BLOB_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_INTERFACE_VIEWS_FIELD_NUMBER: _ClassVar[int]
+    contract_id: _containers.RepeatedScalarFieldContainer[str]
+    include_created_event_blob: bool
+    include_interface_views: _containers.RepeatedCompositeFieldContainer[_value_pb2.Identifier]
+    def __init__(self, contract_id: _Optional[_Iterable[str]] = ..., include_created_event_blob: _Optional[bool] = ..., include_interface_views: _Optional[_Iterable[_Union[_value_pb2.Identifier, _Mapping]]] = ...) -> None: ...
+
 class EventFormat(_message.Message):
-    __slots__ = ("filters_by_party", "filters_for_any_party", "verbose")
+    __slots__ = ("filters_by_party", "filters_for_any_party", "verbose", "filters_by_contract_id")
     class FiltersByPartyEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -73,10 +83,12 @@ class EventFormat(_message.Message):
     FILTERS_BY_PARTY_FIELD_NUMBER: _ClassVar[int]
     FILTERS_FOR_ANY_PARTY_FIELD_NUMBER: _ClassVar[int]
     VERBOSE_FIELD_NUMBER: _ClassVar[int]
+    FILTERS_BY_CONTRACT_ID_FIELD_NUMBER: _ClassVar[int]
     filters_by_party: _containers.MessageMap[str, Filters]
     filters_for_any_party: Filters
     verbose: bool
-    def __init__(self, filters_by_party: _Optional[_Mapping[str, Filters]] = ..., filters_for_any_party: _Optional[_Union[Filters, _Mapping]] = ..., verbose: _Optional[bool] = ...) -> None: ...
+    filters_by_contract_id: ContractIdFilter
+    def __init__(self, filters_by_party: _Optional[_Mapping[str, Filters]] = ..., filters_for_any_party: _Optional[_Union[Filters, _Mapping]] = ..., verbose: _Optional[bool] = ..., filters_by_contract_id: _Optional[_Union[ContractIdFilter, _Mapping]] = ...) -> None: ...
 
 class TransactionFormat(_message.Message):
     __slots__ = ("event_format", "transaction_shape")
@@ -99,11 +111,13 @@ class ParticipantAuthorizationTopologyFormat(_message.Message):
     def __init__(self, parties: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class UpdateFormat(_message.Message):
-    __slots__ = ("include_transactions", "include_reassignments", "include_topology_events")
+    __slots__ = ("include_transactions", "include_reassignments", "include_topology_events", "include_transactions_and_reassignments")
     INCLUDE_TRANSACTIONS_FIELD_NUMBER: _ClassVar[int]
     INCLUDE_REASSIGNMENTS_FIELD_NUMBER: _ClassVar[int]
     INCLUDE_TOPOLOGY_EVENTS_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_TRANSACTIONS_AND_REASSIGNMENTS_FIELD_NUMBER: _ClassVar[int]
     include_transactions: TransactionFormat
     include_reassignments: EventFormat
     include_topology_events: TopologyFormat
-    def __init__(self, include_transactions: _Optional[_Union[TransactionFormat, _Mapping]] = ..., include_reassignments: _Optional[_Union[EventFormat, _Mapping]] = ..., include_topology_events: _Optional[_Union[TopologyFormat, _Mapping]] = ...) -> None: ...
+    include_transactions_and_reassignments: TransactionFormat
+    def __init__(self, include_transactions: _Optional[_Union[TransactionFormat, _Mapping]] = ..., include_reassignments: _Optional[_Union[EventFormat, _Mapping]] = ..., include_topology_events: _Optional[_Union[TopologyFormat, _Mapping]] = ..., include_transactions_and_reassignments: _Optional[_Union[TransactionFormat, _Mapping]] = ...) -> None: ...

@@ -55,7 +55,7 @@ class BaseWriteRequest(_message.Message):
     def __init__(self, client_version: _Optional[str] = ...) -> None: ...
 
 class GenerateTransactionsRequest(_message.Message):
-    __slots__ = ("proposals", "base_request")
+    __slots__ = ("proposals", "base_request", "store")
     class Proposal(_message.Message):
         __slots__ = ("operation", "serial", "v30", "v31", "store")
         OPERATION_FIELD_NUMBER: _ClassVar[int]
@@ -71,9 +71,11 @@ class GenerateTransactionsRequest(_message.Message):
         def __init__(self, operation: _Optional[_Union[_topology_pb2.Enums.TopologyChangeOp, str]] = ..., serial: _Optional[int] = ..., v30: _Optional[_Union[_topology_pb2.TopologyMapping, _Mapping]] = ..., v31: _Optional[_Union[_topology_pb2_1.TopologyMapping, _Mapping]] = ..., store: _Optional[_Union[_common_pb2.StoreId, _Mapping]] = ...) -> None: ...
     PROPOSALS_FIELD_NUMBER: _ClassVar[int]
     BASE_REQUEST_FIELD_NUMBER: _ClassVar[int]
+    STORE_FIELD_NUMBER: _ClassVar[int]
     proposals: _containers.RepeatedCompositeFieldContainer[GenerateTransactionsRequest.Proposal]
     base_request: BaseWriteRequest
-    def __init__(self, proposals: _Optional[_Iterable[_Union[GenerateTransactionsRequest.Proposal, _Mapping]]] = ..., base_request: _Optional[_Union[BaseWriteRequest, _Mapping]] = ...) -> None: ...
+    store: _common_pb2.StoreId
+    def __init__(self, proposals: _Optional[_Iterable[_Union[GenerateTransactionsRequest.Proposal, _Mapping]]] = ..., base_request: _Optional[_Union[BaseWriteRequest, _Mapping]] = ..., store: _Optional[_Union[_common_pb2.StoreId, _Mapping]] = ...) -> None: ...
 
 class GenerateTransactionsResponse(_message.Message):
     __slots__ = ("generated_transactions",)
@@ -87,6 +89,37 @@ class GenerateTransactionsResponse(_message.Message):
     GENERATED_TRANSACTIONS_FIELD_NUMBER: _ClassVar[int]
     generated_transactions: _containers.RepeatedCompositeFieldContainer[GenerateTransactionsResponse.GeneratedTransaction]
     def __init__(self, generated_transactions: _Optional[_Iterable[_Union[GenerateTransactionsResponse.GeneratedTransaction, _Mapping]]] = ...) -> None: ...
+
+class GenerateAndSignTransactionsRequest(_message.Message):
+    __slots__ = ("proposals", "base_request", "signed_by", "store", "force_flags")
+    class Proposal(_message.Message):
+        __slots__ = ("operation", "serial", "v30", "v31")
+        OPERATION_FIELD_NUMBER: _ClassVar[int]
+        SERIAL_FIELD_NUMBER: _ClassVar[int]
+        V30_FIELD_NUMBER: _ClassVar[int]
+        V31_FIELD_NUMBER: _ClassVar[int]
+        operation: _topology_pb2.Enums.TopologyChangeOp
+        serial: int
+        v30: _topology_pb2.TopologyMapping
+        v31: _topology_pb2_1.TopologyMapping
+        def __init__(self, operation: _Optional[_Union[_topology_pb2.Enums.TopologyChangeOp, str]] = ..., serial: _Optional[int] = ..., v30: _Optional[_Union[_topology_pb2.TopologyMapping, _Mapping]] = ..., v31: _Optional[_Union[_topology_pb2_1.TopologyMapping, _Mapping]] = ...) -> None: ...
+    PROPOSALS_FIELD_NUMBER: _ClassVar[int]
+    BASE_REQUEST_FIELD_NUMBER: _ClassVar[int]
+    SIGNED_BY_FIELD_NUMBER: _ClassVar[int]
+    STORE_FIELD_NUMBER: _ClassVar[int]
+    FORCE_FLAGS_FIELD_NUMBER: _ClassVar[int]
+    proposals: _containers.RepeatedCompositeFieldContainer[GenerateAndSignTransactionsRequest.Proposal]
+    base_request: BaseWriteRequest
+    signed_by: _containers.RepeatedScalarFieldContainer[str]
+    store: _common_pb2.StoreId
+    force_flags: _containers.RepeatedScalarFieldContainer[ForceFlag]
+    def __init__(self, proposals: _Optional[_Iterable[_Union[GenerateAndSignTransactionsRequest.Proposal, _Mapping]]] = ..., base_request: _Optional[_Union[BaseWriteRequest, _Mapping]] = ..., signed_by: _Optional[_Iterable[str]] = ..., store: _Optional[_Union[_common_pb2.StoreId, _Mapping]] = ..., force_flags: _Optional[_Iterable[_Union[ForceFlag, str]]] = ...) -> None: ...
+
+class GenerateAndSignTransactionsResponse(_message.Message):
+    __slots__ = ("transactions",)
+    TRANSACTIONS_FIELD_NUMBER: _ClassVar[int]
+    transactions: _containers.RepeatedCompositeFieldContainer[_topology_pb2.SignedTopologyTransaction]
+    def __init__(self, transactions: _Optional[_Iterable[_Union[_topology_pb2.SignedTopologyTransaction, _Mapping]]] = ...) -> None: ...
 
 class AuthorizeRequest(_message.Message):
     __slots__ = ("proposal", "transaction_hash", "must_fully_authorize", "force_changes", "signed_by", "store", "wait_to_become_effective")
@@ -170,16 +203,18 @@ class ImportTopologySnapshotV2Response(_message.Message):
     def __init__(self) -> None: ...
 
 class SignTransactionsRequest(_message.Message):
-    __slots__ = ("transactions", "signed_by", "store", "force_flags")
+    __slots__ = ("transactions", "signed_by", "store", "force_flags", "unsigned_transactions")
     TRANSACTIONS_FIELD_NUMBER: _ClassVar[int]
     SIGNED_BY_FIELD_NUMBER: _ClassVar[int]
     STORE_FIELD_NUMBER: _ClassVar[int]
     FORCE_FLAGS_FIELD_NUMBER: _ClassVar[int]
+    UNSIGNED_TRANSACTIONS_FIELD_NUMBER: _ClassVar[int]
     transactions: _containers.RepeatedCompositeFieldContainer[_topology_pb2.SignedTopologyTransaction]
     signed_by: _containers.RepeatedScalarFieldContainer[str]
     store: _common_pb2.StoreId
     force_flags: _containers.RepeatedScalarFieldContainer[ForceFlag]
-    def __init__(self, transactions: _Optional[_Iterable[_Union[_topology_pb2.SignedTopologyTransaction, _Mapping]]] = ..., signed_by: _Optional[_Iterable[str]] = ..., store: _Optional[_Union[_common_pb2.StoreId, _Mapping]] = ..., force_flags: _Optional[_Iterable[_Union[ForceFlag, str]]] = ...) -> None: ...
+    unsigned_transactions: _containers.RepeatedScalarFieldContainer[bytes]
+    def __init__(self, transactions: _Optional[_Iterable[_Union[_topology_pb2.SignedTopologyTransaction, _Mapping]]] = ..., signed_by: _Optional[_Iterable[str]] = ..., store: _Optional[_Union[_common_pb2.StoreId, _Mapping]] = ..., force_flags: _Optional[_Iterable[_Union[ForceFlag, str]]] = ..., unsigned_transactions: _Optional[_Iterable[bytes]] = ...) -> None: ...
 
 class SignTransactionsResponse(_message.Message):
     __slots__ = ("transactions",)

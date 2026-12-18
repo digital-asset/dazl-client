@@ -26,52 +26,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type CompressedBatch_CompressionAlgorithm int32
-
-const (
-	CompressedBatch_COMPRESSION_ALGORITHM_UNSPECIFIED CompressedBatch_CompressionAlgorithm = 0
-	CompressedBatch_COMPRESSION_ALGORITHM_GZIP        CompressedBatch_CompressionAlgorithm = 1
-)
-
-// Enum value maps for CompressedBatch_CompressionAlgorithm.
-var (
-	CompressedBatch_CompressionAlgorithm_name = map[int32]string{
-		0: "COMPRESSION_ALGORITHM_UNSPECIFIED",
-		1: "COMPRESSION_ALGORITHM_GZIP",
-	}
-	CompressedBatch_CompressionAlgorithm_value = map[string]int32{
-		"COMPRESSION_ALGORITHM_UNSPECIFIED": 0,
-		"COMPRESSION_ALGORITHM_GZIP":        1,
-	}
-)
-
-func (x CompressedBatch_CompressionAlgorithm) Enum() *CompressedBatch_CompressionAlgorithm {
-	p := new(CompressedBatch_CompressionAlgorithm)
-	*p = x
-	return p
-}
-
-func (x CompressedBatch_CompressionAlgorithm) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CompressedBatch_CompressionAlgorithm) Descriptor() protoreflect.EnumDescriptor {
-	return file_com_digitalasset_canton_protocol_v30_sequencing_proto_enumTypes[0].Descriptor()
-}
-
-func (CompressedBatch_CompressionAlgorithm) Type() protoreflect.EnumType {
-	return &file_com_digitalasset_canton_protocol_v30_sequencing_proto_enumTypes[0]
-}
-
-func (x CompressedBatch_CompressionAlgorithm) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CompressedBatch_CompressionAlgorithm.Descriptor instead.
-func (CompressedBatch_CompressionAlgorithm) EnumDescriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDescGZIP(), []int{6, 0}
-}
-
 type PossiblyIgnoredSequencedEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Counter       int64                  `protobuf:"varint,1,opt,name=counter,proto3" json:"counter,omitempty"`
@@ -456,42 +410,6 @@ func (x *StaticSynchronizerParameters) GetTopologyChangeDelay() *durationpb.Dura
 	return nil
 }
 
-type CompressedBatch struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CompressedBatch) Reset() {
-	*x = CompressedBatch{}
-	mi := &file_com_digitalasset_canton_protocol_v30_sequencing_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CompressedBatch) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CompressedBatch) ProtoMessage() {}
-
-func (x *CompressedBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_protocol_v30_sequencing_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CompressedBatch.ProtoReflect.Descriptor instead.
-func (*CompressedBatch) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDescGZIP(), []int{6}
-}
-
 var File_com_digitalasset_canton_protocol_v30_sequencing_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDesc = "" +
@@ -532,11 +450,7 @@ const file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDesc = "" +
 	"\x06serial\x18\b \x01(\x05R\x06serial\x12<\n" +
 	"\x1aenable_transparency_checks\x18\t \x01(\bR\x18enableTransparencyChecks\x12M\n" +
 	"\x15topology_change_delay\x18\n" +
-	" \x01(\v2\x19.google.protobuf.DurationR\x13topologyChangeDelay\"p\n" +
-	"\x0fCompressedBatch\"]\n" +
-	"\x14CompressionAlgorithm\x12%\n" +
-	"!COMPRESSION_ALGORITHM_UNSPECIFIED\x10\x00\x12\x1e\n" +
-	"\x1aCOMPRESSION_ALGORITHM_GZIP\x10\x01BUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v30b\x06proto3"
+	" \x01(\v2\x19.google.protobuf.DurationR\x13topologyChangeDelayBUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v30b\x06proto3"
 
 var (
 	file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDescOnce sync.Once
@@ -550,37 +464,34 @@ func file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDescGZIP() []
 	return file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_protocol_v30_sequencing_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_com_digitalasset_canton_protocol_v30_sequencing_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_com_digitalasset_canton_protocol_v30_sequencing_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_com_digitalasset_canton_protocol_v30_sequencing_proto_goTypes = []any{
-	(CompressedBatch_CompressionAlgorithm)(0), // 0: com.digitalasset.canton.protocol.v30.CompressedBatch.CompressionAlgorithm
-	(*PossiblyIgnoredSequencedEvent)(nil),     // 1: com.digitalasset.canton.protocol.v30.PossiblyIgnoredSequencedEvent
-	(*RecipientsTree)(nil),                    // 2: com.digitalasset.canton.protocol.v30.RecipientsTree
-	(*Recipients)(nil),                        // 3: com.digitalasset.canton.protocol.v30.Recipients
-	(*ServiceAgreement)(nil),                  // 4: com.digitalasset.canton.protocol.v30.ServiceAgreement
-	(*SequencingSubmissionCost)(nil),          // 5: com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
-	(*StaticSynchronizerParameters)(nil),      // 6: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters
-	(*CompressedBatch)(nil),                   // 7: com.digitalasset.canton.protocol.v30.CompressedBatch
-	(*v30.TraceContext)(nil),                  // 8: com.digitalasset.canton.v30.TraceContext
-	(*v301.RequiredSigningSpecs)(nil),         // 9: com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
-	(*v301.RequiredEncryptionSpecs)(nil),      // 10: com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
-	(v301.SymmetricKeyScheme)(0),              // 11: com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
-	(v301.HashAlgorithm)(0),                   // 12: com.digitalasset.canton.crypto.v30.HashAlgorithm
-	(v301.CryptoKeyFormat)(0),                 // 13: com.digitalasset.canton.crypto.v30.CryptoKeyFormat
-	(v301.SignatureFormat)(0),                 // 14: com.digitalasset.canton.crypto.v30.SignatureFormat
-	(*durationpb.Duration)(nil),               // 15: google.protobuf.Duration
+	(*PossiblyIgnoredSequencedEvent)(nil), // 0: com.digitalasset.canton.protocol.v30.PossiblyIgnoredSequencedEvent
+	(*RecipientsTree)(nil),                // 1: com.digitalasset.canton.protocol.v30.RecipientsTree
+	(*Recipients)(nil),                    // 2: com.digitalasset.canton.protocol.v30.Recipients
+	(*ServiceAgreement)(nil),              // 3: com.digitalasset.canton.protocol.v30.ServiceAgreement
+	(*SequencingSubmissionCost)(nil),      // 4: com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
+	(*StaticSynchronizerParameters)(nil),  // 5: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters
+	(*v30.TraceContext)(nil),              // 6: com.digitalasset.canton.v30.TraceContext
+	(*v301.RequiredSigningSpecs)(nil),     // 7: com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
+	(*v301.RequiredEncryptionSpecs)(nil),  // 8: com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
+	(v301.SymmetricKeyScheme)(0),          // 9: com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
+	(v301.HashAlgorithm)(0),               // 10: com.digitalasset.canton.crypto.v30.HashAlgorithm
+	(v301.CryptoKeyFormat)(0),             // 11: com.digitalasset.canton.crypto.v30.CryptoKeyFormat
+	(v301.SignatureFormat)(0),             // 12: com.digitalasset.canton.crypto.v30.SignatureFormat
+	(*durationpb.Duration)(nil),           // 13: google.protobuf.Duration
 }
 var file_com_digitalasset_canton_protocol_v30_sequencing_proto_depIdxs = []int32{
-	8,  // 0: com.digitalasset.canton.protocol.v30.PossiblyIgnoredSequencedEvent.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
-	2,  // 1: com.digitalasset.canton.protocol.v30.RecipientsTree.children:type_name -> com.digitalasset.canton.protocol.v30.RecipientsTree
-	2,  // 2: com.digitalasset.canton.protocol.v30.Recipients.recipients_tree:type_name -> com.digitalasset.canton.protocol.v30.RecipientsTree
-	9,  // 3: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_signing_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
-	10, // 4: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_encryption_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
-	11, // 5: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_symmetric_key_schemes:type_name -> com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
-	12, // 6: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_hash_algorithms:type_name -> com.digitalasset.canton.crypto.v30.HashAlgorithm
-	13, // 7: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_crypto_key_formats:type_name -> com.digitalasset.canton.crypto.v30.CryptoKeyFormat
-	14, // 8: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_signature_formats:type_name -> com.digitalasset.canton.crypto.v30.SignatureFormat
-	15, // 9: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.topology_change_delay:type_name -> google.protobuf.Duration
+	6,  // 0: com.digitalasset.canton.protocol.v30.PossiblyIgnoredSequencedEvent.trace_context:type_name -> com.digitalasset.canton.v30.TraceContext
+	1,  // 1: com.digitalasset.canton.protocol.v30.RecipientsTree.children:type_name -> com.digitalasset.canton.protocol.v30.RecipientsTree
+	1,  // 2: com.digitalasset.canton.protocol.v30.Recipients.recipients_tree:type_name -> com.digitalasset.canton.protocol.v30.RecipientsTree
+	7,  // 3: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_signing_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
+	8,  // 4: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_encryption_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
+	9,  // 5: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_symmetric_key_schemes:type_name -> com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
+	10, // 6: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_hash_algorithms:type_name -> com.digitalasset.canton.crypto.v30.HashAlgorithm
+	11, // 7: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_crypto_key_formats:type_name -> com.digitalasset.canton.crypto.v30.CryptoKeyFormat
+	12, // 8: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.required_signature_formats:type_name -> com.digitalasset.canton.crypto.v30.SignatureFormat
+	13, // 9: com.digitalasset.canton.protocol.v30.StaticSynchronizerParameters.topology_change_delay:type_name -> google.protobuf.Duration
 	10, // [10:10] is the sub-list for method output_type
 	10, // [10:10] is the sub-list for method input_type
 	10, // [10:10] is the sub-list for extension type_name
@@ -599,14 +510,13 @@ func file_com_digitalasset_canton_protocol_v30_sequencing_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDesc), len(file_com_digitalasset_canton_protocol_v30_sequencing_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   7,
+			NumEnums:      0,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_com_digitalasset_canton_protocol_v30_sequencing_proto_goTypes,
 		DependencyIndexes: file_com_digitalasset_canton_protocol_v30_sequencing_proto_depIdxs,
-		EnumInfos:         file_com_digitalasset_canton_protocol_v30_sequencing_proto_enumTypes,
 		MessageInfos:      file_com_digitalasset_canton_protocol_v30_sequencing_proto_msgTypes,
 	}.Build()
 	File_com_digitalasset_canton_protocol_v30_sequencing_proto = out.File

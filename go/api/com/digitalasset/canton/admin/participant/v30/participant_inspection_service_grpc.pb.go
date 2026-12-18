@@ -29,6 +29,8 @@ const (
 	ParticipantInspectionService_SetConfigForSlowCounterParticipants_FullMethodName      = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/SetConfigForSlowCounterParticipants"
 	ParticipantInspectionService_GetConfigForSlowCounterParticipants_FullMethodName      = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/GetConfigForSlowCounterParticipants"
 	ParticipantInspectionService_GetIntervalsBehindForCounterParticipants_FullMethodName = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/GetIntervalsBehindForCounterParticipants"
+	ParticipantInspectionService_LookupComputedAcsDigests_FullMethodName                 = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupComputedAcsDigests"
+	ParticipantInspectionService_LookupAcsCommitmentStates_FullMethodName                = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupAcsCommitmentStates"
 	ParticipantInspectionService_CountInFlight_FullMethodName                            = "/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/CountInFlight"
 )
 
@@ -44,6 +46,8 @@ type ParticipantInspectionServiceClient interface {
 	SetConfigForSlowCounterParticipants(ctx context.Context, in *SetConfigForSlowCounterParticipantsRequest, opts ...grpc.CallOption) (*SetConfigForSlowCounterParticipantsResponse, error)
 	GetConfigForSlowCounterParticipants(ctx context.Context, in *GetConfigForSlowCounterParticipantsRequest, opts ...grpc.CallOption) (*GetConfigForSlowCounterParticipantsResponse, error)
 	GetIntervalsBehindForCounterParticipants(ctx context.Context, in *GetIntervalsBehindForCounterParticipantsRequest, opts ...grpc.CallOption) (*GetIntervalsBehindForCounterParticipantsResponse, error)
+	LookupComputedAcsDigests(ctx context.Context, in *LookupComputedAcsDigestsRequest, opts ...grpc.CallOption) (*LookupComputedAcsDigestsResponse, error)
+	LookupAcsCommitmentStates(ctx context.Context, in *LookupAcsCommitmentStatesRequest, opts ...grpc.CallOption) (*LookupAcsCommitmentStatesResponse, error)
 	CountInFlight(ctx context.Context, in *CountInFlightRequest, opts ...grpc.CallOption) (*CountInFlightResponse, error)
 }
 
@@ -153,6 +157,26 @@ func (c *participantInspectionServiceClient) GetIntervalsBehindForCounterPartici
 	return out, nil
 }
 
+func (c *participantInspectionServiceClient) LookupComputedAcsDigests(ctx context.Context, in *LookupComputedAcsDigestsRequest, opts ...grpc.CallOption) (*LookupComputedAcsDigestsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LookupComputedAcsDigestsResponse)
+	err := c.cc.Invoke(ctx, ParticipantInspectionService_LookupComputedAcsDigests_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *participantInspectionServiceClient) LookupAcsCommitmentStates(ctx context.Context, in *LookupAcsCommitmentStatesRequest, opts ...grpc.CallOption) (*LookupAcsCommitmentStatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LookupAcsCommitmentStatesResponse)
+	err := c.cc.Invoke(ctx, ParticipantInspectionService_LookupAcsCommitmentStates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *participantInspectionServiceClient) CountInFlight(ctx context.Context, in *CountInFlightRequest, opts ...grpc.CallOption) (*CountInFlightResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CountInFlightResponse)
@@ -175,6 +199,8 @@ type ParticipantInspectionServiceServer interface {
 	SetConfigForSlowCounterParticipants(context.Context, *SetConfigForSlowCounterParticipantsRequest) (*SetConfigForSlowCounterParticipantsResponse, error)
 	GetConfigForSlowCounterParticipants(context.Context, *GetConfigForSlowCounterParticipantsRequest) (*GetConfigForSlowCounterParticipantsResponse, error)
 	GetIntervalsBehindForCounterParticipants(context.Context, *GetIntervalsBehindForCounterParticipantsRequest) (*GetIntervalsBehindForCounterParticipantsResponse, error)
+	LookupComputedAcsDigests(context.Context, *LookupComputedAcsDigestsRequest) (*LookupComputedAcsDigestsResponse, error)
+	LookupAcsCommitmentStates(context.Context, *LookupAcsCommitmentStatesRequest) (*LookupAcsCommitmentStatesResponse, error)
 	CountInFlight(context.Context, *CountInFlightRequest) (*CountInFlightResponse, error)
 	mustEmbedUnimplementedParticipantInspectionServiceServer()
 }
@@ -209,6 +235,12 @@ func (UnimplementedParticipantInspectionServiceServer) GetConfigForSlowCounterPa
 }
 func (UnimplementedParticipantInspectionServiceServer) GetIntervalsBehindForCounterParticipants(context.Context, *GetIntervalsBehindForCounterParticipantsRequest) (*GetIntervalsBehindForCounterParticipantsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetIntervalsBehindForCounterParticipants not implemented")
+}
+func (UnimplementedParticipantInspectionServiceServer) LookupComputedAcsDigests(context.Context, *LookupComputedAcsDigestsRequest) (*LookupComputedAcsDigestsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LookupComputedAcsDigests not implemented")
+}
+func (UnimplementedParticipantInspectionServiceServer) LookupAcsCommitmentStates(context.Context, *LookupAcsCommitmentStatesRequest) (*LookupAcsCommitmentStatesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LookupAcsCommitmentStates not implemented")
 }
 func (UnimplementedParticipantInspectionServiceServer) CountInFlight(context.Context, *CountInFlightRequest) (*CountInFlightResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CountInFlight not implemented")
@@ -365,6 +397,42 @@ func _ParticipantInspectionService_GetIntervalsBehindForCounterParticipants_Hand
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ParticipantInspectionService_LookupComputedAcsDigests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LookupComputedAcsDigestsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ParticipantInspectionServiceServer).LookupComputedAcsDigests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ParticipantInspectionService_LookupComputedAcsDigests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ParticipantInspectionServiceServer).LookupComputedAcsDigests(ctx, req.(*LookupComputedAcsDigestsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ParticipantInspectionService_LookupAcsCommitmentStates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LookupAcsCommitmentStatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ParticipantInspectionServiceServer).LookupAcsCommitmentStates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ParticipantInspectionService_LookupAcsCommitmentStates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ParticipantInspectionServiceServer).LookupAcsCommitmentStates(ctx, req.(*LookupAcsCommitmentStatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ParticipantInspectionService_CountInFlight_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CountInFlightRequest)
 	if err := dec(in); err != nil {
@@ -413,6 +481,14 @@ var ParticipantInspectionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetIntervalsBehindForCounterParticipants",
 			Handler:    _ParticipantInspectionService_GetIntervalsBehindForCounterParticipants_Handler,
+		},
+		{
+			MethodName: "LookupComputedAcsDigests",
+			Handler:    _ParticipantInspectionService_LookupComputedAcsDigests_Handler,
+		},
+		{
+			MethodName: "LookupAcsCommitmentStates",
+			Handler:    _ParticipantInspectionService_LookupAcsCommitmentStates_Handler,
 		},
 		{
 			MethodName: "CountInFlight",

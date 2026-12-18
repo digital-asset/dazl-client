@@ -1053,7 +1053,7 @@ var File_com_daml_ledger_api_v2_admin_party_management_service_proto protoreflec
 
 const file_com_daml_ledger_api_v2_admin_party_management_service_proto_rawDesc = "" +
 	"\n" +
-	";com/daml/ledger/api/v2/admin/party_management_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1a google/protobuf/field_mask.proto\"\x19\n" +
+	";com/daml/ledger/api/v2/admin/party_management_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a#com/daml/ledger/api/v2/crypto.proto\x1a0com/daml/ledger/api/v2/size_config_options.proto\x1a google/protobuf/field_mask.proto\"\x19\n" +
 	"\x17GetParticipantIdRequest\"A\n" +
 	"\x18GetParticipantIdResponse\x12%\n" +
 	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\"_\n" +
@@ -1093,10 +1093,10 @@ const file_com_daml_ledger_api_v2_admin_party_management_service_proto_rawDesc =
 	"signaturesB\x16\n" +
 	"\x14_wait_for_allocation\":\n" +
 	"\x1dAllocateExternalPartyResponse\x12\x19\n" +
-	"\bparty_id\x18\x01 \x01(\tR\apartyId\"\xa9\x01\n" +
+	"\bparty_id\x18\x01 \x01(\tR\apartyId\"\xaf\x01\n" +
 	"\x19UpdatePartyDetailsRequest\x12O\n" +
-	"\rparty_details\x18\x01 \x01(\v2*.com.daml.ledger.api.v2.admin.PartyDetailsR\fpartyDetails\x12;\n" +
-	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"\rparty_details\x18\x01 \x01(\v2*.com.daml.ledger.api.v2.admin.PartyDetailsR\fpartyDetails\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xc0\xf3\x18\x01R\n" +
 	"updateMask\"m\n" +
 	"\x1aUpdatePartyDetailsResponse\x12O\n" +
 	"\rparty_details\x18\x01 \x01(\v2*.com.daml.ledger.api.v2.admin.PartyDetailsR\fpartyDetails\"\xc2\x01\n" +

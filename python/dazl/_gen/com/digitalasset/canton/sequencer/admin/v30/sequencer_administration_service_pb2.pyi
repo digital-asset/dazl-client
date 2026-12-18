@@ -116,40 +116,61 @@ class SetLsuTrafficControlStateResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class IndividualThroughputCapConfig(_message.Message):
-    __slots__ = ("global_tps_cap", "global_kbps_cap", "per_client_tps_cap", "per_client_kbps_cap")
+    __slots__ = ("global_tps_cap", "global_kbps_cap", "per_client_tps_cap", "per_client_kbps_cap", "observation_period_seconds", "request_type")
     GLOBAL_TPS_CAP_FIELD_NUMBER: _ClassVar[int]
     GLOBAL_KBPS_CAP_FIELD_NUMBER: _ClassVar[int]
     PER_CLIENT_TPS_CAP_FIELD_NUMBER: _ClassVar[int]
     PER_CLIENT_KBPS_CAP_FIELD_NUMBER: _ClassVar[int]
+    OBSERVATION_PERIOD_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    REQUEST_TYPE_FIELD_NUMBER: _ClassVar[int]
     global_tps_cap: float
     global_kbps_cap: float
     per_client_tps_cap: float
     per_client_kbps_cap: float
-    def __init__(self, global_tps_cap: _Optional[float] = ..., global_kbps_cap: _Optional[float] = ..., per_client_tps_cap: _Optional[float] = ..., per_client_kbps_cap: _Optional[float] = ...) -> None: ...
+    observation_period_seconds: int
+    request_type: str
+    def __init__(self, global_tps_cap: _Optional[float] = ..., global_kbps_cap: _Optional[float] = ..., per_client_tps_cap: _Optional[float] = ..., per_client_kbps_cap: _Optional[float] = ..., observation_period_seconds: _Optional[int] = ..., request_type: _Optional[str] = ...) -> None: ...
 
 class SetThroughputCapRequest(_message.Message):
-    __slots__ = ("type", "config")
-    TYPE_FIELD_NUMBER: _ClassVar[int]
+    __slots__ = ("name", "config")
+    NAME_FIELD_NUMBER: _ClassVar[int]
     CONFIG_FIELD_NUMBER: _ClassVar[int]
-    type: str
+    name: str
     config: IndividualThroughputCapConfig
-    def __init__(self, type: _Optional[str] = ..., config: _Optional[_Union[IndividualThroughputCapConfig, _Mapping]] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., config: _Optional[_Union[IndividualThroughputCapConfig, _Mapping]] = ...) -> None: ...
 
 class SetThroughputCapResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 
 class GetThroughputCapRequest(_message.Message):
-    __slots__ = ("type",)
-    TYPE_FIELD_NUMBER: _ClassVar[int]
-    type: str
-    def __init__(self, type: _Optional[str] = ...) -> None: ...
+    __slots__ = ("name",)
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    def __init__(self, name: _Optional[str] = ...) -> None: ...
 
 class GetThroughputCapResponse(_message.Message):
     __slots__ = ("config",)
     CONFIG_FIELD_NUMBER: _ClassVar[int]
     config: IndividualThroughputCapConfig
     def __init__(self, config: _Optional[_Union[IndividualThroughputCapConfig, _Mapping]] = ...) -> None: ...
+
+class ListThroughputCapsRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class ListThroughputCapsResponse(_message.Message):
+    __slots__ = ("configs",)
+    class ConfigsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: IndividualThroughputCapConfig
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[IndividualThroughputCapConfig, _Mapping]] = ...) -> None: ...
+    CONFIGS_FIELD_NUMBER: _ClassVar[int]
+    configs: _containers.MessageMap[str, IndividualThroughputCapConfig]
+    def __init__(self, configs: _Optional[_Mapping[str, IndividualThroughputCapConfig]] = ...) -> None: ...
 
 class SnapshotRequest(_message.Message):
     __slots__ = ("timestamp",)

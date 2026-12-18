@@ -29,7 +29,7 @@ _sym_db = _symbol_database.Default()
 from . import sequencer_initialization_snapshot_pb2 as com_dot_digitalasset_dot_canton_dot_sequencer_dot_admin_dot_v31_dot_sequencer__initialization__snapshot__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\nRcom/digitalasset/canton/sequencer/admin/v31/sequencer_administration_service.proto\x12+com.digitalasset.canton.sequencer.admin.v31\x1aScom/digitalasset/canton/sequencer/admin/v31/sequencer_initialization_snapshot.proto\"\xcd\x02\n\x1dOnboardingStateForSequencerV2\x12\x36\n\x14topology_transaction\x18\x01 \x01(\x0cH\x00R\x13topologyTransaction\x88\x01\x01\x12I\n\x1estatic_synchronizer_parameters\x18\x02 \x01(\x0cH\x01R\x1cstaticSynchronizerParameters\x88\x01\x01\x12m\n\x12sequencer_snapshot\x18\x03 \x01(\x0b\x32>.com.digitalasset.canton.sequencer.admin.v31.SequencerSnapshotR\x11sequencerSnapshotB\x17\n\x15_topology_transactionB!\n\x1f_static_synchronizer_parametersB\\ZZgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\nRcom/digitalasset/canton/sequencer/admin/v31/sequencer_administration_service.proto\x12+com.digitalasset.canton.sequencer.admin.v31\x1aScom/digitalasset/canton/sequencer/admin/v31/sequencer_initialization_snapshot.proto\"\x8f\x03\n\x1dOnboardingStateForSequencerV2\x12\x36\n\x14topology_transaction\x18\x01 \x01(\x0cH\x00R\x13topologyTransaction\x88\x01\x01\x12I\n\x1estatic_synchronizer_parameters\x18\x02 \x01(\x0cH\x01R\x1cstaticSynchronizerParameters\x88\x01\x01\x12m\n\x12sequencer_snapshot\x18\x03 \x01(\x0b\x32>.com.digitalasset.canton.sequencer.admin.v31.SequencerSnapshotR\x11sequencerSnapshot\x12,\n\x0fsynchronizer_id\x18\x04 \x01(\tH\x02R\x0esynchronizerId\x88\x01\x01\x42\x17\n\x15_topology_transactionB!\n\x1f_static_synchronizer_parametersB\x12\n\x10_synchronizer_idB\\ZZgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -38,5 +38,5 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'ZZgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31'
   _globals['_ONBOARDINGSTATEFORSEQUENCERV2']._serialized_start=217
-  _globals['_ONBOARDINGSTATEFORSEQUENCERV2']._serialized_end=550
+  _globals['_ONBOARDINGSTATEFORSEQUENCERV2']._serialized_end=616
 # @@protoc_insertion_point(module_scope)

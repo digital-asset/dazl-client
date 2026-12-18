@@ -58,8 +58,10 @@ class SequencerChannelMetadata(_message.Message):
     def __init__(self, channel_id: _Optional[str] = ..., initiating_member: _Optional[str] = ..., receiving_member: _Optional[str] = ...) -> None: ...
 
 class SequencerChannelConnectedToAllEndpoints(_message.Message):
-    __slots__ = ()
-    def __init__(self) -> None: ...
+    __slots__ = ("max_request_size",)
+    MAX_REQUEST_SIZE_FIELD_NUMBER: _ClassVar[int]
+    max_request_size: int
+    def __init__(self, max_request_size: _Optional[int] = ...) -> None: ...
 
 class SequencerChannelSessionKey(_message.Message):
     __slots__ = ("encrypted_session_key", "session_key_signature")

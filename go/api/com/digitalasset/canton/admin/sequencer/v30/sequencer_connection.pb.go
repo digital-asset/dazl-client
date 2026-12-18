@@ -162,15 +162,16 @@ type SequencerConnection_Grpc_ struct {
 func (*SequencerConnection_Grpc_) isSequencerConnection_Type() {}
 
 type SequencerConnections struct {
-	state                          protoimpl.MessageState          `protogen:"open.v1"`
-	SequencerConnections           []*SequencerConnection          `protobuf:"bytes,1,rep,name=sequencer_connections,json=sequencerConnections,proto3" json:"sequencer_connections,omitempty"`
-	SequencerTrustThreshold        uint32                          `protobuf:"varint,2,opt,name=sequencer_trust_threshold,json=sequencerTrustThreshold,proto3" json:"sequencer_trust_threshold,omitempty"`
-	SubmissionRequestAmplification *SubmissionRequestAmplification `protobuf:"bytes,3,opt,name=submission_request_amplification,json=submissionRequestAmplification,proto3" json:"submission_request_amplification,omitempty"`
-	SequencerLivenessMargin        uint32                          `protobuf:"varint,4,opt,name=sequencer_liveness_margin,json=sequencerLivenessMargin,proto3" json:"sequencer_liveness_margin,omitempty"`
-	SequencerConnectionPoolDelays  *SequencerConnectionPoolDelays  `protobuf:"bytes,5,opt,name=sequencer_connection_pool_delays,json=sequencerConnectionPoolDelays,proto3" json:"sequencer_connection_pool_delays,omitempty"`
-	SubscriptionLivenessLimits     *SubscriptionLivenessLimits     `protobuf:"bytes,6,opt,name=subscription_liveness_limits,json=subscriptionLivenessLimits,proto3" json:"subscription_liveness_limits,omitempty"`
-	unknownFields                  protoimpl.UnknownFields
-	sizeCache                      protoimpl.SizeCache
+	state                            protoimpl.MessageState            `protogen:"open.v1"`
+	SequencerConnections             []*SequencerConnection            `protobuf:"bytes,1,rep,name=sequencer_connections,json=sequencerConnections,proto3" json:"sequencer_connections,omitempty"`
+	SequencerTrustThreshold          uint32                            `protobuf:"varint,2,opt,name=sequencer_trust_threshold,json=sequencerTrustThreshold,proto3" json:"sequencer_trust_threshold,omitempty"`
+	SubmissionRequestAmplification   *SubmissionRequestAmplification   `protobuf:"bytes,3,opt,name=submission_request_amplification,json=submissionRequestAmplification,proto3" json:"submission_request_amplification,omitempty"`
+	SequencerLivenessMargin          uint32                            `protobuf:"varint,4,opt,name=sequencer_liveness_margin,json=sequencerLivenessMargin,proto3" json:"sequencer_liveness_margin,omitempty"`
+	SequencerConnectionPoolDelays    *SequencerConnectionPoolDelays    `protobuf:"bytes,5,opt,name=sequencer_connection_pool_delays,json=sequencerConnectionPoolDelays,proto3" json:"sequencer_connection_pool_delays,omitempty"`
+	SubscriptionLivenessLimits       *SubscriptionLivenessLimits       `protobuf:"bytes,6,opt,name=subscription_liveness_limits,json=subscriptionLivenessLimits,proto3" json:"subscription_liveness_limits,omitempty"`
+	SequencerConnectionPenaltyConfig *SequencerConnectionPenaltyConfig `protobuf:"bytes,7,opt,name=sequencer_connection_penalty_config,json=sequencerConnectionPenaltyConfig,proto3" json:"sequencer_connection_penalty_config,omitempty"`
+	unknownFields                    protoimpl.UnknownFields
+	sizeCache                        protoimpl.SizeCache
 }
 
 func (x *SequencerConnections) Reset() {
@@ -241,6 +242,13 @@ func (x *SequencerConnections) GetSequencerConnectionPoolDelays() *SequencerConn
 func (x *SequencerConnections) GetSubscriptionLivenessLimits() *SubscriptionLivenessLimits {
 	if x != nil {
 		return x.SubscriptionLivenessLimits
+	}
+	return nil
+}
+
+func (x *SequencerConnections) GetSequencerConnectionPenaltyConfig() *SequencerConnectionPenaltyConfig {
+	if x != nil {
+		return x.SequencerConnectionPenaltyConfig
 	}
 	return nil
 }
@@ -319,6 +327,7 @@ type SequencerConnectionPoolDelays struct {
 	MaxRestartDelay          *durationpb.Duration   `protobuf:"bytes,2,opt,name=max_restart_delay,json=maxRestartDelay,proto3" json:"max_restart_delay,omitempty"`
 	SubscriptionRequestDelay *durationpb.Duration   `protobuf:"bytes,3,opt,name=subscription_request_delay,json=subscriptionRequestDelay,proto3" json:"subscription_request_delay,omitempty"`
 	WarnValidationDelay      *durationpb.Duration   `protobuf:"bytes,4,opt,name=warn_validation_delay,json=warnValidationDelay,proto3" json:"warn_validation_delay,omitempty"`
+	MinStableDuration        *durationpb.Duration   `protobuf:"bytes,5,opt,name=min_stable_duration,json=minStableDuration,proto3" json:"min_stable_duration,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -381,6 +390,13 @@ func (x *SequencerConnectionPoolDelays) GetWarnValidationDelay() *durationpb.Dur
 	return nil
 }
 
+func (x *SequencerConnectionPoolDelays) GetMinStableDuration() *durationpb.Duration {
+	if x != nil {
+		return x.MinStableDuration
+	}
+	return nil
+}
+
 type SubscriptionLivenessLimits struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	MaxTimestampDelta *durationpb.Duration   `protobuf:"bytes,1,opt,name=max_timestamp_delta,json=maxTimestampDelta,proto3" json:"max_timestamp_delta,omitempty"`
@@ -433,6 +449,82 @@ func (x *SubscriptionLivenessLimits) GetMaxOrdinalDelta() uint32 {
 	return 0
 }
 
+type SequencerConnectionPenaltyConfig struct {
+	state         protoimpl.MessageState                          `protogen:"open.v1"`
+	Enabled       bool                                            `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	DecayInterval *durationpb.Duration                            `protobuf:"bytes,2,opt,name=decay_interval,json=decayInterval,proto3" json:"decay_interval,omitempty"`
+	HalfLife      *durationpb.Duration                            `protobuf:"bytes,3,opt,name=half_life,json=halfLife,proto3" json:"half_life,omitempty"`
+	ZeroThreshold float64                                         `protobuf:"fixed64,4,opt,name=zero_threshold,json=zeroThreshold,proto3" json:"zero_threshold,omitempty"`
+	PenaltyValues *SequencerConnectionPenaltyConfig_PenaltyValues `protobuf:"bytes,5,opt,name=penalty_values,json=penaltyValues,proto3" json:"penalty_values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SequencerConnectionPenaltyConfig) Reset() {
+	*x = SequencerConnectionPenaltyConfig{}
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SequencerConnectionPenaltyConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SequencerConnectionPenaltyConfig) ProtoMessage() {}
+
+func (x *SequencerConnectionPenaltyConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SequencerConnectionPenaltyConfig.ProtoReflect.Descriptor instead.
+func (*SequencerConnectionPenaltyConfig) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SequencerConnectionPenaltyConfig) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *SequencerConnectionPenaltyConfig) GetDecayInterval() *durationpb.Duration {
+	if x != nil {
+		return x.DecayInterval
+	}
+	return nil
+}
+
+func (x *SequencerConnectionPenaltyConfig) GetHalfLife() *durationpb.Duration {
+	if x != nil {
+		return x.HalfLife
+	}
+	return nil
+}
+
+func (x *SequencerConnectionPenaltyConfig) GetZeroThreshold() float64 {
+	if x != nil {
+		return x.ZeroThreshold
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig) GetPenaltyValues() *SequencerConnectionPenaltyConfig_PenaltyValues {
+	if x != nil {
+		return x.PenaltyValues
+	}
+	return nil
+}
+
 type SequencerConnection_Grpc struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
 	Connections             []string               `protobuf:"bytes,1,rep,name=connections,proto3" json:"connections,omitempty"`
@@ -444,7 +536,7 @@ type SequencerConnection_Grpc struct {
 
 func (x *SequencerConnection_Grpc) Reset() {
 	*x = SequencerConnection_Grpc{}
-	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[5]
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -456,7 +548,7 @@ func (x *SequencerConnection_Grpc) String() string {
 func (*SequencerConnection_Grpc) ProtoMessage() {}
 
 func (x *SequencerConnection_Grpc) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[5]
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -493,6 +585,106 @@ func (x *SequencerConnection_Grpc) GetCustomTrustCertificates() []byte {
 	return nil
 }
 
+type SequencerConnectionPenaltyConfig_PenaltyValues struct {
+	state                           protoimpl.MessageState `protogen:"open.v1"`
+	SequencerOverloaded             uint32                 `protobuf:"varint,1,opt,name=sequencer_overloaded,json=sequencerOverloaded,proto3" json:"sequencer_overloaded,omitempty"`
+	SubscriptionError               uint32                 `protobuf:"varint,2,opt,name=subscription_error,json=subscriptionError,proto3" json:"subscription_error,omitempty"`
+	SubscriptionPermissionDenied    uint32                 `protobuf:"varint,3,opt,name=subscription_permission_denied,json=subscriptionPermissionDenied,proto3" json:"subscription_permission_denied,omitempty"`
+	SubscriptionInactive            uint32                 `protobuf:"varint,4,opt,name=subscription_inactive,json=subscriptionInactive,proto3" json:"subscription_inactive,omitempty"`
+	SubscriptionAggregationError    uint32                 `protobuf:"varint,5,opt,name=subscription_aggregation_error,json=subscriptionAggregationError,proto3" json:"subscription_aggregation_error,omitempty"`
+	SubscriptionHandlerException    uint32                 `protobuf:"varint,6,opt,name=subscription_handler_exception,json=subscriptionHandlerException,proto3" json:"subscription_handler_exception,omitempty"`
+	SubscriptionRetriableFailure    uint32                 `protobuf:"varint,7,opt,name=subscription_retriable_failure,json=subscriptionRetriableFailure,proto3" json:"subscription_retriable_failure,omitempty"`
+	SubscriptionNonRetriableFailure uint32                 `protobuf:"varint,8,opt,name=subscription_non_retriable_failure,json=subscriptionNonRetriableFailure,proto3" json:"subscription_non_retriable_failure,omitempty"`
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) Reset() {
+	*x = SequencerConnectionPenaltyConfig_PenaltyValues{}
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SequencerConnectionPenaltyConfig_PenaltyValues) ProtoMessage() {}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SequencerConnectionPenaltyConfig_PenaltyValues.ProtoReflect.Descriptor instead.
+func (*SequencerConnectionPenaltyConfig_PenaltyValues) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_rawDescGZIP(), []int{5, 0}
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSequencerOverloaded() uint32 {
+	if x != nil {
+		return x.SequencerOverloaded
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionError() uint32 {
+	if x != nil {
+		return x.SubscriptionError
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionPermissionDenied() uint32 {
+	if x != nil {
+		return x.SubscriptionPermissionDenied
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionInactive() uint32 {
+	if x != nil {
+		return x.SubscriptionInactive
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionAggregationError() uint32 {
+	if x != nil {
+		return x.SubscriptionAggregationError
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionHandlerException() uint32 {
+	if x != nil {
+		return x.SubscriptionHandlerException
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionRetriableFailure() uint32 {
+	if x != nil {
+		return x.SubscriptionRetriableFailure
+	}
+	return 0
+}
+
+func (x *SequencerConnectionPenaltyConfig_PenaltyValues) GetSubscriptionNonRetriableFailure() uint32 {
+	if x != nil {
+		return x.SubscriptionNonRetriableFailure
+	}
+	return 0
+}
+
 var File_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_rawDesc = "" +
@@ -508,29 +700,46 @@ const file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_prot
 	"\x19custom_trust_certificates\x18\x03 \x01(\fH\x00R\x17customTrustCertificates\x88\x01\x01B\x1c\n" +
 	"\x1a_custom_trust_certificatesB\x06\n" +
 	"\x04typeB\x0f\n" +
-	"\r_sequencer_id\"\xbf\x05\n" +
+	"\r_sequencer_id\"\xde\x06\n" +
 	"\x14SequencerConnections\x12u\n" +
 	"\x15sequencer_connections\x18\x01 \x03(\v2@.com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionR\x14sequencerConnections\x12:\n" +
 	"\x19sequencer_trust_threshold\x18\x02 \x01(\rR\x17sequencerTrustThreshold\x12\x95\x01\n" +
 	" submission_request_amplification\x18\x03 \x01(\v2K.com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplificationR\x1esubmissionRequestAmplification\x12:\n" +
 	"\x19sequencer_liveness_margin\x18\x04 \x01(\rR\x17sequencerLivenessMargin\x12\x93\x01\n" +
 	" sequencer_connection_pool_delays\x18\x05 \x01(\v2J.com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelaysR\x1dsequencerConnectionPoolDelays\x12\x89\x01\n" +
-	"\x1csubscription_liveness_limits\x18\x06 \x01(\v2G.com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimitsR\x1asubscriptionLivenessLimits\"\xe0\x02\n" +
+	"\x1csubscription_liveness_limits\x18\x06 \x01(\v2G.com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimitsR\x1asubscriptionLivenessLimits\x12\x9c\x01\n" +
+	"#sequencer_connection_penalty_config\x18\a \x01(\v2M.com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfigR sequencerConnectionPenaltyConfig\"\xe0\x02\n" +
 	"\x1eSubmissionRequestAmplification\x12\x16\n" +
 	"\x06factor\x18\x01 \x01(\rR\x06factor\x125\n" +
 	"\bpatience\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\bpatience\x12E\n" +
 	"\x1cconfirmation_response_factor\x18\x03 \x01(\rH\x00R\x1aconfirmationResponseFactor\x88\x01\x01\x12d\n" +
 	"\x1econfirmation_response_patience\x18\x04 \x01(\v2\x19.google.protobuf.DurationH\x01R\x1cconfirmationResponsePatience\x88\x01\x01B\x1f\n" +
 	"\x1d_confirmation_response_factorB!\n" +
-	"\x1f_confirmation_response_patience\"\xd5\x02\n" +
+	"\x1f_confirmation_response_patience\"\xa0\x03\n" +
 	"\x1dSequencerConnectionPoolDelays\x12E\n" +
 	"\x11min_restart_delay\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x0fminRestartDelay\x12E\n" +
 	"\x11max_restart_delay\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0fmaxRestartDelay\x12W\n" +
 	"\x1asubscription_request_delay\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\x18subscriptionRequestDelay\x12M\n" +
-	"\x15warn_validation_delay\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\x13warnValidationDelay\"\x93\x01\n" +
+	"\x15warn_validation_delay\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\x13warnValidationDelay\x12I\n" +
+	"\x13min_stable_duration\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\x11minStableDuration\"\x93\x01\n" +
 	"\x1aSubscriptionLivenessLimits\x12I\n" +
 	"\x13max_timestamp_delta\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x11maxTimestampDelta\x12*\n" +
-	"\x11max_ordinal_delta\x18\x02 \x01(\rR\x0fmaxOrdinalDelta*\x89\x02\n" +
+	"\x11max_ordinal_delta\x18\x02 \x01(\rR\x0fmaxOrdinalDelta\"\xf0\x06\n" +
+	" SequencerConnectionPenaltyConfig\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\x12@\n" +
+	"\x0edecay_interval\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\rdecayInterval\x126\n" +
+	"\thalf_life\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\bhalfLife\x12%\n" +
+	"\x0ezero_threshold\x18\x04 \x01(\x01R\rzeroThreshold\x12\x82\x01\n" +
+	"\x0epenalty_values\x18\x05 \x01(\v2[.com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.PenaltyValuesR\rpenaltyValues\x1a\x8b\x04\n" +
+	"\rPenaltyValues\x121\n" +
+	"\x14sequencer_overloaded\x18\x01 \x01(\rR\x13sequencerOverloaded\x12-\n" +
+	"\x12subscription_error\x18\x02 \x01(\rR\x11subscriptionError\x12D\n" +
+	"\x1esubscription_permission_denied\x18\x03 \x01(\rR\x1csubscriptionPermissionDenied\x123\n" +
+	"\x15subscription_inactive\x18\x04 \x01(\rR\x14subscriptionInactive\x12D\n" +
+	"\x1esubscription_aggregation_error\x18\x05 \x01(\rR\x1csubscriptionAggregationError\x12D\n" +
+	"\x1esubscription_handler_exception\x18\x06 \x01(\rR\x1csubscriptionHandlerException\x12D\n" +
+	"\x1esubscription_retriable_failure\x18\a \x01(\rR\x1csubscriptionRetriableFailure\x12K\n" +
+	"\"subscription_non_retriable_failure\x18\b \x01(\rR\x1fsubscriptionNonRetriableFailure*\x89\x02\n" +
 	"\x1dSequencerConnectionValidation\x12/\n" +
 	"+SEQUENCER_CONNECTION_VALIDATION_UNSPECIFIED\x10\x00\x12,\n" +
 	"(SEQUENCER_CONNECTION_VALIDATION_DISABLED\x10\x01\x12*\n" +
@@ -551,35 +760,42 @@ func file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto
 }
 
 var file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_goTypes = []any{
-	(SequencerConnectionValidation)(0),     // 0: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	(*SequencerConnection)(nil),            // 1: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection
-	(*SequencerConnections)(nil),           // 2: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
-	(*SubmissionRequestAmplification)(nil), // 3: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification
-	(*SequencerConnectionPoolDelays)(nil),  // 4: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays
-	(*SubscriptionLivenessLimits)(nil),     // 5: com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimits
-	(*SequencerConnection_Grpc)(nil),       // 6: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.Grpc
-	(*durationpb.Duration)(nil),            // 7: google.protobuf.Duration
+	(SequencerConnectionValidation)(0),                     // 0: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	(*SequencerConnection)(nil),                            // 1: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection
+	(*SequencerConnections)(nil),                           // 2: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections
+	(*SubmissionRequestAmplification)(nil),                 // 3: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification
+	(*SequencerConnectionPoolDelays)(nil),                  // 4: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays
+	(*SubscriptionLivenessLimits)(nil),                     // 5: com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimits
+	(*SequencerConnectionPenaltyConfig)(nil),               // 6: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig
+	(*SequencerConnection_Grpc)(nil),                       // 7: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.Grpc
+	(*SequencerConnectionPenaltyConfig_PenaltyValues)(nil), // 8: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.PenaltyValues
+	(*durationpb.Duration)(nil),                            // 9: google.protobuf.Duration
 }
 var file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_depIdxs = []int32{
-	6,  // 0: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.grpc:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.Grpc
+	7,  // 0: com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.grpc:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnection.Grpc
 	1,  // 1: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections.sequencer_connections:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnection
 	3,  // 2: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections.submission_request_amplification:type_name -> com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification
 	4,  // 3: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections.sequencer_connection_pool_delays:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays
 	5,  // 4: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections.subscription_liveness_limits:type_name -> com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimits
-	7,  // 5: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification.patience:type_name -> google.protobuf.Duration
-	7,  // 6: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification.confirmation_response_patience:type_name -> google.protobuf.Duration
-	7,  // 7: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.min_restart_delay:type_name -> google.protobuf.Duration
-	7,  // 8: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.max_restart_delay:type_name -> google.protobuf.Duration
-	7,  // 9: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.subscription_request_delay:type_name -> google.protobuf.Duration
-	7,  // 10: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.warn_validation_delay:type_name -> google.protobuf.Duration
-	7,  // 11: com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimits.max_timestamp_delta:type_name -> google.protobuf.Duration
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	6,  // 5: com.digitalasset.canton.admin.sequencer.v30.SequencerConnections.sequencer_connection_penalty_config:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig
+	9,  // 6: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification.patience:type_name -> google.protobuf.Duration
+	9,  // 7: com.digitalasset.canton.admin.sequencer.v30.SubmissionRequestAmplification.confirmation_response_patience:type_name -> google.protobuf.Duration
+	9,  // 8: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.min_restart_delay:type_name -> google.protobuf.Duration
+	9,  // 9: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.max_restart_delay:type_name -> google.protobuf.Duration
+	9,  // 10: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.subscription_request_delay:type_name -> google.protobuf.Duration
+	9,  // 11: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.warn_validation_delay:type_name -> google.protobuf.Duration
+	9,  // 12: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPoolDelays.min_stable_duration:type_name -> google.protobuf.Duration
+	9,  // 13: com.digitalasset.canton.admin.sequencer.v30.SubscriptionLivenessLimits.max_timestamp_delta:type_name -> google.protobuf.Duration
+	9,  // 14: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.decay_interval:type_name -> google.protobuf.Duration
+	9,  // 15: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.half_life:type_name -> google.protobuf.Duration
+	8,  // 16: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.penalty_values:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionPenaltyConfig.PenaltyValues
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_init() }
@@ -591,14 +807,14 @@ func file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto
 		(*SequencerConnection_Grpc_)(nil),
 	}
 	file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[2].OneofWrappers = []any{}
-	file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[5].OneofWrappers = []any{}
+	file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_rawDesc), len(file_com_digitalasset_canton_admin_sequencer_v30_sequencer_connection_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

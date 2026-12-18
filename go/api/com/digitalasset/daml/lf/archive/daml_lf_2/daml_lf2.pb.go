@@ -47,6 +47,7 @@ const (
 	BuiltinType_TEXTMAP          BuiltinType = 19
 	BuiltinType_BIGNUMERIC       BuiltinType = 1002
 	BuiltinType_ROUNDING_MODE    BuiltinType = 1003
+	BuiltinType_UINT256          BuiltinType = 1005
 )
 
 // Enum value maps for BuiltinType.
@@ -73,6 +74,7 @@ var (
 		19:   "TEXTMAP",
 		1002: "BIGNUMERIC",
 		1003: "ROUNDING_MODE",
+		1005: "UINT256",
 	}
 	BuiltinType_value = map[string]int32{
 		"UNIT":             0,
@@ -96,6 +98,7 @@ var (
 		"TEXTMAP":          19,
 		"BIGNUMERIC":       1002,
 		"ROUNDING_MODE":    1003,
+		"UINT256":          1005,
 	}
 )
 
@@ -246,6 +249,7 @@ const (
 	BuiltinFunction_SECP256K1_WITH_ECDSA_BOOL      BuiltinFunction = 72
 	BuiltinFunction_SECP256K1_VALIDATE_KEY         BuiltinFunction = 73
 	BuiltinFunction_EXTERNAL_CALL                  BuiltinFunction = 74
+	BuiltinFunction_TEXT_TO_CONTRACT_ID            BuiltinFunction = 1001
 	BuiltinFunction_SCALE_BIGNUMERIC               BuiltinFunction = 2001
 	BuiltinFunction_PRECISION_BIGNUMERIC           BuiltinFunction = 2002
 	BuiltinFunction_ADD_BIGNUMERIC                 BuiltinFunction = 2003
@@ -257,92 +261,143 @@ const (
 	BuiltinFunction_NUMERIC_TO_BIGNUMERIC          BuiltinFunction = 2009
 	BuiltinFunction_BIGNUMERIC_TO_TEXT             BuiltinFunction = 2010
 	BuiltinFunction_TYPE_REP_TYCON_NAME            BuiltinFunction = 3011
+	BuiltinFunction_ADD_UINT256                    BuiltinFunction = 16385
+	BuiltinFunction_MUL_UINT256                    BuiltinFunction = 16386
+	BuiltinFunction_SUB_UINT256                    BuiltinFunction = 16387
+	BuiltinFunction_DIV_UINT256                    BuiltinFunction = 16388
+	BuiltinFunction_SDIV_UINT256                   BuiltinFunction = 16389
+	BuiltinFunction_MOD_UINT256                    BuiltinFunction = 16390
+	BuiltinFunction_SMOD_UINT256                   BuiltinFunction = 16391
+	BuiltinFunction_ADDMOD_UINT256                 BuiltinFunction = 16392
+	BuiltinFunction_MULMOD_UINT256                 BuiltinFunction = 16393
+	BuiltinFunction_EXP_UINT256                    BuiltinFunction = 16394
+	BuiltinFunction_SIGNEXTEND_UINT256             BuiltinFunction = 16395
+	BuiltinFunction_SLT_UINT256                    BuiltinFunction = 16402
+	BuiltinFunction_SGT_UINT256                    BuiltinFunction = 16403
+	BuiltinFunction_AND_UINT256                    BuiltinFunction = 16406
+	BuiltinFunction_OR_UINT256                     BuiltinFunction = 16407
+	BuiltinFunction_XOR_UINT256                    BuiltinFunction = 16408
+	BuiltinFunction_NOT_UINT256                    BuiltinFunction = 16409
+	BuiltinFunction_BYTE_UINT256                   BuiltinFunction = 16410
+	BuiltinFunction_SHL_UINT256                    BuiltinFunction = 16411
+	BuiltinFunction_SHR_UINT256                    BuiltinFunction = 16412
+	BuiltinFunction_SAR_UINT256                    BuiltinFunction = 16413
+	BuiltinFunction_UINT256_TO_TEXT                BuiltinFunction = 16640
+	BuiltinFunction_TEXT_TO_UINT256                BuiltinFunction = 16641
+	BuiltinFunction_INT64_TO_UINT256               BuiltinFunction = 16642
+	BuiltinFunction_UINT256_TO_INT64               BuiltinFunction = 16643
 	BuiltinFunction_EXTERNAL_CALL_LEGACY_DEV       BuiltinFunction = 5001
 )
 
 // Enum value maps for BuiltinFunction.
 var (
 	BuiltinFunction_name = map[int32]string{
-		0:    "TRACE",
-		1:    "ERROR",
-		2:    "EQUAL",
-		3:    "LESS_EQ",
-		4:    "LESS",
-		5:    "GREATER_EQ",
-		6:    "GREATER",
-		7:    "ADD_INT64",
-		8:    "SUB_INT64",
-		9:    "MUL_INT64",
-		10:   "DIV_INT64",
-		11:   "MOD_INT64",
-		12:   "EXP_INT64",
-		13:   "ADD_NUMERIC",
-		14:   "SUB_NUMERIC",
-		15:   "MUL_NUMERIC",
-		16:   "DIV_NUMERIC",
-		17:   "ROUND_NUMERIC",
-		18:   "CAST_NUMERIC",
-		19:   "SHIFT_NUMERIC",
-		20:   "INT64_TO_NUMERIC",
-		21:   "NUMERIC_TO_INT64",
-		22:   "INT64_TO_TEXT",
-		23:   "NUMERIC_TO_TEXT",
-		25:   "TIMESTAMP_TO_TEXT",
-		26:   "DATE_TO_TEXT",
-		27:   "PARTY_TO_TEXT",
-		28:   "TEXT_TO_PARTY",
-		29:   "TEXT_TO_INT64",
-		30:   "TEXT_TO_NUMERIC",
-		31:   "CONTRACT_ID_TO_TEXT",
-		32:   "SHA256_TEXT",
-		33:   "EXPLODE_TEXT",
-		34:   "APPEND_TEXT",
-		35:   "IMPLODE_TEXT",
-		36:   "CODE_POINTS_TO_TEXT",
-		37:   "TEXT_TO_CODE_POINTS",
-		38:   "DATE_TO_UNIX_DAYS",
-		39:   "UNIX_DAYS_TO_DATE",
-		40:   "TIMESTAMP_TO_UNIX_MICROSECONDS",
-		41:   "UNIX_MICROSECONDS_TO_TIMESTAMP",
-		42:   "COERCE_CONTRACT_ID",
-		43:   "FOLDL",
-		44:   "FOLDR",
-		45:   "EQUAL_LIST",
-		52:   "GENMAP_EMPTY",
-		53:   "GENMAP_INSERT",
-		54:   "GENMAP_LOOKUP",
-		55:   "GENMAP_DELETE",
-		56:   "GENMAP_KEYS",
-		57:   "GENMAP_VALUES",
-		58:   "GENMAP_SIZE",
-		60:   "TEXTMAP_EMPTY",
-		61:   "TEXTMAP_INSERT",
-		62:   "TEXTMAP_LOOKUP",
-		63:   "TEXTMAP_DELETE",
-		64:   "TEXTMAP_TO_LIST",
-		65:   "TEXTMAP_SIZE",
-		59:   "ANY_EXCEPTION_MESSAGE",
-		66:   "FAIL_WITH_STATUS",
-		67:   "KECCAK256_TEXT",
-		68:   "SECP256K1_BOOL",
-		69:   "HEX_TO_TEXT",
-		70:   "TEXT_TO_HEX",
-		71:   "SHA256_HEX",
-		72:   "SECP256K1_WITH_ECDSA_BOOL",
-		73:   "SECP256K1_VALIDATE_KEY",
-		74:   "EXTERNAL_CALL",
-		2001: "SCALE_BIGNUMERIC",
-		2002: "PRECISION_BIGNUMERIC",
-		2003: "ADD_BIGNUMERIC",
-		2004: "SUB_BIGNUMERIC",
-		2005: "MUL_BIGNUMERIC",
-		2006: "DIV_BIGNUMERIC",
-		2007: "SHIFT_RIGHT_BIGNUMERIC",
-		2008: "BIGNUMERIC_TO_NUMERIC",
-		2009: "NUMERIC_TO_BIGNUMERIC",
-		2010: "BIGNUMERIC_TO_TEXT",
-		3011: "TYPE_REP_TYCON_NAME",
-		5001: "EXTERNAL_CALL_LEGACY_DEV",
+		0:     "TRACE",
+		1:     "ERROR",
+		2:     "EQUAL",
+		3:     "LESS_EQ",
+		4:     "LESS",
+		5:     "GREATER_EQ",
+		6:     "GREATER",
+		7:     "ADD_INT64",
+		8:     "SUB_INT64",
+		9:     "MUL_INT64",
+		10:    "DIV_INT64",
+		11:    "MOD_INT64",
+		12:    "EXP_INT64",
+		13:    "ADD_NUMERIC",
+		14:    "SUB_NUMERIC",
+		15:    "MUL_NUMERIC",
+		16:    "DIV_NUMERIC",
+		17:    "ROUND_NUMERIC",
+		18:    "CAST_NUMERIC",
+		19:    "SHIFT_NUMERIC",
+		20:    "INT64_TO_NUMERIC",
+		21:    "NUMERIC_TO_INT64",
+		22:    "INT64_TO_TEXT",
+		23:    "NUMERIC_TO_TEXT",
+		25:    "TIMESTAMP_TO_TEXT",
+		26:    "DATE_TO_TEXT",
+		27:    "PARTY_TO_TEXT",
+		28:    "TEXT_TO_PARTY",
+		29:    "TEXT_TO_INT64",
+		30:    "TEXT_TO_NUMERIC",
+		31:    "CONTRACT_ID_TO_TEXT",
+		32:    "SHA256_TEXT",
+		33:    "EXPLODE_TEXT",
+		34:    "APPEND_TEXT",
+		35:    "IMPLODE_TEXT",
+		36:    "CODE_POINTS_TO_TEXT",
+		37:    "TEXT_TO_CODE_POINTS",
+		38:    "DATE_TO_UNIX_DAYS",
+		39:    "UNIX_DAYS_TO_DATE",
+		40:    "TIMESTAMP_TO_UNIX_MICROSECONDS",
+		41:    "UNIX_MICROSECONDS_TO_TIMESTAMP",
+		42:    "COERCE_CONTRACT_ID",
+		43:    "FOLDL",
+		44:    "FOLDR",
+		45:    "EQUAL_LIST",
+		52:    "GENMAP_EMPTY",
+		53:    "GENMAP_INSERT",
+		54:    "GENMAP_LOOKUP",
+		55:    "GENMAP_DELETE",
+		56:    "GENMAP_KEYS",
+		57:    "GENMAP_VALUES",
+		58:    "GENMAP_SIZE",
+		60:    "TEXTMAP_EMPTY",
+		61:    "TEXTMAP_INSERT",
+		62:    "TEXTMAP_LOOKUP",
+		63:    "TEXTMAP_DELETE",
+		64:    "TEXTMAP_TO_LIST",
+		65:    "TEXTMAP_SIZE",
+		59:    "ANY_EXCEPTION_MESSAGE",
+		66:    "FAIL_WITH_STATUS",
+		67:    "KECCAK256_TEXT",
+		68:    "SECP256K1_BOOL",
+		69:    "HEX_TO_TEXT",
+		70:    "TEXT_TO_HEX",
+		71:    "SHA256_HEX",
+		72:    "SECP256K1_WITH_ECDSA_BOOL",
+		73:    "SECP256K1_VALIDATE_KEY",
+		74:    "EXTERNAL_CALL",
+		1001:  "TEXT_TO_CONTRACT_ID",
+		2001:  "SCALE_BIGNUMERIC",
+		2002:  "PRECISION_BIGNUMERIC",
+		2003:  "ADD_BIGNUMERIC",
+		2004:  "SUB_BIGNUMERIC",
+		2005:  "MUL_BIGNUMERIC",
+		2006:  "DIV_BIGNUMERIC",
+		2007:  "SHIFT_RIGHT_BIGNUMERIC",
+		2008:  "BIGNUMERIC_TO_NUMERIC",
+		2009:  "NUMERIC_TO_BIGNUMERIC",
+		2010:  "BIGNUMERIC_TO_TEXT",
+		3011:  "TYPE_REP_TYCON_NAME",
+		16385: "ADD_UINT256",
+		16386: "MUL_UINT256",
+		16387: "SUB_UINT256",
+		16388: "DIV_UINT256",
+		16389: "SDIV_UINT256",
+		16390: "MOD_UINT256",
+		16391: "SMOD_UINT256",
+		16392: "ADDMOD_UINT256",
+		16393: "MULMOD_UINT256",
+		16394: "EXP_UINT256",
+		16395: "SIGNEXTEND_UINT256",
+		16402: "SLT_UINT256",
+		16403: "SGT_UINT256",
+		16406: "AND_UINT256",
+		16407: "OR_UINT256",
+		16408: "XOR_UINT256",
+		16409: "NOT_UINT256",
+		16410: "BYTE_UINT256",
+		16411: "SHL_UINT256",
+		16412: "SHR_UINT256",
+		16413: "SAR_UINT256",
+		16640: "UINT256_TO_TEXT",
+		16641: "TEXT_TO_UINT256",
+		16642: "INT64_TO_UINT256",
+		16643: "UINT256_TO_INT64",
+		5001:  "EXTERNAL_CALL_LEGACY_DEV",
 	}
 	BuiltinFunction_value = map[string]int32{
 		"TRACE":                          0,
@@ -413,6 +468,7 @@ var (
 		"SECP256K1_WITH_ECDSA_BOOL":      72,
 		"SECP256K1_VALIDATE_KEY":         73,
 		"EXTERNAL_CALL":                  74,
+		"TEXT_TO_CONTRACT_ID":            1001,
 		"SCALE_BIGNUMERIC":               2001,
 		"PRECISION_BIGNUMERIC":           2002,
 		"ADD_BIGNUMERIC":                 2003,
@@ -424,6 +480,31 @@ var (
 		"NUMERIC_TO_BIGNUMERIC":          2009,
 		"BIGNUMERIC_TO_TEXT":             2010,
 		"TYPE_REP_TYCON_NAME":            3011,
+		"ADD_UINT256":                    16385,
+		"MUL_UINT256":                    16386,
+		"SUB_UINT256":                    16387,
+		"DIV_UINT256":                    16388,
+		"SDIV_UINT256":                   16389,
+		"MOD_UINT256":                    16390,
+		"SMOD_UINT256":                   16391,
+		"ADDMOD_UINT256":                 16392,
+		"MULMOD_UINT256":                 16393,
+		"EXP_UINT256":                    16394,
+		"SIGNEXTEND_UINT256":             16395,
+		"SLT_UINT256":                    16402,
+		"SGT_UINT256":                    16403,
+		"AND_UINT256":                    16406,
+		"OR_UINT256":                     16407,
+		"XOR_UINT256":                    16408,
+		"NOT_UINT256":                    16409,
+		"BYTE_UINT256":                   16410,
+		"SHL_UINT256":                    16411,
+		"SHR_UINT256":                    16412,
+		"SAR_UINT256":                    16413,
+		"UINT256_TO_TEXT":                16640,
+		"TEXT_TO_UINT256":                16641,
+		"INT64_TO_UINT256":               16642,
+		"UINT256_TO_INT64":               16643,
 		"EXTERNAL_CALL_LEGACY_DEV":       5001,
 	}
 )
@@ -1486,6 +1567,7 @@ type BuiltinLit struct {
 	//	*BuiltinLit_Date
 	//	*BuiltinLit_FailureCategory_
 	//	*BuiltinLit_RoundingMode_
+	//	*BuiltinLit_Uint256
 	Sum           isBuiltinLit_Sum `protobuf_oneof:"Sum"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1591,6 +1673,15 @@ func (x *BuiltinLit) GetRoundingMode() BuiltinLit_RoundingMode {
 	return BuiltinLit_UP
 }
 
+func (x *BuiltinLit) GetUint256() []byte {
+	if x != nil {
+		if x, ok := x.Sum.(*BuiltinLit_Uint256); ok {
+			return x.Uint256
+		}
+	}
+	return nil
+}
+
 type isBuiltinLit_Sum interface {
 	isBuiltinLit_Sum()
 }
@@ -1623,6 +1714,10 @@ type BuiltinLit_RoundingMode_ struct {
 	RoundingMode BuiltinLit_RoundingMode `protobuf:"varint,1001,opt,name=rounding_mode,json=roundingMode,proto3,enum=daml_lf_2.BuiltinLit_RoundingMode,oneof"`
 }
 
+type BuiltinLit_Uint256 struct {
+	Uint256 []byte `protobuf:"bytes,1002,opt,name=uint256,proto3,oneof"`
+}
+
 func (*BuiltinLit_Int64) isBuiltinLit_Sum() {}
 
 func (*BuiltinLit_Timestamp) isBuiltinLit_Sum() {}
@@ -1636,6 +1731,8 @@ func (*BuiltinLit_Date) isBuiltinLit_Sum() {}
 func (*BuiltinLit_FailureCategory_) isBuiltinLit_Sum() {}
 
 func (*BuiltinLit_RoundingMode_) isBuiltinLit_Sum() {}
+
+func (*BuiltinLit_Uint256) isBuiltinLit_Sum() {}
 
 type Location struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -8145,7 +8242,7 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"\x04TApp\x12!\n" +
 	"\x03lhs\x18\x01 \x01(\v2\x0f.daml_lf_2.TypeR\x03lhs\x12!\n" +
 	"\x03rhs\x18\x02 \x01(\v2\x0f.daml_lf_2.TypeR\x03rhsB\x05\n" +
-	"\x03Sum\"\xc3\x04\n" +
+	"\x03Sum\"\xe0\x04\n" +
 	"\n" +
 	"BuiltinLit\x12\x16\n" +
 	"\x05int64\x18\x01 \x01(\x12H\x00R\x05int64\x12\x1e\n" +
@@ -8154,7 +8251,8 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"\x11text_interned_str\x18\x04 \x01(\x05H\x00R\x0ftextInternedStr\x12\x14\n" +
 	"\x04date\x18\x05 \x01(\x05H\x00R\x04date\x12R\n" +
 	"\x10failure_category\x18\x06 \x01(\x0e2%.daml_lf_2.BuiltinLit.FailureCategoryH\x00R\x0ffailureCategory\x12J\n" +
-	"\rrounding_mode\x18\xe9\a \x01(\x0e2\".daml_lf_2.BuiltinLit.RoundingModeH\x00R\froundingMode\"t\n" +
+	"\rrounding_mode\x18\xe9\a \x01(\x0e2\".daml_lf_2.BuiltinLit.RoundingModeH\x00R\froundingMode\x12\x1b\n" +
+	"\auint256\x18\xea\a \x01(\fH\x00R\auint256\"t\n" +
 	"\fRoundingMode\x12\x06\n" +
 	"\x02UP\x10\x00\x12\b\n" +
 	"\x04DOWN\x10\x01\x12\v\n" +
@@ -8585,7 +8683,7 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"\x1bno_imported_packages_reason\x18\b \x01(\tH\x00R\x18noImportedPackagesReason\x12D\n" +
 	"\x0fpackage_imports\x18\t \x01(\v2\x19.daml_lf_2.PackageImportsH\x00R\x0epackageImportsB\f\n" +
 	"\n" +
-	"ImportsSum*\xad\x02\n" +
+	"ImportsSum*\xbb\x02\n" +
 	"\vBuiltinType\x12\b\n" +
 	"\x04UNIT\x10\x00\x12\b\n" +
 	"\x04BOOL\x10\x01\x12\t\n" +
@@ -8611,12 +8709,13 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"\aTEXTMAP\x10\x13\x12\x0f\n" +
 	"\n" +
 	"BIGNUMERIC\x10\xea\a\x12\x12\n" +
-	"\rROUNDING_MODE\x10\xeb\a\"\x06\b\xec\a\x10\xec\a*7\n" +
+	"\rROUNDING_MODE\x10\xeb\a\x12\f\n" +
+	"\aUINT256\x10\xed\a\"\x06\b\xec\a\x10\xec\a*7\n" +
 	"\n" +
 	"BuiltinCon\x12\f\n" +
 	"\bCON_UNIT\x10\x00\x12\r\n" +
 	"\tCON_FALSE\x10\x01\x12\f\n" +
-	"\bCON_TRUE\x10\x02*\xc8\f\n" +
+	"\bCON_TRUE\x10\x02*\xa4\x11\n" +
 	"\x0fBuiltinFunction\x12\t\n" +
 	"\x05TRACE\x10\x00\x12\t\n" +
 	"\x05ERROR\x10\x01\x12\t\n" +
@@ -8689,7 +8788,8 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"SHA256_HEX\x10G\x12\x1d\n" +
 	"\x19SECP256K1_WITH_ECDSA_BOOL\x10H\x12\x1a\n" +
 	"\x16SECP256K1_VALIDATE_KEY\x10I\x12\x11\n" +
-	"\rEXTERNAL_CALL\x10J\x12\x15\n" +
+	"\rEXTERNAL_CALL\x10J\x12\x18\n" +
+	"\x13TEXT_TO_CONTRACT_ID\x10\xe9\a\x12\x15\n" +
 	"\x10SCALE_BIGNUMERIC\x10\xd1\x0f\x12\x19\n" +
 	"\x14PRECISION_BIGNUMERIC\x10\xd2\x0f\x12\x13\n" +
 	"\x0eADD_BIGNUMERIC\x10\xd3\x0f\x12\x13\n" +
@@ -8700,8 +8800,34 @@ const file_com_digitalasset_daml_lf_archive_daml_lf2_proto_rawDesc = "" +
 	"\x15BIGNUMERIC_TO_NUMERIC\x10\xd8\x0f\x12\x1a\n" +
 	"\x15NUMERIC_TO_BIGNUMERIC\x10\xd9\x0f\x12\x17\n" +
 	"\x12BIGNUMERIC_TO_TEXT\x10\xda\x0f\x12\x18\n" +
-	"\x13TYPE_REP_TYCON_NAME\x10\xc3\x17\x12\x1d\n" +
-	"\x18EXTERNAL_CALL_LEGACY_DEV\x10\x89'B\x87\x01\n" +
+	"\x13TYPE_REP_TYCON_NAME\x10\xc3\x17\x12\x11\n" +
+	"\vADD_UINT256\x10\x81\x80\x01\x12\x11\n" +
+	"\vMUL_UINT256\x10\x82\x80\x01\x12\x11\n" +
+	"\vSUB_UINT256\x10\x83\x80\x01\x12\x11\n" +
+	"\vDIV_UINT256\x10\x84\x80\x01\x12\x12\n" +
+	"\fSDIV_UINT256\x10\x85\x80\x01\x12\x11\n" +
+	"\vMOD_UINT256\x10\x86\x80\x01\x12\x12\n" +
+	"\fSMOD_UINT256\x10\x87\x80\x01\x12\x14\n" +
+	"\x0eADDMOD_UINT256\x10\x88\x80\x01\x12\x14\n" +
+	"\x0eMULMOD_UINT256\x10\x89\x80\x01\x12\x11\n" +
+	"\vEXP_UINT256\x10\x8a\x80\x01\x12\x18\n" +
+	"\x12SIGNEXTEND_UINT256\x10\x8b\x80\x01\x12\x11\n" +
+	"\vSLT_UINT256\x10\x92\x80\x01\x12\x11\n" +
+	"\vSGT_UINT256\x10\x93\x80\x01\x12\x11\n" +
+	"\vAND_UINT256\x10\x96\x80\x01\x12\x10\n" +
+	"\n" +
+	"OR_UINT256\x10\x97\x80\x01\x12\x11\n" +
+	"\vXOR_UINT256\x10\x98\x80\x01\x12\x11\n" +
+	"\vNOT_UINT256\x10\x99\x80\x01\x12\x12\n" +
+	"\fBYTE_UINT256\x10\x9a\x80\x01\x12\x11\n" +
+	"\vSHL_UINT256\x10\x9b\x80\x01\x12\x11\n" +
+	"\vSHR_UINT256\x10\x9c\x80\x01\x12\x11\n" +
+	"\vSAR_UINT256\x10\x9d\x80\x01\x12\x15\n" +
+	"\x0fUINT256_TO_TEXT\x10\x80\x82\x01\x12\x15\n" +
+	"\x0fTEXT_TO_UINT256\x10\x81\x82\x01\x12\x16\n" +
+	"\x10INT64_TO_UINT256\x10\x82\x82\x01\x12\x16\n" +
+	"\x10UINT256_TO_INT64\x10\x83\x82\x01\x12\x1d\n" +
+	"\x18EXTERNAL_CALL_LEGACY_DEV\x10\x89'\"\b\b\x80\x80\x01\x10\x80\x80\x01\"\b\b\x8c\x80\x01\x10\x8f\x80\x01\"\b\b\x90\x80\x01\x10\x90\x80\x01\"\b\b\x91\x80\x01\x10\x91\x80\x01\"\b\b\x94\x80\x01\x10\x94\x80\x01\"\b\b\x95\x80\x01\x10\x95\x80\x01\"\b\b\x9e\x80\x01\x10\xff\x81\x01B\x87\x01\n" +
 	" com.digitalasset.daml.lf.archiveZ8github.com/digital-asset/dazl-client/v8/go/api/daml_lf_2\xaa\x02(Com.DigitalAsset.Daml.Lf.Archive.DamlLf2b\x06proto3"
 
 var (
@@ -9156,6 +9282,7 @@ func file_com_digitalasset_daml_lf_archive_daml_lf2_proto_init() {
 		(*BuiltinLit_Date)(nil),
 		(*BuiltinLit_FailureCategory_)(nil),
 		(*BuiltinLit_RoundingMode_)(nil),
+		(*BuiltinLit_Uint256)(nil),
 	}
 	file_com_digitalasset_daml_lf_archive_daml_lf2_proto_msgTypes[15].OneofWrappers = []any{
 		(*Expr_VarInternedStr)(nil),

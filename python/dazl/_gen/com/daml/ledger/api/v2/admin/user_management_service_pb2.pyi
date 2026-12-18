@@ -3,6 +3,7 @@
 # fmt: off
 # isort: skip_file
 from . import object_meta_pb2 as _object_meta_pb2
+from .. import size_config_options_pb2 as _size_config_options_pb2
 from google.protobuf import field_mask_pb2 as _field_mask_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
@@ -29,7 +30,7 @@ class User(_message.Message):
     def __init__(self, id: _Optional[str] = ..., primary_party: _Optional[str] = ..., is_deactivated: _Optional[bool] = ..., metadata: _Optional[_Union[_object_meta_pb2.ObjectMeta, _Mapping]] = ..., identity_provider_id: _Optional[str] = ..., primary_party_authentication: _Optional[bool] = ...) -> None: ...
 
 class Right(_message.Message):
-    __slots__ = ("participant_admin", "can_act_as", "can_read_as", "identity_provider_admin", "can_read_as_any_party", "can_execute_as", "can_execute_as_any_party", "can_act_as_any_party")
+    __slots__ = ("participant_admin", "can_act_as", "can_read_as", "identity_provider_admin", "can_read_as_any_party", "can_execute_as", "can_execute_as_any_party", "can_act_as_any_party", "can_debit_traffic_from", "can_debit_traffic_from_any_account")
     class ParticipantAdmin(_message.Message):
         __slots__ = ()
         def __init__(self) -> None: ...
@@ -60,6 +61,14 @@ class Right(_message.Message):
     class CanActAsAnyParty(_message.Message):
         __slots__ = ()
         def __init__(self) -> None: ...
+    class CanDebitTrafficFrom(_message.Message):
+        __slots__ = ("account_id",)
+        ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
+        account_id: str
+        def __init__(self, account_id: _Optional[str] = ...) -> None: ...
+    class CanDebitTrafficFromAnyAccount(_message.Message):
+        __slots__ = ()
+        def __init__(self) -> None: ...
     PARTICIPANT_ADMIN_FIELD_NUMBER: _ClassVar[int]
     CAN_ACT_AS_FIELD_NUMBER: _ClassVar[int]
     CAN_READ_AS_FIELD_NUMBER: _ClassVar[int]
@@ -68,6 +77,8 @@ class Right(_message.Message):
     CAN_EXECUTE_AS_FIELD_NUMBER: _ClassVar[int]
     CAN_EXECUTE_AS_ANY_PARTY_FIELD_NUMBER: _ClassVar[int]
     CAN_ACT_AS_ANY_PARTY_FIELD_NUMBER: _ClassVar[int]
+    CAN_DEBIT_TRAFFIC_FROM_FIELD_NUMBER: _ClassVar[int]
+    CAN_DEBIT_TRAFFIC_FROM_ANY_ACCOUNT_FIELD_NUMBER: _ClassVar[int]
     participant_admin: Right.ParticipantAdmin
     can_act_as: Right.CanActAs
     can_read_as: Right.CanReadAs
@@ -76,7 +87,9 @@ class Right(_message.Message):
     can_execute_as: Right.CanExecuteAs
     can_execute_as_any_party: Right.CanExecuteAsAnyParty
     can_act_as_any_party: Right.CanActAsAnyParty
-    def __init__(self, participant_admin: _Optional[_Union[Right.ParticipantAdmin, _Mapping]] = ..., can_act_as: _Optional[_Union[Right.CanActAs, _Mapping]] = ..., can_read_as: _Optional[_Union[Right.CanReadAs, _Mapping]] = ..., identity_provider_admin: _Optional[_Union[Right.IdentityProviderAdmin, _Mapping]] = ..., can_read_as_any_party: _Optional[_Union[Right.CanReadAsAnyParty, _Mapping]] = ..., can_execute_as: _Optional[_Union[Right.CanExecuteAs, _Mapping]] = ..., can_execute_as_any_party: _Optional[_Union[Right.CanExecuteAsAnyParty, _Mapping]] = ..., can_act_as_any_party: _Optional[_Union[Right.CanActAsAnyParty, _Mapping]] = ...) -> None: ...
+    can_debit_traffic_from: Right.CanDebitTrafficFrom
+    can_debit_traffic_from_any_account: Right.CanDebitTrafficFromAnyAccount
+    def __init__(self, participant_admin: _Optional[_Union[Right.ParticipantAdmin, _Mapping]] = ..., can_act_as: _Optional[_Union[Right.CanActAs, _Mapping]] = ..., can_read_as: _Optional[_Union[Right.CanReadAs, _Mapping]] = ..., identity_provider_admin: _Optional[_Union[Right.IdentityProviderAdmin, _Mapping]] = ..., can_read_as_any_party: _Optional[_Union[Right.CanReadAsAnyParty, _Mapping]] = ..., can_execute_as: _Optional[_Union[Right.CanExecuteAs, _Mapping]] = ..., can_execute_as_any_party: _Optional[_Union[Right.CanExecuteAsAnyParty, _Mapping]] = ..., can_act_as_any_party: _Optional[_Union[Right.CanActAsAnyParty, _Mapping]] = ..., can_debit_traffic_from: _Optional[_Union[Right.CanDebitTrafficFrom, _Mapping]] = ..., can_debit_traffic_from_any_account: _Optional[_Union[Right.CanDebitTrafficFromAnyAccount, _Mapping]] = ...) -> None: ...
 
 class CreateUserRequest(_message.Message):
     __slots__ = ("user", "rights")

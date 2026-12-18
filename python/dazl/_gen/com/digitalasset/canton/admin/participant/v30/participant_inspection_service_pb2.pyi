@@ -326,6 +326,96 @@ class GetIntervalsBehindForCounterParticipantsResponse(_message.Message):
     intervals_behind: _containers.RepeatedCompositeFieldContainer[CounterParticipantInfo]
     def __init__(self, intervals_behind: _Optional[_Iterable[_Union[CounterParticipantInfo, _Mapping]]] = ...) -> None: ...
 
+class LookupComputedAcsDigestsRequest(_message.Message):
+    __slots__ = ("synchronizer_id", "time_range", "counterparticipant_id", "include_intermediate_digests")
+    SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    TIME_RANGE_FIELD_NUMBER: _ClassVar[int]
+    COUNTERPARTICIPANT_ID_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_INTERMEDIATE_DIGESTS_FIELD_NUMBER: _ClassVar[int]
+    synchronizer_id: str
+    time_range: TimeRange
+    counterparticipant_id: str
+    include_intermediate_digests: bool
+    def __init__(self, synchronizer_id: _Optional[str] = ..., time_range: _Optional[_Union[TimeRange, _Mapping]] = ..., counterparticipant_id: _Optional[str] = ..., include_intermediate_digests: _Optional[bool] = ...) -> None: ...
+
+class LookupComputedAcsDigestsResponse(_message.Message):
+    __slots__ = ("synchronizer_id", "digests")
+    SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    DIGESTS_FIELD_NUMBER: _ClassVar[int]
+    synchronizer_id: str
+    digests: _containers.RepeatedCompositeFieldContainer[ComputedAcsDigest]
+    def __init__(self, synchronizer_id: _Optional[str] = ..., digests: _Optional[_Iterable[_Union[ComputedAcsDigest, _Mapping]]] = ...) -> None: ...
+
+class ComputedAcsDigest(_message.Message):
+    __slots__ = ("counterparticipant_id", "validity", "is_intermediate_checkpoint", "digest_hash")
+    COUNTERPARTICIPANT_ID_FIELD_NUMBER: _ClassVar[int]
+    VALIDITY_FIELD_NUMBER: _ClassVar[int]
+    IS_INTERMEDIATE_CHECKPOINT_FIELD_NUMBER: _ClassVar[int]
+    DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+    counterparticipant_id: str
+    validity: TimeRange
+    is_intermediate_checkpoint: bool
+    digest_hash: bytes
+    def __init__(self, counterparticipant_id: _Optional[str] = ..., validity: _Optional[_Union[TimeRange, _Mapping]] = ..., is_intermediate_checkpoint: _Optional[bool] = ..., digest_hash: _Optional[bytes] = ...) -> None: ...
+
+class LookupAcsCommitmentStatesRequest(_message.Message):
+    __slots__ = ("synchronizer_id", "time_range", "counterparticipant_id", "limit")
+    SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    TIME_RANGE_FIELD_NUMBER: _ClassVar[int]
+    COUNTERPARTICIPANT_ID_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    synchronizer_id: str
+    time_range: TimeRange
+    counterparticipant_id: str
+    limit: int
+    def __init__(self, synchronizer_id: _Optional[str] = ..., time_range: _Optional[_Union[TimeRange, _Mapping]] = ..., counterparticipant_id: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class LookupAcsCommitmentStatesResponse(_message.Message):
+    __slots__ = ("synchronizer_id", "acs_commitment_states")
+    SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]
+    ACS_COMMITMENT_STATES_FIELD_NUMBER: _ClassVar[int]
+    synchronizer_id: str
+    acs_commitment_states: _containers.RepeatedCompositeFieldContainer[AcsCommitmentState]
+    def __init__(self, synchronizer_id: _Optional[str] = ..., acs_commitment_states: _Optional[_Iterable[_Union[AcsCommitmentState, _Mapping]]] = ...) -> None: ...
+
+class AcsCommitmentState(_message.Message):
+    __slots__ = ("counterparticipant_id", "validity", "outstanding", "mismatch", "match", "unexpected")
+    class Outstanding(_message.Message):
+        __slots__ = ("expected_digest_hash",)
+        EXPECTED_DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+        expected_digest_hash: bytes
+        def __init__(self, expected_digest_hash: _Optional[bytes] = ...) -> None: ...
+    class Mismatch(_message.Message):
+        __slots__ = ("expected_digest_hash", "received_digest_hash")
+        EXPECTED_DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+        RECEIVED_DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+        expected_digest_hash: bytes
+        received_digest_hash: bytes
+        def __init__(self, expected_digest_hash: _Optional[bytes] = ..., received_digest_hash: _Optional[bytes] = ...) -> None: ...
+    class Match(_message.Message):
+        __slots__ = ("digest_hash",)
+        DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+        digest_hash: bytes
+        def __init__(self, digest_hash: _Optional[bytes] = ...) -> None: ...
+    class Unexpected(_message.Message):
+        __slots__ = ("received_digest_hash",)
+        RECEIVED_DIGEST_HASH_FIELD_NUMBER: _ClassVar[int]
+        received_digest_hash: bytes
+        def __init__(self, received_digest_hash: _Optional[bytes] = ...) -> None: ...
+    COUNTERPARTICIPANT_ID_FIELD_NUMBER: _ClassVar[int]
+    VALIDITY_FIELD_NUMBER: _ClassVar[int]
+    OUTSTANDING_FIELD_NUMBER: _ClassVar[int]
+    MISMATCH_FIELD_NUMBER: _ClassVar[int]
+    MATCH_FIELD_NUMBER: _ClassVar[int]
+    UNEXPECTED_FIELD_NUMBER: _ClassVar[int]
+    counterparticipant_id: str
+    validity: TimeRange
+    outstanding: AcsCommitmentState.Outstanding
+    mismatch: AcsCommitmentState.Mismatch
+    match: AcsCommitmentState.Match
+    unexpected: AcsCommitmentState.Unexpected
+    def __init__(self, counterparticipant_id: _Optional[str] = ..., validity: _Optional[_Union[TimeRange, _Mapping]] = ..., outstanding: _Optional[_Union[AcsCommitmentState.Outstanding, _Mapping]] = ..., mismatch: _Optional[_Union[AcsCommitmentState.Mismatch, _Mapping]] = ..., match: _Optional[_Union[AcsCommitmentState.Match, _Mapping]] = ..., unexpected: _Optional[_Union[AcsCommitmentState.Unexpected, _Mapping]] = ...) -> None: ...
+
 class CountInFlightRequest(_message.Message):
     __slots__ = ("synchronizer_id",)
     SYNCHRONIZER_ID_FIELD_NUMBER: _ClassVar[int]

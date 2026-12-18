@@ -18,8 +18,15 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class LsuForceFlag(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    LSU_FORCE_FLAG_UNSPECIFIED: _ClassVar[LsuForceFlag]
+    LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL: _ClassVar[LsuForceFlag]
+LSU_FORCE_FLAG_UNSPECIFIED: LsuForceFlag
+LSU_FORCE_FLAG_ALLOW_NON_CONSECUTIVE_SERIAL: LsuForceFlag
+
 class SynchronizerConnectionConfig(_message.Message):
-    __slots__ = ("synchronizer_alias", "sequencer_connections", "manual_connect", "physical_synchronizer_id", "priority", "initial_retry_delay", "max_retry_delay", "time_tracker", "initialize_from_trusted_synchronizer")
+    __slots__ = ("synchronizer_alias", "sequencer_connections", "manual_connect", "physical_synchronizer_id", "priority", "initial_retry_delay", "max_retry_delay", "time_tracker", "initialize_from_trusted_synchronizer", "disable_authorized_store_dispatching")
     SYNCHRONIZER_ALIAS_FIELD_NUMBER: _ClassVar[int]
     SEQUENCER_CONNECTIONS_FIELD_NUMBER: _ClassVar[int]
     MANUAL_CONNECT_FIELD_NUMBER: _ClassVar[int]
@@ -29,6 +36,7 @@ class SynchronizerConnectionConfig(_message.Message):
     MAX_RETRY_DELAY_FIELD_NUMBER: _ClassVar[int]
     TIME_TRACKER_FIELD_NUMBER: _ClassVar[int]
     INITIALIZE_FROM_TRUSTED_SYNCHRONIZER_FIELD_NUMBER: _ClassVar[int]
+    DISABLE_AUTHORIZED_STORE_DISPATCHING_FIELD_NUMBER: _ClassVar[int]
     synchronizer_alias: str
     sequencer_connections: _sequencer_connection_pb2.SequencerConnections
     manual_connect: bool
@@ -38,7 +46,8 @@ class SynchronizerConnectionConfig(_message.Message):
     max_retry_delay: _duration_pb2.Duration
     time_tracker: _time_tracker_config_pb2.SynchronizerTimeTrackerConfig
     initialize_from_trusted_synchronizer: bool
-    def __init__(self, synchronizer_alias: _Optional[str] = ..., sequencer_connections: _Optional[_Union[_sequencer_connection_pb2.SequencerConnections, _Mapping]] = ..., manual_connect: _Optional[bool] = ..., physical_synchronizer_id: _Optional[str] = ..., priority: _Optional[int] = ..., initial_retry_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., max_retry_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., time_tracker: _Optional[_Union[_time_tracker_config_pb2.SynchronizerTimeTrackerConfig, _Mapping]] = ..., initialize_from_trusted_synchronizer: _Optional[bool] = ...) -> None: ...
+    disable_authorized_store_dispatching: bool
+    def __init__(self, synchronizer_alias: _Optional[str] = ..., sequencer_connections: _Optional[_Union[_sequencer_connection_pb2.SequencerConnections, _Mapping]] = ..., manual_connect: _Optional[bool] = ..., physical_synchronizer_id: _Optional[str] = ..., priority: _Optional[int] = ..., initial_retry_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., max_retry_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., time_tracker: _Optional[_Union[_time_tracker_config_pb2.SynchronizerTimeTrackerConfig, _Mapping]] = ..., initialize_from_trusted_synchronizer: _Optional[bool] = ..., disable_authorized_store_dispatching: _Optional[bool] = ...) -> None: ...
 
 class ReconnectSynchronizersRequest(_message.Message):
     __slots__ = ("ignore_failures",)
@@ -223,7 +232,7 @@ class LogoutResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class PerformManualLsuRequest(_message.Message):
-    __slots__ = ("physical_synchronizer_id", "successor_physical_synchronizer_id", "upgrade_time", "sequencer_successors", "config")
+    __slots__ = ("physical_synchronizer_id", "successor_physical_synchronizer_id", "upgrade_time", "sequencer_successors", "config", "force_flags")
     class SequencerConnection(_message.Message):
         __slots__ = ("endpoints", "custom_trust_certificates")
         ENDPOINTS_FIELD_NUMBER: _ClassVar[int]
@@ -248,12 +257,14 @@ class PerformManualLsuRequest(_message.Message):
     UPGRADE_TIME_FIELD_NUMBER: _ClassVar[int]
     SEQUENCER_SUCCESSORS_FIELD_NUMBER: _ClassVar[int]
     CONFIG_FIELD_NUMBER: _ClassVar[int]
+    FORCE_FLAGS_FIELD_NUMBER: _ClassVar[int]
     physical_synchronizer_id: str
     successor_physical_synchronizer_id: str
     upgrade_time: _timestamp_pb2.Timestamp
     sequencer_successors: PerformManualLsuRequest.SequencerSuccessors
     config: SynchronizerConnectionConfig
-    def __init__(self, physical_synchronizer_id: _Optional[str] = ..., successor_physical_synchronizer_id: _Optional[str] = ..., upgrade_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., sequencer_successors: _Optional[_Union[PerformManualLsuRequest.SequencerSuccessors, _Mapping]] = ..., config: _Optional[_Union[SynchronizerConnectionConfig, _Mapping]] = ...) -> None: ...
+    force_flags: _containers.RepeatedScalarFieldContainer[LsuForceFlag]
+    def __init__(self, physical_synchronizer_id: _Optional[str] = ..., successor_physical_synchronizer_id: _Optional[str] = ..., upgrade_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., sequencer_successors: _Optional[_Union[PerformManualLsuRequest.SequencerSuccessors, _Mapping]] = ..., config: _Optional[_Union[SynchronizerConnectionConfig, _Mapping]] = ..., force_flags: _Optional[_Iterable[_Union[LsuForceFlag, str]]] = ...) -> None: ...
 
 class PerformManualLsuResponse(_message.Message):
     __slots__ = ()

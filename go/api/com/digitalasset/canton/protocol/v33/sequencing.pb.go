@@ -9,10 +9,12 @@
 package v33
 
 import (
+	v301 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/crypto/v30"
 	v30 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v30"
 	v32 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	durationpb "google.golang.org/protobuf/types/known/durationpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -109,11 +111,611 @@ func (x *SubmissionRequest) GetSubmissionCost() *v30.SequencingSubmissionCost {
 	return nil
 }
 
+type SynchronizerLimits struct {
+	state                        protoimpl.MessageState     `protogen:"open.v1"`
+	TransactionProtocolLimits    *TransactionProtocolLimits `protobuf:"bytes,1,opt,name=transaction_protocol_limits,json=transactionProtocolLimits,proto3" json:"transaction_protocol_limits,omitempty"`
+	TopologyLimits               *TopologyLimits            `protobuf:"bytes,2,opt,name=topology_limits,json=topologyLimits,proto3" json:"topology_limits,omitempty"`
+	AcsCommitmentLimits          *AcsCommitmentLimits       `protobuf:"bytes,3,opt,name=acs_commitment_limits,json=acsCommitmentLimits,proto3" json:"acs_commitment_limits,omitempty"`
+	BftOrdererLimits             *BftOrdererLimits          `protobuf:"bytes,4,opt,name=bft_orderer_limits,json=bftOrdererLimits,proto3" json:"bft_orderer_limits,omitempty"`
+	MaxSequencersPerSynchronizer uint32                     `protobuf:"varint,5,opt,name=max_sequencers_per_synchronizer,json=maxSequencersPerSynchronizer,proto3" json:"max_sequencers_per_synchronizer,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *SynchronizerLimits) Reset() {
+	*x = SynchronizerLimits{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SynchronizerLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SynchronizerLimits) ProtoMessage() {}
+
+func (x *SynchronizerLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SynchronizerLimits.ProtoReflect.Descriptor instead.
+func (*SynchronizerLimits) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *SynchronizerLimits) GetTransactionProtocolLimits() *TransactionProtocolLimits {
+	if x != nil {
+		return x.TransactionProtocolLimits
+	}
+	return nil
+}
+
+func (x *SynchronizerLimits) GetTopologyLimits() *TopologyLimits {
+	if x != nil {
+		return x.TopologyLimits
+	}
+	return nil
+}
+
+func (x *SynchronizerLimits) GetAcsCommitmentLimits() *AcsCommitmentLimits {
+	if x != nil {
+		return x.AcsCommitmentLimits
+	}
+	return nil
+}
+
+func (x *SynchronizerLimits) GetBftOrdererLimits() *BftOrdererLimits {
+	if x != nil {
+		return x.BftOrdererLimits
+	}
+	return nil
+}
+
+func (x *SynchronizerLimits) GetMaxSequencersPerSynchronizer() uint32 {
+	if x != nil {
+		return x.MaxSequencersPerSynchronizer
+	}
+	return 0
+}
+
+type TopologyLimits struct {
+	state                                 protoimpl.MessageState `protogen:"open.v1"`
+	MaxSigningKeysPerEntity               uint32                 `protobuf:"varint,1,opt,name=max_signing_keys_per_entity,json=maxSigningKeysPerEntity,proto3" json:"max_signing_keys_per_entity,omitempty"`
+	MaxOwnersPerDecentralizedNamespace    uint32                 `protobuf:"varint,2,opt,name=max_owners_per_decentralized_namespace,json=maxOwnersPerDecentralizedNamespace,proto3" json:"max_owners_per_decentralized_namespace,omitempty"`
+	MaxHostingParticipantsPerParty        uint32                 `protobuf:"varint,3,opt,name=max_hosting_participants_per_party,json=maxHostingParticipantsPerParty,proto3" json:"max_hosting_participants_per_party,omitempty"`
+	MaxVettedPackagesPerParticipant       uint32                 `protobuf:"varint,4,opt,name=max_vetted_packages_per_participant,json=maxVettedPackagesPerParticipant,proto3" json:"max_vetted_packages_per_participant,omitempty"`
+	MaxMediatorsPerGroup                  uint32                 `protobuf:"varint,6,opt,name=max_mediators_per_group,json=maxMediatorsPerGroup,proto3" json:"max_mediators_per_group,omitempty"`
+	MaxSignaturesPerTransaction           uint32                 `protobuf:"varint,7,opt,name=max_signatures_per_transaction,json=maxSignaturesPerTransaction,proto3" json:"max_signatures_per_transaction,omitempty"`
+	MaxTransactionHashesPerMultiSignature uint32                 `protobuf:"varint,8,opt,name=max_transaction_hashes_per_multi_signature,json=maxTransactionHashesPerMultiSignature,proto3" json:"max_transaction_hashes_per_multi_signature,omitempty"`
+	MaxTransactionsPerBroadcast           uint32                 `protobuf:"varint,9,opt,name=max_transactions_per_broadcast,json=maxTransactionsPerBroadcast,proto3" json:"max_transactions_per_broadcast,omitempty"`
+	MaxEndpointsPerSequencerConnection    uint32                 `protobuf:"varint,10,opt,name=max_endpoints_per_sequencer_connection,json=maxEndpointsPerSequencerConnection,proto3" json:"max_endpoints_per_sequencer_connection,omitempty"`
+	unknownFields                         protoimpl.UnknownFields
+	sizeCache                             protoimpl.SizeCache
+}
+
+func (x *TopologyLimits) Reset() {
+	*x = TopologyLimits{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TopologyLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TopologyLimits) ProtoMessage() {}
+
+func (x *TopologyLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TopologyLimits.ProtoReflect.Descriptor instead.
+func (*TopologyLimits) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *TopologyLimits) GetMaxSigningKeysPerEntity() uint32 {
+	if x != nil {
+		return x.MaxSigningKeysPerEntity
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxOwnersPerDecentralizedNamespace() uint32 {
+	if x != nil {
+		return x.MaxOwnersPerDecentralizedNamespace
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxHostingParticipantsPerParty() uint32 {
+	if x != nil {
+		return x.MaxHostingParticipantsPerParty
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxVettedPackagesPerParticipant() uint32 {
+	if x != nil {
+		return x.MaxVettedPackagesPerParticipant
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxMediatorsPerGroup() uint32 {
+	if x != nil {
+		return x.MaxMediatorsPerGroup
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxSignaturesPerTransaction() uint32 {
+	if x != nil {
+		return x.MaxSignaturesPerTransaction
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxTransactionHashesPerMultiSignature() uint32 {
+	if x != nil {
+		return x.MaxTransactionHashesPerMultiSignature
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxTransactionsPerBroadcast() uint32 {
+	if x != nil {
+		return x.MaxTransactionsPerBroadcast
+	}
+	return 0
+}
+
+func (x *TopologyLimits) GetMaxEndpointsPerSequencerConnection() uint32 {
+	if x != nil {
+		return x.MaxEndpointsPerSequencerConnection
+	}
+	return 0
+}
+
+type TransactionProtocolLimits struct {
+	state                               protoimpl.MessageState `protogen:"open.v1"`
+	MaxActAs                            uint32                 `protobuf:"varint,1,opt,name=max_act_as,json=maxActAs,proto3" json:"max_act_as,omitempty"`
+	MaxEnvelopes                        uint32                 `protobuf:"varint,2,opt,name=max_envelopes,json=maxEnvelopes,proto3" json:"max_envelopes,omitempty"`
+	MaxRecipientsPerBatch               uint32                 `protobuf:"varint,3,opt,name=max_recipients_per_batch,json=maxRecipientsPerBatch,proto3" json:"max_recipients_per_batch,omitempty"`
+	MaxRecipientsTrees                  uint32                 `protobuf:"varint,4,opt,name=max_recipients_trees,json=maxRecipientsTrees,proto3" json:"max_recipients_trees,omitempty"`
+	MaxRecipientsPerRecipientsTreeLevel uint32                 `protobuf:"varint,5,opt,name=max_recipients_per_recipients_tree_level,json=maxRecipientsPerRecipientsTreeLevel,proto3" json:"max_recipients_per_recipients_tree_level,omitempty"`
+	MaxChildrenPerRecipientsTreeLevel   uint32                 `protobuf:"varint,6,opt,name=max_children_per_recipients_tree_level,json=maxChildrenPerRecipientsTreeLevel,proto3" json:"max_children_per_recipients_tree_level,omitempty"`
+	MaxRecipientsPerEnvelope            uint32                 `protobuf:"varint,7,opt,name=max_recipients_per_envelope,json=maxRecipientsPerEnvelope,proto3" json:"max_recipients_per_envelope,omitempty"`
+	MaxRecipientsTreeDepth              uint32                 `protobuf:"varint,8,opt,name=max_recipients_tree_depth,json=maxRecipientsTreeDepth,proto3" json:"max_recipients_tree_depth,omitempty"`
+	MaxTransactionRootViews             uint32                 `protobuf:"varint,9,opt,name=max_transaction_root_views,json=maxTransactionRootViews,proto3" json:"max_transaction_root_views,omitempty"`
+	MaxTransactionSubViews              uint32                 `protobuf:"varint,10,opt,name=max_transaction_sub_views,json=maxTransactionSubViews,proto3" json:"max_transaction_sub_views,omitempty"`
+	MaxTransactionTreeDepth             uint32                 `protobuf:"varint,11,opt,name=max_transaction_tree_depth,json=maxTransactionTreeDepth,proto3" json:"max_transaction_tree_depth,omitempty"`
+	MaxSignaturesPerEnvelope            uint32                 `protobuf:"varint,12,opt,name=max_signatures_per_envelope,json=maxSignaturesPerEnvelope,proto3" json:"max_signatures_per_envelope,omitempty"`
+	MaxQuorumSize                       uint32                 `protobuf:"varint,13,opt,name=max_quorum_size,json=maxQuorumSize,proto3" json:"max_quorum_size,omitempty"`
+	MaxViewsPerMessage                  uint32                 `protobuf:"varint,14,opt,name=max_views_per_message,json=maxViewsPerMessage,proto3" json:"max_views_per_message,omitempty"`
+	MaxContractsPerView                 uint32                 `protobuf:"varint,15,opt,name=max_contracts_per_view,json=maxContractsPerView,proto3" json:"max_contracts_per_view,omitempty"`
+	MaxExternalCallResultsPerView       uint32                 `protobuf:"varint,16,opt,name=max_external_call_results_per_view,json=maxExternalCallResultsPerView,proto3" json:"max_external_call_results_per_view,omitempty"`
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
+}
+
+func (x *TransactionProtocolLimits) Reset() {
+	*x = TransactionProtocolLimits{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TransactionProtocolLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TransactionProtocolLimits) ProtoMessage() {}
+
+func (x *TransactionProtocolLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TransactionProtocolLimits.ProtoReflect.Descriptor instead.
+func (*TransactionProtocolLimits) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *TransactionProtocolLimits) GetMaxActAs() uint32 {
+	if x != nil {
+		return x.MaxActAs
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxEnvelopes() uint32 {
+	if x != nil {
+		return x.MaxEnvelopes
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxRecipientsPerBatch() uint32 {
+	if x != nil {
+		return x.MaxRecipientsPerBatch
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxRecipientsTrees() uint32 {
+	if x != nil {
+		return x.MaxRecipientsTrees
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxRecipientsPerRecipientsTreeLevel() uint32 {
+	if x != nil {
+		return x.MaxRecipientsPerRecipientsTreeLevel
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxChildrenPerRecipientsTreeLevel() uint32 {
+	if x != nil {
+		return x.MaxChildrenPerRecipientsTreeLevel
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxRecipientsPerEnvelope() uint32 {
+	if x != nil {
+		return x.MaxRecipientsPerEnvelope
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxRecipientsTreeDepth() uint32 {
+	if x != nil {
+		return x.MaxRecipientsTreeDepth
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxTransactionRootViews() uint32 {
+	if x != nil {
+		return x.MaxTransactionRootViews
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxTransactionSubViews() uint32 {
+	if x != nil {
+		return x.MaxTransactionSubViews
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxTransactionTreeDepth() uint32 {
+	if x != nil {
+		return x.MaxTransactionTreeDepth
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxSignaturesPerEnvelope() uint32 {
+	if x != nil {
+		return x.MaxSignaturesPerEnvelope
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxQuorumSize() uint32 {
+	if x != nil {
+		return x.MaxQuorumSize
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxViewsPerMessage() uint32 {
+	if x != nil {
+		return x.MaxViewsPerMessage
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxContractsPerView() uint32 {
+	if x != nil {
+		return x.MaxContractsPerView
+	}
+	return 0
+}
+
+func (x *TransactionProtocolLimits) GetMaxExternalCallResultsPerView() uint32 {
+	if x != nil {
+		return x.MaxExternalCallResultsPerView
+	}
+	return 0
+}
+
+type AcsCommitmentLimits struct {
+	state                            protoimpl.MessageState `protogen:"open.v1"`
+	MaxAcsCommitmentSizeBytes        uint32                 `protobuf:"varint,1,opt,name=max_acs_commitment_size_bytes,json=maxAcsCommitmentSizeBytes,proto3" json:"max_acs_commitment_size_bytes,omitempty"`
+	MaxAcsCommitmentSummarySizeBytes uint32                 `protobuf:"varint,2,opt,name=max_acs_commitment_summary_size_bytes,json=maxAcsCommitmentSummarySizeBytes,proto3" json:"max_acs_commitment_summary_size_bytes,omitempty"`
+	MaxAddressedCounterparticipants  uint32                 `protobuf:"varint,3,opt,name=max_addressed_counterparticipants,json=maxAddressedCounterparticipants,proto3" json:"max_addressed_counterparticipants,omitempty"`
+	MaxUnsentDigests                 uint32                 `protobuf:"varint,4,opt,name=max_unsent_digests,json=maxUnsentDigests,proto3" json:"max_unsent_digests,omitempty"`
+	unknownFields                    protoimpl.UnknownFields
+	sizeCache                        protoimpl.SizeCache
+}
+
+func (x *AcsCommitmentLimits) Reset() {
+	*x = AcsCommitmentLimits{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsCommitmentLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsCommitmentLimits) ProtoMessage() {}
+
+func (x *AcsCommitmentLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsCommitmentLimits.ProtoReflect.Descriptor instead.
+func (*AcsCommitmentLimits) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AcsCommitmentLimits) GetMaxAcsCommitmentSizeBytes() uint32 {
+	if x != nil {
+		return x.MaxAcsCommitmentSizeBytes
+	}
+	return 0
+}
+
+func (x *AcsCommitmentLimits) GetMaxAcsCommitmentSummarySizeBytes() uint32 {
+	if x != nil {
+		return x.MaxAcsCommitmentSummarySizeBytes
+	}
+	return 0
+}
+
+func (x *AcsCommitmentLimits) GetMaxAddressedCounterparticipants() uint32 {
+	if x != nil {
+		return x.MaxAddressedCounterparticipants
+	}
+	return 0
+}
+
+func (x *AcsCommitmentLimits) GetMaxUnsentDigests() uint32 {
+	if x != nil {
+		return x.MaxUnsentDigests
+	}
+	return 0
+}
+
+type BftOrdererLimits struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	MaxSegmentLength    uint32                 `protobuf:"varint,1,opt,name=max_segment_length,json=maxSegmentLength,proto3" json:"max_segment_length,omitempty"`
+	MaxOrderingRequests uint32                 `protobuf:"varint,2,opt,name=max_ordering_requests,json=maxOrderingRequests,proto3" json:"max_ordering_requests,omitempty"`
+	MaxProofs           uint32                 `protobuf:"varint,3,opt,name=max_proofs,json=maxProofs,proto3" json:"max_proofs,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *BftOrdererLimits) Reset() {
+	*x = BftOrdererLimits{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BftOrdererLimits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BftOrdererLimits) ProtoMessage() {}
+
+func (x *BftOrdererLimits) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BftOrdererLimits.ProtoReflect.Descriptor instead.
+func (*BftOrdererLimits) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *BftOrdererLimits) GetMaxSegmentLength() uint32 {
+	if x != nil {
+		return x.MaxSegmentLength
+	}
+	return 0
+}
+
+func (x *BftOrdererLimits) GetMaxOrderingRequests() uint32 {
+	if x != nil {
+		return x.MaxOrderingRequests
+	}
+	return 0
+}
+
+func (x *BftOrdererLimits) GetMaxProofs() uint32 {
+	if x != nil {
+		return x.MaxProofs
+	}
+	return 0
+}
+
+type StaticSynchronizerParameters struct {
+	state                       protoimpl.MessageState        `protogen:"open.v1"`
+	RequiredSigningSpecs        *v301.RequiredSigningSpecs    `protobuf:"bytes,1,opt,name=required_signing_specs,json=requiredSigningSpecs,proto3" json:"required_signing_specs,omitempty"`
+	RequiredEncryptionSpecs     *v301.RequiredEncryptionSpecs `protobuf:"bytes,2,opt,name=required_encryption_specs,json=requiredEncryptionSpecs,proto3" json:"required_encryption_specs,omitempty"`
+	RequiredSymmetricKeySchemes []v301.SymmetricKeyScheme     `protobuf:"varint,3,rep,packed,name=required_symmetric_key_schemes,json=requiredSymmetricKeySchemes,proto3,enum=com.digitalasset.canton.crypto.v30.SymmetricKeyScheme" json:"required_symmetric_key_schemes,omitempty"`
+	RequiredHashAlgorithms      []v301.HashAlgorithm          `protobuf:"varint,4,rep,packed,name=required_hash_algorithms,json=requiredHashAlgorithms,proto3,enum=com.digitalasset.canton.crypto.v30.HashAlgorithm" json:"required_hash_algorithms,omitempty"`
+	RequiredCryptoKeyFormats    []v301.CryptoKeyFormat        `protobuf:"varint,5,rep,packed,name=required_crypto_key_formats,json=requiredCryptoKeyFormats,proto3,enum=com.digitalasset.canton.crypto.v30.CryptoKeyFormat" json:"required_crypto_key_formats,omitempty"`
+	RequiredSignatureFormats    []v301.SignatureFormat        `protobuf:"varint,6,rep,packed,name=required_signature_formats,json=requiredSignatureFormats,proto3,enum=com.digitalasset.canton.crypto.v30.SignatureFormat" json:"required_signature_formats,omitempty"`
+	ProtocolVersion             int32                         `protobuf:"varint,7,opt,name=protocol_version,json=protocolVersion,proto3" json:"protocol_version,omitempty"`
+	Serial                      int32                         `protobuf:"varint,8,opt,name=serial,proto3" json:"serial,omitempty"`
+	EnableTransparencyChecks    bool                          `protobuf:"varint,9,opt,name=enable_transparency_checks,json=enableTransparencyChecks,proto3" json:"enable_transparency_checks,omitempty"`
+	TopologyChangeDelay         *durationpb.Duration          `protobuf:"bytes,10,opt,name=topology_change_delay,json=topologyChangeDelay,proto3" json:"topology_change_delay,omitempty"`
+	SynchronizerLimits          *SynchronizerLimits           `protobuf:"bytes,11,opt,name=synchronizer_limits,json=synchronizerLimits,proto3" json:"synchronizer_limits,omitempty"`
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *StaticSynchronizerParameters) Reset() {
+	*x = StaticSynchronizerParameters{}
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StaticSynchronizerParameters) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StaticSynchronizerParameters) ProtoMessage() {}
+
+func (x *StaticSynchronizerParameters) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StaticSynchronizerParameters.ProtoReflect.Descriptor instead.
+func (*StaticSynchronizerParameters) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredSigningSpecs() *v301.RequiredSigningSpecs {
+	if x != nil {
+		return x.RequiredSigningSpecs
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredEncryptionSpecs() *v301.RequiredEncryptionSpecs {
+	if x != nil {
+		return x.RequiredEncryptionSpecs
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredSymmetricKeySchemes() []v301.SymmetricKeyScheme {
+	if x != nil {
+		return x.RequiredSymmetricKeySchemes
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredHashAlgorithms() []v301.HashAlgorithm {
+	if x != nil {
+		return x.RequiredHashAlgorithms
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredCryptoKeyFormats() []v301.CryptoKeyFormat {
+	if x != nil {
+		return x.RequiredCryptoKeyFormats
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetRequiredSignatureFormats() []v301.SignatureFormat {
+	if x != nil {
+		return x.RequiredSignatureFormats
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetProtocolVersion() int32 {
+	if x != nil {
+		return x.ProtocolVersion
+	}
+	return 0
+}
+
+func (x *StaticSynchronizerParameters) GetSerial() int32 {
+	if x != nil {
+		return x.Serial
+	}
+	return 0
+}
+
+func (x *StaticSynchronizerParameters) GetEnableTransparencyChecks() bool {
+	if x != nil {
+		return x.EnableTransparencyChecks
+	}
+	return false
+}
+
+func (x *StaticSynchronizerParameters) GetTopologyChangeDelay() *durationpb.Duration {
+	if x != nil {
+		return x.TopologyChangeDelay
+	}
+	return nil
+}
+
+func (x *StaticSynchronizerParameters) GetSynchronizerLimits() *SynchronizerLimits {
+	if x != nil {
+		return x.SynchronizerLimits
+	}
+	return nil
+}
+
 var File_com_digitalasset_canton_protocol_v33_sequencing_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDesc = "" +
 	"\n" +
-	"5com/digitalasset/canton/protocol/v33/sequencing.proto\x12$com.digitalasset.canton.protocol.v33\x1a8com/digitalasset/canton/protocol/v30/common_stable.proto\x1a5com/digitalasset/canton/protocol/v30/sequencing.proto\x1a5com/digitalasset/canton/protocol/v32/sequencing.proto\"\x92\x03\n" +
+	"5com/digitalasset/canton/protocol/v33/sequencing.proto\x12$com.digitalasset.canton.protocol.v33\x1a/com/digitalasset/canton/crypto/v30/crypto.proto\x1a8com/digitalasset/canton/protocol/v30/common_stable.proto\x1a5com/digitalasset/canton/protocol/v30/sequencing.proto\x1a5com/digitalasset/canton/protocol/v32/sequencing.proto\x1a\x1egoogle/protobuf/duration.proto\"\x92\x03\n" +
 	"\x11SubmissionRequest\x12\x16\n" +
 	"\x06sender\x18\x01 \x01(\tR\x06sender\x12\x1d\n" +
 	"\n" +
@@ -121,7 +723,66 @@ const file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDesc = "" +
 	"\x05batch\x18\x04 \x01(\v25.com.digitalasset.canton.protocol.v32.CompressedBatchR\x05batch\x12.\n" +
 	"\x13max_sequencing_time\x18\x05 \x01(\x03R\x11maxSequencingTime\x12`\n" +
 	"\x10aggregation_rule\x18\x06 \x01(\v25.com.digitalasset.canton.protocol.v30.AggregationRuleR\x0faggregationRule\x12g\n" +
-	"\x0fsubmission_cost\x18\a \x01(\v2>.com.digitalasset.canton.protocol.v30.SequencingSubmissionCostR\x0esubmissionCostBUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v33b\x06proto3"
+	"\x0fsubmission_cost\x18\a \x01(\v2>.com.digitalasset.canton.protocol.v30.SequencingSubmissionCostR\x0esubmissionCost\"\x90\x04\n" +
+	"\x12SynchronizerLimits\x12\x7f\n" +
+	"\x1btransaction_protocol_limits\x18\x01 \x01(\v2?.com.digitalasset.canton.protocol.v33.TransactionProtocolLimitsR\x19transactionProtocolLimits\x12]\n" +
+	"\x0ftopology_limits\x18\x02 \x01(\v24.com.digitalasset.canton.protocol.v33.TopologyLimitsR\x0etopologyLimits\x12m\n" +
+	"\x15acs_commitment_limits\x18\x03 \x01(\v29.com.digitalasset.canton.protocol.v33.AcsCommitmentLimitsR\x13acsCommitmentLimits\x12d\n" +
+	"\x12bft_orderer_limits\x18\x04 \x01(\v26.com.digitalasset.canton.protocol.v33.BftOrdererLimitsR\x10bftOrdererLimits\x12E\n" +
+	"\x1fmax_sequencers_per_synchronizer\x18\x05 \x01(\rR\x1cmaxSequencersPerSynchronizer\"\xac\x05\n" +
+	"\x0eTopologyLimits\x12<\n" +
+	"\x1bmax_signing_keys_per_entity\x18\x01 \x01(\rR\x17maxSigningKeysPerEntity\x12R\n" +
+	"&max_owners_per_decentralized_namespace\x18\x02 \x01(\rR\"maxOwnersPerDecentralizedNamespace\x12J\n" +
+	"\"max_hosting_participants_per_party\x18\x03 \x01(\rR\x1emaxHostingParticipantsPerParty\x12L\n" +
+	"#max_vetted_packages_per_participant\x18\x04 \x01(\rR\x1fmaxVettedPackagesPerParticipant\x125\n" +
+	"\x17max_mediators_per_group\x18\x06 \x01(\rR\x14maxMediatorsPerGroup\x12C\n" +
+	"\x1emax_signatures_per_transaction\x18\a \x01(\rR\x1bmaxSignaturesPerTransaction\x12Y\n" +
+	"*max_transaction_hashes_per_multi_signature\x18\b \x01(\rR%maxTransactionHashesPerMultiSignature\x12C\n" +
+	"\x1emax_transactions_per_broadcast\x18\t \x01(\rR\x1bmaxTransactionsPerBroadcast\x12R\n" +
+	"&max_endpoints_per_sequencer_connection\x18\n" +
+	" \x01(\rR\"maxEndpointsPerSequencerConnection\"\xbc\a\n" +
+	"\x19TransactionProtocolLimits\x12\x1c\n" +
+	"\n" +
+	"max_act_as\x18\x01 \x01(\rR\bmaxActAs\x12#\n" +
+	"\rmax_envelopes\x18\x02 \x01(\rR\fmaxEnvelopes\x127\n" +
+	"\x18max_recipients_per_batch\x18\x03 \x01(\rR\x15maxRecipientsPerBatch\x120\n" +
+	"\x14max_recipients_trees\x18\x04 \x01(\rR\x12maxRecipientsTrees\x12U\n" +
+	"(max_recipients_per_recipients_tree_level\x18\x05 \x01(\rR#maxRecipientsPerRecipientsTreeLevel\x12Q\n" +
+	"&max_children_per_recipients_tree_level\x18\x06 \x01(\rR!maxChildrenPerRecipientsTreeLevel\x12=\n" +
+	"\x1bmax_recipients_per_envelope\x18\a \x01(\rR\x18maxRecipientsPerEnvelope\x129\n" +
+	"\x19max_recipients_tree_depth\x18\b \x01(\rR\x16maxRecipientsTreeDepth\x12;\n" +
+	"\x1amax_transaction_root_views\x18\t \x01(\rR\x17maxTransactionRootViews\x129\n" +
+	"\x19max_transaction_sub_views\x18\n" +
+	" \x01(\rR\x16maxTransactionSubViews\x12;\n" +
+	"\x1amax_transaction_tree_depth\x18\v \x01(\rR\x17maxTransactionTreeDepth\x12=\n" +
+	"\x1bmax_signatures_per_envelope\x18\f \x01(\rR\x18maxSignaturesPerEnvelope\x12&\n" +
+	"\x0fmax_quorum_size\x18\r \x01(\rR\rmaxQuorumSize\x121\n" +
+	"\x15max_views_per_message\x18\x0e \x01(\rR\x12maxViewsPerMessage\x123\n" +
+	"\x16max_contracts_per_view\x18\x0f \x01(\rR\x13maxContractsPerView\x12I\n" +
+	"\"max_external_call_results_per_view\x18\x10 \x01(\rR\x1dmaxExternalCallResultsPerView\"\xa2\x02\n" +
+	"\x13AcsCommitmentLimits\x12@\n" +
+	"\x1dmax_acs_commitment_size_bytes\x18\x01 \x01(\rR\x19maxAcsCommitmentSizeBytes\x12O\n" +
+	"%max_acs_commitment_summary_size_bytes\x18\x02 \x01(\rR maxAcsCommitmentSummarySizeBytes\x12J\n" +
+	"!max_addressed_counterparticipants\x18\x03 \x01(\rR\x1fmaxAddressedCounterparticipants\x12,\n" +
+	"\x12max_unsent_digests\x18\x04 \x01(\rR\x10maxUnsentDigests\"\x93\x01\n" +
+	"\x10BftOrdererLimits\x12,\n" +
+	"\x12max_segment_length\x18\x01 \x01(\rR\x10maxSegmentLength\x122\n" +
+	"\x15max_ordering_requests\x18\x02 \x01(\rR\x13maxOrderingRequests\x12\x1d\n" +
+	"\n" +
+	"max_proofs\x18\x03 \x01(\rR\tmaxProofs\"\x93\b\n" +
+	"\x1cStaticSynchronizerParameters\x12n\n" +
+	"\x16required_signing_specs\x18\x01 \x01(\v28.com.digitalasset.canton.crypto.v30.RequiredSigningSpecsR\x14requiredSigningSpecs\x12w\n" +
+	"\x19required_encryption_specs\x18\x02 \x01(\v2;.com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecsR\x17requiredEncryptionSpecs\x12{\n" +
+	"\x1erequired_symmetric_key_schemes\x18\x03 \x03(\x0e26.com.digitalasset.canton.crypto.v30.SymmetricKeySchemeR\x1brequiredSymmetricKeySchemes\x12k\n" +
+	"\x18required_hash_algorithms\x18\x04 \x03(\x0e21.com.digitalasset.canton.crypto.v30.HashAlgorithmR\x16requiredHashAlgorithms\x12r\n" +
+	"\x1brequired_crypto_key_formats\x18\x05 \x03(\x0e23.com.digitalasset.canton.crypto.v30.CryptoKeyFormatR\x18requiredCryptoKeyFormats\x12q\n" +
+	"\x1arequired_signature_formats\x18\x06 \x03(\x0e23.com.digitalasset.canton.crypto.v30.SignatureFormatR\x18requiredSignatureFormats\x12)\n" +
+	"\x10protocol_version\x18\a \x01(\x05R\x0fprotocolVersion\x12\x16\n" +
+	"\x06serial\x18\b \x01(\x05R\x06serial\x12<\n" +
+	"\x1aenable_transparency_checks\x18\t \x01(\bR\x18enableTransparencyChecks\x12M\n" +
+	"\x15topology_change_delay\x18\n" +
+	" \x01(\v2\x19.google.protobuf.DurationR\x13topologyChangeDelay\x12i\n" +
+	"\x13synchronizer_limits\x18\v \x01(\v28.com.digitalasset.canton.protocol.v33.SynchronizerLimitsR\x12synchronizerLimitsBUZSgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v33b\x06proto3"
 
 var (
 	file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescOnce sync.Once
@@ -135,22 +796,47 @@ func file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescGZIP() []
 	return file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_com_digitalasset_canton_protocol_v33_sequencing_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_com_digitalasset_canton_protocol_v33_sequencing_proto_goTypes = []any{
 	(*SubmissionRequest)(nil),            // 0: com.digitalasset.canton.protocol.v33.SubmissionRequest
-	(*v32.CompressedBatch)(nil),          // 1: com.digitalasset.canton.protocol.v32.CompressedBatch
-	(*v30.AggregationRule)(nil),          // 2: com.digitalasset.canton.protocol.v30.AggregationRule
-	(*v30.SequencingSubmissionCost)(nil), // 3: com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
+	(*SynchronizerLimits)(nil),           // 1: com.digitalasset.canton.protocol.v33.SynchronizerLimits
+	(*TopologyLimits)(nil),               // 2: com.digitalasset.canton.protocol.v33.TopologyLimits
+	(*TransactionProtocolLimits)(nil),    // 3: com.digitalasset.canton.protocol.v33.TransactionProtocolLimits
+	(*AcsCommitmentLimits)(nil),          // 4: com.digitalasset.canton.protocol.v33.AcsCommitmentLimits
+	(*BftOrdererLimits)(nil),             // 5: com.digitalasset.canton.protocol.v33.BftOrdererLimits
+	(*StaticSynchronizerParameters)(nil), // 6: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters
+	(*v32.CompressedBatch)(nil),          // 7: com.digitalasset.canton.protocol.v32.CompressedBatch
+	(*v30.AggregationRule)(nil),          // 8: com.digitalasset.canton.protocol.v30.AggregationRule
+	(*v30.SequencingSubmissionCost)(nil), // 9: com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
+	(*v301.RequiredSigningSpecs)(nil),    // 10: com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
+	(*v301.RequiredEncryptionSpecs)(nil), // 11: com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
+	(v301.SymmetricKeyScheme)(0),         // 12: com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
+	(v301.HashAlgorithm)(0),              // 13: com.digitalasset.canton.crypto.v30.HashAlgorithm
+	(v301.CryptoKeyFormat)(0),            // 14: com.digitalasset.canton.crypto.v30.CryptoKeyFormat
+	(v301.SignatureFormat)(0),            // 15: com.digitalasset.canton.crypto.v30.SignatureFormat
+	(*durationpb.Duration)(nil),          // 16: google.protobuf.Duration
 }
 var file_com_digitalasset_canton_protocol_v33_sequencing_proto_depIdxs = []int32{
-	1, // 0: com.digitalasset.canton.protocol.v33.SubmissionRequest.batch:type_name -> com.digitalasset.canton.protocol.v32.CompressedBatch
-	2, // 1: com.digitalasset.canton.protocol.v33.SubmissionRequest.aggregation_rule:type_name -> com.digitalasset.canton.protocol.v30.AggregationRule
-	3, // 2: com.digitalasset.canton.protocol.v33.SubmissionRequest.submission_cost:type_name -> com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	7,  // 0: com.digitalasset.canton.protocol.v33.SubmissionRequest.batch:type_name -> com.digitalasset.canton.protocol.v32.CompressedBatch
+	8,  // 1: com.digitalasset.canton.protocol.v33.SubmissionRequest.aggregation_rule:type_name -> com.digitalasset.canton.protocol.v30.AggregationRule
+	9,  // 2: com.digitalasset.canton.protocol.v33.SubmissionRequest.submission_cost:type_name -> com.digitalasset.canton.protocol.v30.SequencingSubmissionCost
+	3,  // 3: com.digitalasset.canton.protocol.v33.SynchronizerLimits.transaction_protocol_limits:type_name -> com.digitalasset.canton.protocol.v33.TransactionProtocolLimits
+	2,  // 4: com.digitalasset.canton.protocol.v33.SynchronizerLimits.topology_limits:type_name -> com.digitalasset.canton.protocol.v33.TopologyLimits
+	4,  // 5: com.digitalasset.canton.protocol.v33.SynchronizerLimits.acs_commitment_limits:type_name -> com.digitalasset.canton.protocol.v33.AcsCommitmentLimits
+	5,  // 6: com.digitalasset.canton.protocol.v33.SynchronizerLimits.bft_orderer_limits:type_name -> com.digitalasset.canton.protocol.v33.BftOrdererLimits
+	10, // 7: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_signing_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredSigningSpecs
+	11, // 8: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_encryption_specs:type_name -> com.digitalasset.canton.crypto.v30.RequiredEncryptionSpecs
+	12, // 9: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_symmetric_key_schemes:type_name -> com.digitalasset.canton.crypto.v30.SymmetricKeyScheme
+	13, // 10: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_hash_algorithms:type_name -> com.digitalasset.canton.crypto.v30.HashAlgorithm
+	14, // 11: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_crypto_key_formats:type_name -> com.digitalasset.canton.crypto.v30.CryptoKeyFormat
+	15, // 12: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.required_signature_formats:type_name -> com.digitalasset.canton.crypto.v30.SignatureFormat
+	16, // 13: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.topology_change_delay:type_name -> google.protobuf.Duration
+	1,  // 14: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters.synchronizer_limits:type_name -> com.digitalasset.canton.protocol.v33.SynchronizerLimits
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_protocol_v33_sequencing_proto_init() }
@@ -164,7 +850,7 @@ func file_com_digitalasset_canton_protocol_v33_sequencing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDesc), len(file_com_digitalasset_canton_protocol_v33_sequencing_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

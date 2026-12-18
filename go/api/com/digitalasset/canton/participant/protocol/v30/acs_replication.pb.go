@@ -299,6 +299,7 @@ type AcsReplicationTargetParticipantMessage struct {
 	//
 	//	*AcsReplicationTargetParticipantMessage_Initialize_
 	//	*AcsReplicationTargetParticipantMessage_SendAcsUpTo_
+	//	*AcsReplicationTargetParticipantMessage_Cancel_
 	Instruction   isAcsReplicationTargetParticipantMessage_Instruction `protobuf_oneof:"instruction"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -359,6 +360,15 @@ func (x *AcsReplicationTargetParticipantMessage) GetSendAcsUpTo() *AcsReplicatio
 	return nil
 }
 
+func (x *AcsReplicationTargetParticipantMessage) GetCancel() *AcsReplicationTargetParticipantMessage_Cancel {
+	if x != nil {
+		if x, ok := x.Instruction.(*AcsReplicationTargetParticipantMessage_Cancel_); ok {
+			return x.Cancel
+		}
+	}
+	return nil
+}
+
 type isAcsReplicationTargetParticipantMessage_Instruction interface {
 	isAcsReplicationTargetParticipantMessage_Instruction()
 }
@@ -371,10 +381,17 @@ type AcsReplicationTargetParticipantMessage_SendAcsUpTo_ struct {
 	SendAcsUpTo *AcsReplicationTargetParticipantMessage_SendAcsUpTo `protobuf:"bytes,2,opt,name=send_acs_up_to,json=sendAcsUpTo,proto3,oneof"`
 }
 
+type AcsReplicationTargetParticipantMessage_Cancel_ struct {
+	Cancel *AcsReplicationTargetParticipantMessage_Cancel `protobuf:"bytes,3,opt,name=cancel,proto3,oneof"`
+}
+
 func (*AcsReplicationTargetParticipantMessage_Initialize_) isAcsReplicationTargetParticipantMessage_Instruction() {
 }
 
 func (*AcsReplicationTargetParticipantMessage_SendAcsUpTo_) isAcsReplicationTargetParticipantMessage_Instruction() {
+}
+
+func (*AcsReplicationTargetParticipantMessage_Cancel_) isAcsReplicationTargetParticipantMessage_Instruction() {
 }
 
 type AcsReplicationSourceParticipantMessage struct {
@@ -383,6 +400,7 @@ type AcsReplicationSourceParticipantMessage struct {
 	//
 	//	*AcsReplicationSourceParticipantMessage_AcsBatch_
 	//	*AcsReplicationSourceParticipantMessage_EndOfAcs_
+	//	*AcsReplicationSourceParticipantMessage_Error_
 	DataOrStatus  isAcsReplicationSourceParticipantMessage_DataOrStatus `protobuf_oneof:"data_or_status"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -443,6 +461,15 @@ func (x *AcsReplicationSourceParticipantMessage) GetEndOfAcs() *AcsReplicationSo
 	return nil
 }
 
+func (x *AcsReplicationSourceParticipantMessage) GetError() *AcsReplicationSourceParticipantMessage_Error {
+	if x != nil {
+		if x, ok := x.DataOrStatus.(*AcsReplicationSourceParticipantMessage_Error_); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
 type isAcsReplicationSourceParticipantMessage_DataOrStatus interface {
 	isAcsReplicationSourceParticipantMessage_DataOrStatus()
 }
@@ -455,10 +482,17 @@ type AcsReplicationSourceParticipantMessage_EndOfAcs_ struct {
 	EndOfAcs *AcsReplicationSourceParticipantMessage_EndOfAcs `protobuf:"bytes,2,opt,name=end_of_acs,json=endOfAcs,proto3,oneof"`
 }
 
+type AcsReplicationSourceParticipantMessage_Error_ struct {
+	Error *AcsReplicationSourceParticipantMessage_Error `protobuf:"bytes,3,opt,name=error,proto3,oneof"`
+}
+
 func (*AcsReplicationSourceParticipantMessage_AcsBatch_) isAcsReplicationSourceParticipantMessage_DataOrStatus() {
 }
 
 func (*AcsReplicationSourceParticipantMessage_EndOfAcs_) isAcsReplicationSourceParticipantMessage_DataOrStatus() {
+}
+
+func (*AcsReplicationSourceParticipantMessage_Error_) isAcsReplicationSourceParticipantMessage_DataOrStatus() {
 }
 
 type AcsDigest struct {
@@ -1161,6 +1195,50 @@ func (x *AcsReplicationTargetParticipantMessage_SendAcsUpTo) GetMaxContractOrdin
 	return 0
 }
 
+type AcsReplicationTargetParticipantMessage_Cancel struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcsReplicationTargetParticipantMessage_Cancel) Reset() {
+	*x = AcsReplicationTargetParticipantMessage_Cancel{}
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsReplicationTargetParticipantMessage_Cancel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsReplicationTargetParticipantMessage_Cancel) ProtoMessage() {}
+
+func (x *AcsReplicationTargetParticipantMessage_Cancel) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsReplicationTargetParticipantMessage_Cancel.ProtoReflect.Descriptor instead.
+func (*AcsReplicationTargetParticipantMessage_Cancel) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_rawDescGZIP(), []int{1, 2}
+}
+
+func (x *AcsReplicationTargetParticipantMessage_Cancel) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
 type AcsReplicationSourceParticipantMessage_AcsBatch struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Contracts     []*v30.ActiveContract  `protobuf:"bytes,1,rep,name=contracts,proto3" json:"contracts,omitempty"`
@@ -1170,7 +1248,7 @@ type AcsReplicationSourceParticipantMessage_AcsBatch struct {
 
 func (x *AcsReplicationSourceParticipantMessage_AcsBatch) Reset() {
 	*x = AcsReplicationSourceParticipantMessage_AcsBatch{}
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[16]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1182,7 +1260,7 @@ func (x *AcsReplicationSourceParticipantMessage_AcsBatch) String() string {
 func (*AcsReplicationSourceParticipantMessage_AcsBatch) ProtoMessage() {}
 
 func (x *AcsReplicationSourceParticipantMessage_AcsBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[16]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1215,7 +1293,7 @@ type AcsReplicationSourceParticipantMessage_EndOfAcs struct {
 
 func (x *AcsReplicationSourceParticipantMessage_EndOfAcs) Reset() {
 	*x = AcsReplicationSourceParticipantMessage_EndOfAcs{}
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[17]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1227,7 +1305,7 @@ func (x *AcsReplicationSourceParticipantMessage_EndOfAcs) String() string {
 func (*AcsReplicationSourceParticipantMessage_EndOfAcs) ProtoMessage() {}
 
 func (x *AcsReplicationSourceParticipantMessage_EndOfAcs) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[17]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1255,6 +1333,50 @@ func (x *AcsReplicationSourceParticipantMessage_EndOfAcs) GetSignature() *v301.S
 		return x.Signature
 	}
 	return nil
+}
+
+type AcsReplicationSourceParticipantMessage_Error struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reason        string                 `protobuf:"bytes,1,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AcsReplicationSourceParticipantMessage_Error) Reset() {
+	*x = AcsReplicationSourceParticipantMessage_Error{}
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AcsReplicationSourceParticipantMessage_Error) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AcsReplicationSourceParticipantMessage_Error) ProtoMessage() {}
+
+func (x *AcsReplicationSourceParticipantMessage_Error) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AcsReplicationSourceParticipantMessage_Error.ProtoReflect.Descriptor instead.
+func (*AcsReplicationSourceParticipantMessage_Error) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_rawDescGZIP(), []int{2, 2}
+}
+
+func (x *AcsReplicationSourceParticipantMessage_Error) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
 }
 
 var File_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto protoreflect.FileDescriptor
@@ -1323,28 +1445,34 @@ const file_com_digitalasset_canton_participant_protocol_v30_acs_replication_prot
 	"valid_from\x18\x01 \x01(\x04H\x00R\tvalidFrom\x88\x01\x01\x12#\n" +
 	"\ris_onboarding\x18\x02 \x01(\bR\fisOnboardingB\r\n" +
 	"\v_valid_fromB\x12\n" +
-	"\x10agreement_status\"\xfc\x03\n" +
+	"\x10agreement_status\"\x99\x05\n" +
 	"&AcsReplicationTargetParticipantMessage\x12\x85\x01\n" +
 	"\n" +
 	"initialize\x18\x01 \x01(\v2c.com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.InitializeH\x00R\n" +
 	"initialize\x12\x8b\x01\n" +
-	"\x0esend_acs_up_to\x18\x02 \x01(\v2d.com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.SendAcsUpToH\x00R\vsendAcsUpTo\x1aY\n" +
+	"\x0esend_acs_up_to\x18\x02 \x01(\v2d.com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.SendAcsUpToH\x00R\vsendAcsUpTo\x12y\n" +
+	"\x06cancel\x18\x03 \x01(\v2_.com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.CancelH\x00R\x06cancel\x1aY\n" +
 	"\n" +
 	"Initialize\x12K\n" +
 	"\"initial_contract_ordinal_inclusive\x18\x01 \x01(\x04R\x1finitialContractOrdinalInclusive\x1aR\n" +
 	"\vSendAcsUpTo\x12C\n" +
-	"\x1emax_contract_ordinal_inclusive\x18\x01 \x01(\x04R\x1bmaxContractOrdinalInclusiveB\r\n" +
-	"\vinstruction\"\xa2\x04\n" +
+	"\x1emax_contract_ordinal_inclusive\x18\x01 \x01(\x04R\x1bmaxContractOrdinalInclusive\x1a \n" +
+	"\x06Cancel\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reasonB\r\n" +
+	"\vinstruction\"\xbb\x05\n" +
 	"&AcsReplicationSourceParticipantMessage\x12\x80\x01\n" +
 	"\tacs_batch\x18\x01 \x01(\v2a.com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatchH\x00R\bacsBatch\x12\x81\x01\n" +
 	"\n" +
-	"end_of_acs\x18\x02 \x01(\v2a.com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcsH\x00R\bendOfAcs\x1ag\n" +
+	"end_of_acs\x18\x02 \x01(\v2a.com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcsH\x00R\bendOfAcs\x12v\n" +
+	"\x05error\x18\x03 \x01(\v2^.com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.ErrorH\x00R\x05error\x1ag\n" +
 	"\bAcsBatch\x12[\n" +
 	"\tcontracts\x18\x01 \x03(\v2=.com.digitalasset.canton.admin.participant.v30.ActiveContractR\tcontracts\x1av\n" +
 	"\bEndOfAcs\x12\x1d\n" +
 	"\n" +
 	"acs_digest\x18\x01 \x01(\fR\tacsDigest\x12K\n" +
-	"\tsignature\x18\x02 \x01(\v2-.com.digitalasset.canton.crypto.v30.SignatureR\tsignatureB\x10\n" +
+	"\tsignature\x18\x02 \x01(\v2-.com.digitalasset.canton.crypto.v30.SignatureR\tsignature\x1a\x1f\n" +
+	"\x05Error\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reasonB\x10\n" +
 	"\x0edata_or_status\"\xf1\x01\n" +
 	"\tAcsDigest\x12\x19\n" +
 	"\bacs_hash\x18\x01 \x01(\fR\aacsHash\x12c\n" +
@@ -1374,7 +1502,7 @@ func file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto
 }
 
 var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_goTypes = []any{
 	(AcsReplicationStatus_AcsReplicationParameters_AcsReplicationDestination)(0), // 0: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters.AcsReplicationDestination
 	(AcsReplicationStatus_AcsReplicationError_ErrorType)(0),                      // 1: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError.ErrorType
@@ -1394,10 +1522,12 @@ var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_
 	(*AcsReplicationStatus_PartyToParticipantTopologyTransaction)(nil), // 15: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.PartyToParticipantTopologyTransaction
 	(*AcsReplicationTargetParticipantMessage_Initialize)(nil),          // 16: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.Initialize
 	(*AcsReplicationTargetParticipantMessage_SendAcsUpTo)(nil),         // 17: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.SendAcsUpTo
-	(*AcsReplicationSourceParticipantMessage_AcsBatch)(nil),            // 18: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch
-	(*AcsReplicationSourceParticipantMessage_EndOfAcs)(nil),            // 19: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs
-	(*v30.ActiveContract)(nil),                                         // 20: com.digitalasset.canton.admin.participant.v30.ActiveContract
-	(*v301.Signature)(nil),                                             // 21: com.digitalasset.canton.crypto.v30.Signature
+	(*AcsReplicationTargetParticipantMessage_Cancel)(nil),              // 18: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.Cancel
+	(*AcsReplicationSourceParticipantMessage_AcsBatch)(nil),            // 19: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch
+	(*AcsReplicationSourceParticipantMessage_EndOfAcs)(nil),            // 20: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs
+	(*AcsReplicationSourceParticipantMessage_Error)(nil),               // 21: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.Error
+	(*v30.ActiveContract)(nil),                                         // 22: com.digitalasset.canton.admin.participant.v30.ActiveContract
+	(*v301.Signature)(nil),                                             // 23: com.digitalasset.canton.crypto.v30.Signature
 }
 var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_depIdxs = []int32{
 	7,  // 0: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.parameters:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters
@@ -1411,18 +1541,20 @@ var file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_
 	14, // 8: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.error_message:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError
 	16, // 9: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.initialize:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.Initialize
 	17, // 10: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.send_acs_up_to:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.SendAcsUpTo
-	18, // 11: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.acs_batch:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch
-	19, // 12: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.end_of_acs:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs
-	6,  // 13: com.digitalasset.canton.participant.protocol.v30.AcsDigest.get_acs_args:type_name -> com.digitalasset.canton.participant.protocol.v30.GetAcsArguments
-	0,  // 14: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters.acs_replication_destination:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters.AcsReplicationDestination
-	1,  // 15: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError.error_type:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError.ErrorType
-	20, // 16: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch.contracts:type_name -> com.digitalasset.canton.admin.participant.v30.ActiveContract
-	21, // 17: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs.signature:type_name -> com.digitalasset.canton.crypto.v30.Signature
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	18, // 11: com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.cancel:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationTargetParticipantMessage.Cancel
+	19, // 12: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.acs_batch:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch
+	20, // 13: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.end_of_acs:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs
+	21, // 14: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.error:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.Error
+	6,  // 15: com.digitalasset.canton.participant.protocol.v30.AcsDigest.get_acs_args:type_name -> com.digitalasset.canton.participant.protocol.v30.GetAcsArguments
+	0,  // 16: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters.acs_replication_destination:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationParameters.AcsReplicationDestination
+	1,  // 17: com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError.error_type:type_name -> com.digitalasset.canton.participant.protocol.v30.AcsReplicationStatus.AcsReplicationError.ErrorType
+	22, // 18: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.AcsBatch.contracts:type_name -> com.digitalasset.canton.admin.participant.v30.ActiveContract
+	23, // 19: com.digitalasset.canton.participant.protocol.v30.AcsReplicationSourceParticipantMessage.EndOfAcs.signature:type_name -> com.digitalasset.canton.crypto.v30.Signature
+	20, // [20:20] is the sub-list for method output_type
+	20, // [20:20] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_init() }
@@ -1440,10 +1572,12 @@ func file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto
 	file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[1].OneofWrappers = []any{
 		(*AcsReplicationTargetParticipantMessage_Initialize_)(nil),
 		(*AcsReplicationTargetParticipantMessage_SendAcsUpTo_)(nil),
+		(*AcsReplicationTargetParticipantMessage_Cancel_)(nil),
 	}
 	file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[2].OneofWrappers = []any{
 		(*AcsReplicationSourceParticipantMessage_AcsBatch_)(nil),
 		(*AcsReplicationSourceParticipantMessage_EndOfAcs_)(nil),
+		(*AcsReplicationSourceParticipantMessage_Error_)(nil),
 	}
 	file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[3].OneofWrappers = []any{}
 	file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_msgTypes[4].OneofWrappers = []any{}
@@ -1457,7 +1591,7 @@ func file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_rawDesc), len(file_com_digitalasset_canton_participant_protocol_v30_acs_replication_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   18,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
