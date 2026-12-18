@@ -28,6 +28,7 @@ const (
 	SequencerAdministrationService_SetLsuTrafficControlState_FullMethodName   = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/SetLsuTrafficControlState"
 	SequencerAdministrationService_SetThroughputCap_FullMethodName            = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/SetThroughputCap"
 	SequencerAdministrationService_GetThroughputCap_FullMethodName            = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/GetThroughputCap"
+	SequencerAdministrationService_ListThroughputCaps_FullMethodName          = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/ListThroughputCaps"
 	SequencerAdministrationService_Snapshot_FullMethodName                    = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/Snapshot"
 	SequencerAdministrationService_OnboardingStateV2_FullMethodName           = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/OnboardingStateV2"
 	SequencerAdministrationService_DisableMember_FullMethodName               = "/com.digitalasset.canton.sequencer.admin.v30.SequencerAdministrationService/DisableMember"
@@ -46,6 +47,7 @@ type SequencerAdministrationServiceClient interface {
 	SetLsuTrafficControlState(ctx context.Context, in *SetLsuTrafficControlStateRequest, opts ...grpc.CallOption) (*SetLsuTrafficControlStateResponse, error)
 	SetThroughputCap(ctx context.Context, in *SetThroughputCapRequest, opts ...grpc.CallOption) (*SetThroughputCapResponse, error)
 	GetThroughputCap(ctx context.Context, in *GetThroughputCapRequest, opts ...grpc.CallOption) (*GetThroughputCapResponse, error)
+	ListThroughputCaps(ctx context.Context, in *ListThroughputCapsRequest, opts ...grpc.CallOption) (*ListThroughputCapsResponse, error)
 	Snapshot(ctx context.Context, in *SnapshotRequest, opts ...grpc.CallOption) (*SnapshotResponse, error)
 	OnboardingStateV2(ctx context.Context, in *OnboardingStateV2Request, opts ...grpc.CallOption) (grpc.ServerStreamingClient[OnboardingStateV2Response], error)
 	DisableMember(ctx context.Context, in *DisableMemberRequest, opts ...grpc.CallOption) (*DisableMemberResponse, error)
@@ -131,6 +133,16 @@ func (c *sequencerAdministrationServiceClient) GetThroughputCap(ctx context.Cont
 	return out, nil
 }
 
+func (c *sequencerAdministrationServiceClient) ListThroughputCaps(ctx context.Context, in *ListThroughputCapsRequest, opts ...grpc.CallOption) (*ListThroughputCapsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListThroughputCapsResponse)
+	err := c.cc.Invoke(ctx, SequencerAdministrationService_ListThroughputCaps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sequencerAdministrationServiceClient) Snapshot(ctx context.Context, in *SnapshotRequest, opts ...grpc.CallOption) (*SnapshotResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SnapshotResponse)
@@ -201,6 +213,7 @@ type SequencerAdministrationServiceServer interface {
 	SetLsuTrafficControlState(context.Context, *SetLsuTrafficControlStateRequest) (*SetLsuTrafficControlStateResponse, error)
 	SetThroughputCap(context.Context, *SetThroughputCapRequest) (*SetThroughputCapResponse, error)
 	GetThroughputCap(context.Context, *GetThroughputCapRequest) (*GetThroughputCapResponse, error)
+	ListThroughputCaps(context.Context, *ListThroughputCapsRequest) (*ListThroughputCapsResponse, error)
 	Snapshot(context.Context, *SnapshotRequest) (*SnapshotResponse, error)
 	OnboardingStateV2(*OnboardingStateV2Request, grpc.ServerStreamingServer[OnboardingStateV2Response]) error
 	DisableMember(context.Context, *DisableMemberRequest) (*DisableMemberResponse, error)
@@ -236,6 +249,9 @@ func (UnimplementedSequencerAdministrationServiceServer) SetThroughputCap(contex
 }
 func (UnimplementedSequencerAdministrationServiceServer) GetThroughputCap(context.Context, *GetThroughputCapRequest) (*GetThroughputCapResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetThroughputCap not implemented")
+}
+func (UnimplementedSequencerAdministrationServiceServer) ListThroughputCaps(context.Context, *ListThroughputCapsRequest) (*ListThroughputCapsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListThroughputCaps not implemented")
 }
 func (UnimplementedSequencerAdministrationServiceServer) Snapshot(context.Context, *SnapshotRequest) (*SnapshotResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Snapshot not implemented")
@@ -400,6 +416,24 @@ func _SequencerAdministrationService_GetThroughputCap_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SequencerAdministrationService_ListThroughputCaps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThroughputCapsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SequencerAdministrationServiceServer).ListThroughputCaps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SequencerAdministrationService_ListThroughputCaps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SequencerAdministrationServiceServer).ListThroughputCaps(ctx, req.(*ListThroughputCapsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SequencerAdministrationService_Snapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SnapshotRequest)
 	if err := dec(in); err != nil {
@@ -517,6 +551,10 @@ var SequencerAdministrationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetThroughputCap",
 			Handler:    _SequencerAdministrationService_GetThroughputCap_Handler,
+		},
+		{
+			MethodName: "ListThroughputCaps",
+			Handler:    _SequencerAdministrationService_ListThroughputCaps_Handler,
 		},
 		{
 			MethodName: "Snapshot",

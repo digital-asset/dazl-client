@@ -3,8 +3,14 @@
 # fmt: off
 # isort: skip_file
 
-from .sequencing_pb2 import SubmissionRequest
+from .sequencing_pb2 import AcsCommitmentLimits, BftOrdererLimits, StaticSynchronizerParameters, SubmissionRequest, SynchronizerLimits, TopologyLimits, TransactionProtocolLimits
 
 __all__ = [
+    "AcsCommitmentLimits",
+    "BftOrdererLimits",
+    "StaticSynchronizerParameters",
     "SubmissionRequest",
+    "SynchronizerLimits",
+    "TopologyLimits",
+    "TransactionProtocolLimits",
 ]

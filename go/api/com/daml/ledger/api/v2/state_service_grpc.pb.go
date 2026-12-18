@@ -27,6 +27,8 @@ const (
 	StateService_GetLedgerEnd_FullMethodName              = "/com.daml.ledger.api.v2.StateService/GetLedgerEnd"
 	StateService_GetLatestPrunedOffsets_FullMethodName    = "/com.daml.ledger.api.v2.StateService/GetLatestPrunedOffsets"
 	StateService_ConvertRecordTimeToOffset_FullMethodName = "/com.daml.ledger.api.v2.StateService/ConvertRecordTimeToOffset"
+	StateService_GetHostedParties_FullMethodName          = "/com.daml.ledger.api.v2.StateService/GetHostedParties"
+	StateService_GetHostedPartiesPage_FullMethodName      = "/com.daml.ledger.api.v2.StateService/GetHostedPartiesPage"
 )
 
 // StateServiceClient is the client API for StateService service.
@@ -39,6 +41,8 @@ type StateServiceClient interface {
 	GetLedgerEnd(ctx context.Context, in *GetLedgerEndRequest, opts ...grpc.CallOption) (*GetLedgerEndResponse, error)
 	GetLatestPrunedOffsets(ctx context.Context, in *GetLatestPrunedOffsetsRequest, opts ...grpc.CallOption) (*GetLatestPrunedOffsetsResponse, error)
 	ConvertRecordTimeToOffset(ctx context.Context, in *ConvertRecordTimeToOffsetRequest, opts ...grpc.CallOption) (*ConvertRecordTimeToOffsetResponse, error)
+	GetHostedParties(ctx context.Context, in *GetHostedPartiesRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GetHostedPartiesResponse], error)
+	GetHostedPartiesPage(ctx context.Context, in *GetHostedPartiesPageRequest, opts ...grpc.CallOption) (*GetHostedPartiesPageResponse, error)
 }
 
 type stateServiceClient struct {
@@ -118,6 +122,35 @@ func (c *stateServiceClient) ConvertRecordTimeToOffset(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *stateServiceClient) GetHostedParties(ctx context.Context, in *GetHostedPartiesRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[GetHostedPartiesResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &StateService_ServiceDesc.Streams[1], StateService_GetHostedParties_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[GetHostedPartiesRequest, GetHostedPartiesResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StateService_GetHostedPartiesClient = grpc.ServerStreamingClient[GetHostedPartiesResponse]
+
+func (c *stateServiceClient) GetHostedPartiesPage(ctx context.Context, in *GetHostedPartiesPageRequest, opts ...grpc.CallOption) (*GetHostedPartiesPageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetHostedPartiesPageResponse)
+	err := c.cc.Invoke(ctx, StateService_GetHostedPartiesPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StateServiceServer is the server API for StateService service.
 // All implementations must embed UnimplementedStateServiceServer
 // for forward compatibility.
@@ -128,6 +161,8 @@ type StateServiceServer interface {
 	GetLedgerEnd(context.Context, *GetLedgerEndRequest) (*GetLedgerEndResponse, error)
 	GetLatestPrunedOffsets(context.Context, *GetLatestPrunedOffsetsRequest) (*GetLatestPrunedOffsetsResponse, error)
 	ConvertRecordTimeToOffset(context.Context, *ConvertRecordTimeToOffsetRequest) (*ConvertRecordTimeToOffsetResponse, error)
+	GetHostedParties(*GetHostedPartiesRequest, grpc.ServerStreamingServer[GetHostedPartiesResponse]) error
+	GetHostedPartiesPage(context.Context, *GetHostedPartiesPageRequest) (*GetHostedPartiesPageResponse, error)
 	mustEmbedUnimplementedStateServiceServer()
 }
 
@@ -155,6 +190,12 @@ func (UnimplementedStateServiceServer) GetLatestPrunedOffsets(context.Context, *
 }
 func (UnimplementedStateServiceServer) ConvertRecordTimeToOffset(context.Context, *ConvertRecordTimeToOffsetRequest) (*ConvertRecordTimeToOffsetResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ConvertRecordTimeToOffset not implemented")
+}
+func (UnimplementedStateServiceServer) GetHostedParties(*GetHostedPartiesRequest, grpc.ServerStreamingServer[GetHostedPartiesResponse]) error {
+	return status.Errorf(codes.Unimplemented, "method GetHostedParties not implemented")
+}
+func (UnimplementedStateServiceServer) GetHostedPartiesPage(context.Context, *GetHostedPartiesPageRequest) (*GetHostedPartiesPageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetHostedPartiesPage not implemented")
 }
 func (UnimplementedStateServiceServer) mustEmbedUnimplementedStateServiceServer() {}
 func (UnimplementedStateServiceServer) testEmbeddedByValue()                      {}
@@ -278,6 +319,35 @@ func _StateService_ConvertRecordTimeToOffset_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StateService_GetHostedParties_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(GetHostedPartiesRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(StateServiceServer).GetHostedParties(m, &grpc.GenericServerStream[GetHostedPartiesRequest, GetHostedPartiesResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type StateService_GetHostedPartiesServer = grpc.ServerStreamingServer[GetHostedPartiesResponse]
+
+func _StateService_GetHostedPartiesPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetHostedPartiesPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StateServiceServer).GetHostedPartiesPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StateService_GetHostedPartiesPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StateServiceServer).GetHostedPartiesPage(ctx, req.(*GetHostedPartiesPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StateService_ServiceDesc is the grpc.ServiceDesc for StateService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -305,11 +375,20 @@ var StateService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "ConvertRecordTimeToOffset",
 			Handler:    _StateService_ConvertRecordTimeToOffset_Handler,
 		},
+		{
+			MethodName: "GetHostedPartiesPage",
+			Handler:    _StateService_GetHostedPartiesPage_Handler,
+		},
 	},
 	Streams: []grpc.StreamDesc{
 		{
 			StreamName:    "GetActiveContracts",
 			Handler:       _StateService_GetActiveContracts_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "GetHostedParties",
+			Handler:       _StateService_GetHostedParties_Handler,
 			ServerStreams: true,
 		},
 	},

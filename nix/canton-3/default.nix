@@ -2,7 +2,7 @@
 
 stdenv.mkDerivation rec {
   pname = "canton-open-source";
-  version = "3.7.7";
+  version = "3.8.1";
 
   src = builtins.fetchurl {
     url =
@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
       # stable versions from github OSS canton releases
       else "https://github.com/digital-asset/canton/releases/download/v${version}/canton-open-source-${version}.tar.gz";
 
-    sha256 = "sha256:0nhifq01z6qkx14hysfz12yxfn6ixigkq41z0jj1kikwqfp7qc7v";
+    sha256 = "sha256:12faw6l95k8pjbk895byl0497p4n19p732gl5wqaia92wcw0x98i";
   };
 
   installPhase = ''

@@ -31,6 +31,7 @@ type ReassignmentCommands struct {
 	Submitter     string                 `protobuf:"bytes,4,opt,name=submitter,proto3" json:"submitter,omitempty"`
 	SubmissionId  string                 `protobuf:"bytes,5,opt,name=submission_id,json=submissionId,proto3" json:"submission_id,omitempty"`
 	Commands      []*ReassignmentCommand `protobuf:"bytes,6,rep,name=commands,proto3" json:"commands,omitempty"`
+	AccountId     string                 `protobuf:"bytes,7,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -105,6 +106,13 @@ func (x *ReassignmentCommands) GetCommands() []*ReassignmentCommand {
 		return x.Commands
 	}
 	return nil
+}
+
+func (x *ReassignmentCommands) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
 }
 
 type ReassignmentCommand struct {
@@ -329,7 +337,7 @@ var File_com_daml_ledger_api_v2_reassignment_commands_proto protoreflect.FileDes
 
 const file_com_daml_ledger_api_v2_reassignment_commands_proto_rawDesc = "" +
 	"\n" +
-	"2com/daml/ledger/api/v2/reassignment_commands.proto\x12\x16com.daml.ledger.api.v2\"\xfb\x01\n" +
+	"2com/daml/ledger/api/v2/reassignment_commands.proto\x12\x16com.daml.ledger.api.v2\"\x9a\x02\n" +
 	"\x14ReassignmentCommands\x12\x1f\n" +
 	"\vworkflow_id\x18\x01 \x01(\tR\n" +
 	"workflowId\x12\x17\n" +
@@ -338,7 +346,9 @@ const file_com_daml_ledger_api_v2_reassignment_commands_proto_rawDesc = "" +
 	"command_id\x18\x03 \x01(\tR\tcommandId\x12\x1c\n" +
 	"\tsubmitter\x18\x04 \x01(\tR\tsubmitter\x12#\n" +
 	"\rsubmission_id\x18\x05 \x01(\tR\fsubmissionId\x12G\n" +
-	"\bcommands\x18\x06 \x03(\v2+.com.daml.ledger.api.v2.ReassignmentCommandR\bcommands\"\xc6\x01\n" +
+	"\bcommands\x18\x06 \x03(\v2+.com.daml.ledger.api.v2.ReassignmentCommandR\bcommands\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\a \x01(\tR\taccountId\"\xc6\x01\n" +
 	"\x13ReassignmentCommand\x12T\n" +
 	"\x10unassign_command\x18\x01 \x01(\v2'.com.daml.ledger.api.v2.UnassignCommandH\x00R\x0funassignCommand\x12N\n" +
 	"\x0eassign_command\x18\x02 \x01(\v2%.com.daml.ledger.api.v2.AssignCommandH\x00R\rassignCommandB\t\n" +

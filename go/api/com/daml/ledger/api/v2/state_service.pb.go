@@ -76,6 +76,55 @@ func (ParticipantPermission) EnumDescriptor() ([]byte, []int) {
 	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{0}
 }
 
+type HostingState int32
+
+const (
+	HostingState_HOSTING_STATE_UNSPECIFIED HostingState = 0
+	HostingState_HOSTING_STATE_ONBOARDING  HostingState = 1
+	HostingState_HOSTING_STATE_ACTIVE      HostingState = 2
+)
+
+// Enum value maps for HostingState.
+var (
+	HostingState_name = map[int32]string{
+		0: "HOSTING_STATE_UNSPECIFIED",
+		1: "HOSTING_STATE_ONBOARDING",
+		2: "HOSTING_STATE_ACTIVE",
+	}
+	HostingState_value = map[string]int32{
+		"HOSTING_STATE_UNSPECIFIED": 0,
+		"HOSTING_STATE_ONBOARDING":  1,
+		"HOSTING_STATE_ACTIVE":      2,
+	}
+)
+
+func (x HostingState) Enum() *HostingState {
+	p := new(HostingState)
+	*p = x
+	return p
+}
+
+func (x HostingState) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (HostingState) Descriptor() protoreflect.EnumDescriptor {
+	return file_com_daml_ledger_api_v2_state_service_proto_enumTypes[1].Descriptor()
+}
+
+func (HostingState) Type() protoreflect.EnumType {
+	return &file_com_daml_ledger_api_v2_state_service_proto_enumTypes[1]
+}
+
+func (x HostingState) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use HostingState.Descriptor instead.
+func (HostingState) EnumDescriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{1}
+}
+
 type GetActiveContractsRequest struct {
 	state                          protoimpl.MessageState `protogen:"open.v1"`
 	ActiveAtOffset                 int64                  `protobuf:"varint,3,opt,name=active_at_offset,json=activeAtOffset,proto3" json:"active_at_offset,omitempty"`
@@ -396,10 +445,12 @@ func (x *GetActiveContractsPageResponse) GetNextPageToken() []byte {
 }
 
 type ActiveContract struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	CreatedEvent        *CreatedEvent          `protobuf:"bytes,1,opt,name=created_event,json=createdEvent,proto3" json:"created_event,omitempty"`
-	SynchronizerId      string                 `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CreatedEvent   *CreatedEvent          `protobuf:"bytes,1,opt,name=created_event,json=createdEvent,proto3" json:"created_event,omitempty"`
+	SynchronizerId string                 `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/state_service.proto.
 	ReassignmentCounter uint64                 `protobuf:"varint,3,opt,name=reassignment_counter,json=reassignmentCounter,proto3" json:"reassignment_counter,omitempty"`
+	RecordTime          *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=record_time,json=recordTime,proto3" json:"record_time,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -448,6 +499,7 @@ func (x *ActiveContract) GetSynchronizerId() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/state_service.proto.
 func (x *ActiveContract) GetReassignmentCounter() uint64 {
 	if x != nil {
 		return x.ReassignmentCounter
@@ -455,10 +507,19 @@ func (x *ActiveContract) GetReassignmentCounter() uint64 {
 	return 0
 }
 
+func (x *ActiveContract) GetRecordTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecordTime
+	}
+	return nil
+}
+
 type IncompleteUnassigned struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	CreatedEvent    *CreatedEvent          `protobuf:"bytes,1,opt,name=created_event,json=createdEvent,proto3" json:"created_event,omitempty"`
 	UnassignedEvent *UnassignedEvent       `protobuf:"bytes,2,opt,name=unassigned_event,json=unassignedEvent,proto3" json:"unassigned_event,omitempty"`
+	SynchronizerId  string                 `protobuf:"bytes,3,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	RecordTime      *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=record_time,json=recordTime,proto3" json:"record_time,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -507,11 +568,27 @@ func (x *IncompleteUnassigned) GetUnassignedEvent() *UnassignedEvent {
 	return nil
 }
 
+func (x *IncompleteUnassigned) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *IncompleteUnassigned) GetRecordTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecordTime
+	}
+	return nil
+}
+
 type IncompleteAssigned struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AssignedEvent *AssignedEvent         `protobuf:"bytes,1,opt,name=assigned_event,json=assignedEvent,proto3" json:"assigned_event,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	AssignedEvent  *AssignedEvent         `protobuf:"bytes,1,opt,name=assigned_event,json=assignedEvent,proto3" json:"assigned_event,omitempty"`
+	SynchronizerId string                 `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	RecordTime     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=record_time,json=recordTime,proto3" json:"record_time,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *IncompleteAssigned) Reset() {
@@ -547,6 +624,20 @@ func (*IncompleteAssigned) Descriptor() ([]byte, []int) {
 func (x *IncompleteAssigned) GetAssignedEvent() *AssignedEvent {
 	if x != nil {
 		return x.AssignedEvent
+	}
+	return nil
+}
+
+func (x *IncompleteAssigned) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *IncompleteAssigned) GetRecordTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecordTime
 	}
 	return nil
 }
@@ -935,6 +1026,450 @@ func (x *ConvertRecordTimeToOffsetResponse) GetOffset() int64 {
 	return 0
 }
 
+type GetHostedPartiesRequest struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	HostedAtOffset          *int64                 `protobuf:"varint,1,opt,name=hosted_at_offset,json=hostedAtOffset,proto3,oneof" json:"hosted_at_offset,omitempty"`
+	Filter                  *HostedPartiesFilter   `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
+	StreamContinuationToken []byte                 `protobuf:"bytes,3,opt,name=stream_continuation_token,json=streamContinuationToken,proto3,oneof" json:"stream_continuation_token,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *GetHostedPartiesRequest) Reset() {
+	*x = GetHostedPartiesRequest{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHostedPartiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHostedPartiesRequest) ProtoMessage() {}
+
+func (x *GetHostedPartiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHostedPartiesRequest.ProtoReflect.Descriptor instead.
+func (*GetHostedPartiesRequest) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetHostedPartiesRequest) GetHostedAtOffset() int64 {
+	if x != nil && x.HostedAtOffset != nil {
+		return *x.HostedAtOffset
+	}
+	return 0
+}
+
+func (x *GetHostedPartiesRequest) GetFilter() *HostedPartiesFilter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+func (x *GetHostedPartiesRequest) GetStreamContinuationToken() []byte {
+	if x != nil {
+		return x.StreamContinuationToken
+	}
+	return nil
+}
+
+type GetHostedPartiesPageRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	HostedAtOffset *int64                 `protobuf:"varint,1,opt,name=hosted_at_offset,json=hostedAtOffset,proto3,oneof" json:"hosted_at_offset,omitempty"`
+	Filter         *HostedPartiesFilter   `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
+	PageToken      []byte                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3,oneof" json:"page_token,omitempty"`
+	MaxPageSize    *int32                 `protobuf:"varint,4,opt,name=max_page_size,json=maxPageSize,proto3,oneof" json:"max_page_size,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetHostedPartiesPageRequest) Reset() {
+	*x = GetHostedPartiesPageRequest{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHostedPartiesPageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHostedPartiesPageRequest) ProtoMessage() {}
+
+func (x *GetHostedPartiesPageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHostedPartiesPageRequest.ProtoReflect.Descriptor instead.
+func (*GetHostedPartiesPageRequest) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetHostedPartiesPageRequest) GetHostedAtOffset() int64 {
+	if x != nil && x.HostedAtOffset != nil {
+		return *x.HostedAtOffset
+	}
+	return 0
+}
+
+func (x *GetHostedPartiesPageRequest) GetFilter() *HostedPartiesFilter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+func (x *GetHostedPartiesPageRequest) GetPageToken() []byte {
+	if x != nil {
+		return x.PageToken
+	}
+	return nil
+}
+
+func (x *GetHostedPartiesPageRequest) GetMaxPageSize() int32 {
+	if x != nil && x.MaxPageSize != nil {
+		return *x.MaxPageSize
+	}
+	return 0
+}
+
+type HostedPartiesFilter struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	PartyFilter          []string               `protobuf:"bytes,1,rep,name=party_filter,json=partyFilter,proto3" json:"party_filter,omitempty"`
+	AllParticipants      bool                   `protobuf:"varint,2,opt,name=all_participants,json=allParticipants,proto3" json:"all_participants,omitempty"`
+	SynchronizerIdFilter []string               `protobuf:"bytes,3,rep,name=synchronizer_id_filter,json=synchronizerIdFilter,proto3" json:"synchronizer_id_filter,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *HostedPartiesFilter) Reset() {
+	*x = HostedPartiesFilter{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HostedPartiesFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HostedPartiesFilter) ProtoMessage() {}
+
+func (x *HostedPartiesFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HostedPartiesFilter.ProtoReflect.Descriptor instead.
+func (*HostedPartiesFilter) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *HostedPartiesFilter) GetPartyFilter() []string {
+	if x != nil {
+		return x.PartyFilter
+	}
+	return nil
+}
+
+func (x *HostedPartiesFilter) GetAllParticipants() bool {
+	if x != nil {
+		return x.AllParticipants
+	}
+	return false
+}
+
+func (x *HostedPartiesFilter) GetSynchronizerIdFilter() []string {
+	if x != nil {
+		return x.SynchronizerIdFilter
+	}
+	return nil
+}
+
+type GetHostedPartiesResponse struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	HostedParty             *HostedParty           `protobuf:"bytes,1,opt,name=hosted_party,json=hostedParty,proto3" json:"hosted_party,omitempty"`
+	HostedAtOffset          int64                  `protobuf:"varint,2,opt,name=hosted_at_offset,json=hostedAtOffset,proto3" json:"hosted_at_offset,omitempty"`
+	StreamContinuationToken []byte                 `protobuf:"bytes,3,opt,name=stream_continuation_token,json=streamContinuationToken,proto3" json:"stream_continuation_token,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *GetHostedPartiesResponse) Reset() {
+	*x = GetHostedPartiesResponse{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHostedPartiesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHostedPartiesResponse) ProtoMessage() {}
+
+func (x *GetHostedPartiesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHostedPartiesResponse.ProtoReflect.Descriptor instead.
+func (*GetHostedPartiesResponse) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetHostedPartiesResponse) GetHostedParty() *HostedParty {
+	if x != nil {
+		return x.HostedParty
+	}
+	return nil
+}
+
+func (x *GetHostedPartiesResponse) GetHostedAtOffset() int64 {
+	if x != nil {
+		return x.HostedAtOffset
+	}
+	return 0
+}
+
+func (x *GetHostedPartiesResponse) GetStreamContinuationToken() []byte {
+	if x != nil {
+		return x.StreamContinuationToken
+	}
+	return nil
+}
+
+type GetHostedPartiesPageResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	HostedParties  []*HostedParty         `protobuf:"bytes,1,rep,name=hosted_parties,json=hostedParties,proto3" json:"hosted_parties,omitempty"`
+	HostedAtOffset int64                  `protobuf:"varint,2,opt,name=hosted_at_offset,json=hostedAtOffset,proto3" json:"hosted_at_offset,omitempty"`
+	NextPageToken  []byte                 `protobuf:"bytes,3,opt,name=next_page_token,json=nextPageToken,proto3,oneof" json:"next_page_token,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetHostedPartiesPageResponse) Reset() {
+	*x = GetHostedPartiesPageResponse{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHostedPartiesPageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHostedPartiesPageResponse) ProtoMessage() {}
+
+func (x *GetHostedPartiesPageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHostedPartiesPageResponse.ProtoReflect.Descriptor instead.
+func (*GetHostedPartiesPageResponse) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetHostedPartiesPageResponse) GetHostedParties() []*HostedParty {
+	if x != nil {
+		return x.HostedParties
+	}
+	return nil
+}
+
+func (x *GetHostedPartiesPageResponse) GetHostedAtOffset() int64 {
+	if x != nil {
+		return x.HostedAtOffset
+	}
+	return 0
+}
+
+func (x *GetHostedPartiesPageResponse) GetNextPageToken() []byte {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return nil
+}
+
+type HostedParty struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Party               string                 `protobuf:"bytes,1,opt,name=party,proto3" json:"party,omitempty"`
+	HostingParticipants []*HostingParticipant  `protobuf:"bytes,2,rep,name=hosting_participants,json=hostingParticipants,proto3" json:"hosting_participants,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *HostedParty) Reset() {
+	*x = HostedParty{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HostedParty) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HostedParty) ProtoMessage() {}
+
+func (x *HostedParty) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HostedParty.ProtoReflect.Descriptor instead.
+func (*HostedParty) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *HostedParty) GetParty() string {
+	if x != nil {
+		return x.Party
+	}
+	return ""
+}
+
+func (x *HostedParty) GetHostingParticipants() []*HostingParticipant {
+	if x != nil {
+		return x.HostingParticipants
+	}
+	return nil
+}
+
+type HostingParticipant struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	ParticipantId         string                 `protobuf:"bytes,1,opt,name=participant_id,json=participantId,proto3" json:"participant_id,omitempty"`
+	SynchronizerId        string                 `protobuf:"bytes,2,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
+	RecordTime            *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=record_time,json=recordTime,proto3" json:"record_time,omitempty"`
+	Offset                int64                  `protobuf:"varint,4,opt,name=offset,proto3" json:"offset,omitempty"`
+	ParticipantPermission ParticipantPermission  `protobuf:"varint,5,opt,name=participant_permission,json=participantPermission,proto3,enum=com.daml.ledger.api.v2.ParticipantPermission" json:"participant_permission,omitempty"`
+	HostingState          HostingState           `protobuf:"varint,6,opt,name=hosting_state,json=hostingState,proto3,enum=com.daml.ledger.api.v2.HostingState" json:"hosting_state,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *HostingParticipant) Reset() {
+	*x = HostingParticipant{}
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HostingParticipant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HostingParticipant) ProtoMessage() {}
+
+func (x *HostingParticipant) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HostingParticipant.ProtoReflect.Descriptor instead.
+func (*HostingParticipant) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *HostingParticipant) GetParticipantId() string {
+	if x != nil {
+		return x.ParticipantId
+	}
+	return ""
+}
+
+func (x *HostingParticipant) GetSynchronizerId() string {
+	if x != nil {
+		return x.SynchronizerId
+	}
+	return ""
+}
+
+func (x *HostingParticipant) GetRecordTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecordTime
+	}
+	return nil
+}
+
+func (x *HostingParticipant) GetOffset() int64 {
+	if x != nil {
+		return x.Offset
+	}
+	return 0
+}
+
+func (x *HostingParticipant) GetParticipantPermission() ParticipantPermission {
+	if x != nil {
+		return x.ParticipantPermission
+	}
+	return ParticipantPermission_PARTICIPANT_PERMISSION_UNSPECIFIED
+}
+
+func (x *HostingParticipant) GetHostingState() HostingState {
+	if x != nil {
+		return x.HostingState
+	}
+	return HostingState_HOSTING_STATE_UNSPECIFIED
+}
+
 type GetConnectedSynchronizersResponse_ConnectedSynchronizer struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	SynchronizerAlias string                 `protobuf:"bytes,1,opt,name=synchronizer_alias,json=synchronizerAlias,proto3" json:"synchronizer_alias,omitempty"`
@@ -946,7 +1481,7 @@ type GetConnectedSynchronizersResponse_ConnectedSynchronizer struct {
 
 func (x *GetConnectedSynchronizersResponse_ConnectedSynchronizer) Reset() {
 	*x = GetConnectedSynchronizersResponse_ConnectedSynchronizer{}
-	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[15]
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -958,7 +1493,7 @@ func (x *GetConnectedSynchronizersResponse_ConnectedSynchronizer) String() strin
 func (*GetConnectedSynchronizersResponse_ConnectedSynchronizer) ProtoMessage() {}
 
 func (x *GetConnectedSynchronizersResponse_ConnectedSynchronizer) ProtoReflect() protoreflect.Message {
-	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[15]
+	mi := &file_com_daml_ledger_api_v2_state_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1028,16 +1563,24 @@ const file_com_daml_ledger_api_v2_state_service_proto_rawDesc = "" +
 	"\x10active_contracts\x18\x01 \x03(\v22.com.daml.ledger.api.v2.GetActiveContractsResponseR\x0factiveContracts\x12(\n" +
 	"\x10active_at_offset\x18\x02 \x01(\x03R\x0eactiveAtOffset\x12+\n" +
 	"\x0fnext_page_token\x18\x03 \x01(\fH\x00R\rnextPageToken\x88\x01\x01B\x12\n" +
-	"\x10_next_page_token\"\xb7\x01\n" +
+	"\x10_next_page_token\"\xf8\x01\n" +
 	"\x0eActiveContract\x12I\n" +
 	"\rcreated_event\x18\x01 \x01(\v2$.com.daml.ledger.api.v2.CreatedEventR\fcreatedEvent\x12'\n" +
-	"\x0fsynchronizer_id\x18\x02 \x01(\tR\x0esynchronizerId\x121\n" +
-	"\x14reassignment_counter\x18\x03 \x01(\x04R\x13reassignmentCounter\"\xb5\x01\n" +
+	"\x0fsynchronizer_id\x18\x02 \x01(\tR\x0esynchronizerId\x125\n" +
+	"\x14reassignment_counter\x18\x03 \x01(\x04B\x02\x18\x01R\x13reassignmentCounter\x12;\n" +
+	"\vrecord_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"recordTime\"\x9b\x02\n" +
 	"\x14IncompleteUnassigned\x12I\n" +
 	"\rcreated_event\x18\x01 \x01(\v2$.com.daml.ledger.api.v2.CreatedEventR\fcreatedEvent\x12R\n" +
-	"\x10unassigned_event\x18\x02 \x01(\v2'.com.daml.ledger.api.v2.UnassignedEventR\x0funassignedEvent\"b\n" +
+	"\x10unassigned_event\x18\x02 \x01(\v2'.com.daml.ledger.api.v2.UnassignedEventR\x0funassignedEvent\x12'\n" +
+	"\x0fsynchronizer_id\x18\x03 \x01(\tR\x0esynchronizerId\x12;\n" +
+	"\vrecord_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"recordTime\"\xc8\x01\n" +
 	"\x12IncompleteAssigned\x12L\n" +
-	"\x0eassigned_event\x18\x01 \x01(\v2%.com.daml.ledger.api.v2.AssignedEventR\rassignedEvent\"\x91\x01\n" +
+	"\x0eassigned_event\x18\x01 \x01(\v2%.com.daml.ledger.api.v2.AssignedEventR\rassignedEvent\x12'\n" +
+	"\x0fsynchronizer_id\x18\x02 \x01(\tR\x0esynchronizerId\x12;\n" +
+	"\vrecord_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"recordTime\"\x91\x01\n" +
 	" GetConnectedSynchronizersRequest\x12\x14\n" +
 	"\x05party\x18\x01 \x01(\tR\x05party\x12%\n" +
 	"\x0eparticipant_id\x18\x02 \x01(\tR\rparticipantId\x120\n" +
@@ -1064,19 +1607,64 @@ const file_com_daml_ledger_api_v2_state_service_proto_rawDesc = "" +
 	"recordTime\x12'\n" +
 	"\x0fsynchronizer_id\x18\x02 \x01(\tR\x0esynchronizerId\";\n" +
 	"!ConvertRecordTimeToOffsetResponse\x12\x16\n" +
-	"\x06offset\x18\x01 \x01(\x03R\x06offset*\xb7\x01\n" +
+	"\x06offset\x18\x01 \x01(\x03R\x06offset\"\x81\x02\n" +
+	"\x17GetHostedPartiesRequest\x12-\n" +
+	"\x10hosted_at_offset\x18\x01 \x01(\x03H\x00R\x0ehostedAtOffset\x88\x01\x01\x12C\n" +
+	"\x06filter\x18\x02 \x01(\v2+.com.daml.ledger.api.v2.HostedPartiesFilterR\x06filter\x12?\n" +
+	"\x19stream_continuation_token\x18\x03 \x01(\fH\x01R\x17streamContinuationToken\x88\x01\x01B\x13\n" +
+	"\x11_hosted_at_offsetB\x1c\n" +
+	"\x1a_stream_continuation_token\"\x94\x02\n" +
+	"\x1bGetHostedPartiesPageRequest\x12-\n" +
+	"\x10hosted_at_offset\x18\x01 \x01(\x03H\x00R\x0ehostedAtOffset\x88\x01\x01\x12C\n" +
+	"\x06filter\x18\x02 \x01(\v2+.com.daml.ledger.api.v2.HostedPartiesFilterR\x06filter\x12\"\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\fH\x01R\tpageToken\x88\x01\x01\x12'\n" +
+	"\rmax_page_size\x18\x04 \x01(\x05H\x02R\vmaxPageSize\x88\x01\x01B\x13\n" +
+	"\x11_hosted_at_offsetB\r\n" +
+	"\v_page_tokenB\x10\n" +
+	"\x0e_max_page_size\"\x99\x01\n" +
+	"\x13HostedPartiesFilter\x12!\n" +
+	"\fparty_filter\x18\x01 \x03(\tR\vpartyFilter\x12)\n" +
+	"\x10all_participants\x18\x02 \x01(\bR\x0fallParticipants\x124\n" +
+	"\x16synchronizer_id_filter\x18\x03 \x03(\tR\x14synchronizerIdFilter\"\xc8\x01\n" +
+	"\x18GetHostedPartiesResponse\x12F\n" +
+	"\fhosted_party\x18\x01 \x01(\v2#.com.daml.ledger.api.v2.HostedPartyR\vhostedParty\x12(\n" +
+	"\x10hosted_at_offset\x18\x02 \x01(\x03R\x0ehostedAtOffset\x12:\n" +
+	"\x19stream_continuation_token\x18\x03 \x01(\fR\x17streamContinuationToken\"\xd5\x01\n" +
+	"\x1cGetHostedPartiesPageResponse\x12J\n" +
+	"\x0ehosted_parties\x18\x01 \x03(\v2#.com.daml.ledger.api.v2.HostedPartyR\rhostedParties\x12(\n" +
+	"\x10hosted_at_offset\x18\x02 \x01(\x03R\x0ehostedAtOffset\x12+\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\fH\x00R\rnextPageToken\x88\x01\x01B\x12\n" +
+	"\x10_next_page_token\"\x82\x01\n" +
+	"\vHostedParty\x12\x14\n" +
+	"\x05party\x18\x01 \x01(\tR\x05party\x12]\n" +
+	"\x14hosting_participants\x18\x02 \x03(\v2*.com.daml.ledger.api.v2.HostingParticipantR\x13hostingParticipants\"\xea\x02\n" +
+	"\x12HostingParticipant\x12%\n" +
+	"\x0eparticipant_id\x18\x01 \x01(\tR\rparticipantId\x12'\n" +
+	"\x0fsynchronizer_id\x18\x02 \x01(\tR\x0esynchronizerId\x12;\n" +
+	"\vrecord_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"recordTime\x12\x16\n" +
+	"\x06offset\x18\x04 \x01(\x03R\x06offset\x12d\n" +
+	"\x16participant_permission\x18\x05 \x01(\x0e2-.com.daml.ledger.api.v2.ParticipantPermissionR\x15participantPermission\x12I\n" +
+	"\rhosting_state\x18\x06 \x01(\x0e2$.com.daml.ledger.api.v2.HostingStateR\fhostingState*\xb7\x01\n" +
 	"\x15ParticipantPermission\x12&\n" +
 	"\"PARTICIPANT_PERMISSION_UNSPECIFIED\x10\x00\x12%\n" +
 	"!PARTICIPANT_PERMISSION_SUBMISSION\x10\x01\x12'\n" +
 	"#PARTICIPANT_PERMISSION_CONFIRMATION\x10\x02\x12&\n" +
-	"\"PARTICIPANT_PERMISSION_OBSERVATION\x10\x032\xb2\x06\n" +
+	"\"PARTICIPANT_PERMISSION_OBSERVATION\x10\x03*e\n" +
+	"\fHostingState\x12\x1d\n" +
+	"\x19HOSTING_STATE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18HOSTING_STATE_ONBOARDING\x10\x01\x12\x18\n" +
+	"\x14HOSTING_STATE_ACTIVE\x10\x022\xaf\b\n" +
 	"\fStateService\x12}\n" +
 	"\x12GetActiveContracts\x121.com.daml.ledger.api.v2.GetActiveContractsRequest\x1a2.com.daml.ledger.api.v2.GetActiveContractsResponse0\x01\x12\x87\x01\n" +
 	"\x16GetActiveContractsPage\x125.com.daml.ledger.api.v2.GetActiveContractsPageRequest\x1a6.com.daml.ledger.api.v2.GetActiveContractsPageResponse\x12\x90\x01\n" +
 	"\x19GetConnectedSynchronizers\x128.com.daml.ledger.api.v2.GetConnectedSynchronizersRequest\x1a9.com.daml.ledger.api.v2.GetConnectedSynchronizersResponse\x12i\n" +
 	"\fGetLedgerEnd\x12+.com.daml.ledger.api.v2.GetLedgerEndRequest\x1a,.com.daml.ledger.api.v2.GetLedgerEndResponse\x12\x87\x01\n" +
 	"\x16GetLatestPrunedOffsets\x125.com.daml.ledger.api.v2.GetLatestPrunedOffsetsRequest\x1a6.com.daml.ledger.api.v2.GetLatestPrunedOffsetsResponse\x12\x90\x01\n" +
-	"\x19ConvertRecordTimeToOffset\x128.com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest\x1a9.com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponseB\x90\x01\n" +
+	"\x19ConvertRecordTimeToOffset\x128.com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest\x1a9.com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponse\x12w\n" +
+	"\x10GetHostedParties\x12/.com.daml.ledger.api.v2.GetHostedPartiesRequest\x1a0.com.daml.ledger.api.v2.GetHostedPartiesResponse0\x01\x12\x81\x01\n" +
+	"\x14GetHostedPartiesPage\x123.com.daml.ledger.api.v2.GetHostedPartiesPageRequest\x1a4.com.daml.ledger.api.v2.GetHostedPartiesPageResponseB\x90\x01\n" +
 	"\x16com.daml.ledger.api.v2B\x16StateServiceOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\xaa\x02\x16Com.Daml.Ledger.Api.V2b\x06proto3"
 
 var (
@@ -1091,65 +1679,88 @@ func file_com_daml_ledger_api_v2_state_service_proto_rawDescGZIP() []byte {
 	return file_com_daml_ledger_api_v2_state_service_proto_rawDescData
 }
 
-var file_com_daml_ledger_api_v2_state_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_com_daml_ledger_api_v2_state_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_com_daml_ledger_api_v2_state_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_com_daml_ledger_api_v2_state_service_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_com_daml_ledger_api_v2_state_service_proto_goTypes = []any{
 	(ParticipantPermission)(0),                                      // 0: com.daml.ledger.api.v2.ParticipantPermission
-	(*GetActiveContractsRequest)(nil),                               // 1: com.daml.ledger.api.v2.GetActiveContractsRequest
-	(*GetActiveContractsPageRequest)(nil),                           // 2: com.daml.ledger.api.v2.GetActiveContractsPageRequest
-	(*GetActiveContractsResponse)(nil),                              // 3: com.daml.ledger.api.v2.GetActiveContractsResponse
-	(*GetActiveContractsPageResponse)(nil),                          // 4: com.daml.ledger.api.v2.GetActiveContractsPageResponse
-	(*ActiveContract)(nil),                                          // 5: com.daml.ledger.api.v2.ActiveContract
-	(*IncompleteUnassigned)(nil),                                    // 6: com.daml.ledger.api.v2.IncompleteUnassigned
-	(*IncompleteAssigned)(nil),                                      // 7: com.daml.ledger.api.v2.IncompleteAssigned
-	(*GetConnectedSynchronizersRequest)(nil),                        // 8: com.daml.ledger.api.v2.GetConnectedSynchronizersRequest
-	(*GetConnectedSynchronizersResponse)(nil),                       // 9: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse
-	(*GetLedgerEndRequest)(nil),                                     // 10: com.daml.ledger.api.v2.GetLedgerEndRequest
-	(*GetLedgerEndResponse)(nil),                                    // 11: com.daml.ledger.api.v2.GetLedgerEndResponse
-	(*GetLatestPrunedOffsetsRequest)(nil),                           // 12: com.daml.ledger.api.v2.GetLatestPrunedOffsetsRequest
-	(*GetLatestPrunedOffsetsResponse)(nil),                          // 13: com.daml.ledger.api.v2.GetLatestPrunedOffsetsResponse
-	(*ConvertRecordTimeToOffsetRequest)(nil),                        // 14: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest
-	(*ConvertRecordTimeToOffsetResponse)(nil),                       // 15: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponse
-	(*GetConnectedSynchronizersResponse_ConnectedSynchronizer)(nil), // 16: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer
-	(*EventFormat)(nil),                                             // 17: com.daml.ledger.api.v2.EventFormat
-	(*CreatedEvent)(nil),                                            // 18: com.daml.ledger.api.v2.CreatedEvent
-	(*UnassignedEvent)(nil),                                         // 19: com.daml.ledger.api.v2.UnassignedEvent
-	(*AssignedEvent)(nil),                                           // 20: com.daml.ledger.api.v2.AssignedEvent
-	(*SynchronizerTime)(nil),                                        // 21: com.daml.ledger.api.v2.SynchronizerTime
-	(*timestamppb.Timestamp)(nil),                                   // 22: google.protobuf.Timestamp
+	(HostingState)(0),                                               // 1: com.daml.ledger.api.v2.HostingState
+	(*GetActiveContractsRequest)(nil),                               // 2: com.daml.ledger.api.v2.GetActiveContractsRequest
+	(*GetActiveContractsPageRequest)(nil),                           // 3: com.daml.ledger.api.v2.GetActiveContractsPageRequest
+	(*GetActiveContractsResponse)(nil),                              // 4: com.daml.ledger.api.v2.GetActiveContractsResponse
+	(*GetActiveContractsPageResponse)(nil),                          // 5: com.daml.ledger.api.v2.GetActiveContractsPageResponse
+	(*ActiveContract)(nil),                                          // 6: com.daml.ledger.api.v2.ActiveContract
+	(*IncompleteUnassigned)(nil),                                    // 7: com.daml.ledger.api.v2.IncompleteUnassigned
+	(*IncompleteAssigned)(nil),                                      // 8: com.daml.ledger.api.v2.IncompleteAssigned
+	(*GetConnectedSynchronizersRequest)(nil),                        // 9: com.daml.ledger.api.v2.GetConnectedSynchronizersRequest
+	(*GetConnectedSynchronizersResponse)(nil),                       // 10: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse
+	(*GetLedgerEndRequest)(nil),                                     // 11: com.daml.ledger.api.v2.GetLedgerEndRequest
+	(*GetLedgerEndResponse)(nil),                                    // 12: com.daml.ledger.api.v2.GetLedgerEndResponse
+	(*GetLatestPrunedOffsetsRequest)(nil),                           // 13: com.daml.ledger.api.v2.GetLatestPrunedOffsetsRequest
+	(*GetLatestPrunedOffsetsResponse)(nil),                          // 14: com.daml.ledger.api.v2.GetLatestPrunedOffsetsResponse
+	(*ConvertRecordTimeToOffsetRequest)(nil),                        // 15: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest
+	(*ConvertRecordTimeToOffsetResponse)(nil),                       // 16: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponse
+	(*GetHostedPartiesRequest)(nil),                                 // 17: com.daml.ledger.api.v2.GetHostedPartiesRequest
+	(*GetHostedPartiesPageRequest)(nil),                             // 18: com.daml.ledger.api.v2.GetHostedPartiesPageRequest
+	(*HostedPartiesFilter)(nil),                                     // 19: com.daml.ledger.api.v2.HostedPartiesFilter
+	(*GetHostedPartiesResponse)(nil),                                // 20: com.daml.ledger.api.v2.GetHostedPartiesResponse
+	(*GetHostedPartiesPageResponse)(nil),                            // 21: com.daml.ledger.api.v2.GetHostedPartiesPageResponse
+	(*HostedParty)(nil),                                             // 22: com.daml.ledger.api.v2.HostedParty
+	(*HostingParticipant)(nil),                                      // 23: com.daml.ledger.api.v2.HostingParticipant
+	(*GetConnectedSynchronizersResponse_ConnectedSynchronizer)(nil), // 24: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer
+	(*EventFormat)(nil),                                             // 25: com.daml.ledger.api.v2.EventFormat
+	(*CreatedEvent)(nil),                                            // 26: com.daml.ledger.api.v2.CreatedEvent
+	(*timestamppb.Timestamp)(nil),                                   // 27: google.protobuf.Timestamp
+	(*UnassignedEvent)(nil),                                         // 28: com.daml.ledger.api.v2.UnassignedEvent
+	(*AssignedEvent)(nil),                                           // 29: com.daml.ledger.api.v2.AssignedEvent
+	(*SynchronizerTime)(nil),                                        // 30: com.daml.ledger.api.v2.SynchronizerTime
 }
 var file_com_daml_ledger_api_v2_state_service_proto_depIdxs = []int32{
-	17, // 0: com.daml.ledger.api.v2.GetActiveContractsRequest.event_format:type_name -> com.daml.ledger.api.v2.EventFormat
-	17, // 1: com.daml.ledger.api.v2.GetActiveContractsPageRequest.event_format:type_name -> com.daml.ledger.api.v2.EventFormat
-	5,  // 2: com.daml.ledger.api.v2.GetActiveContractsResponse.active_contract:type_name -> com.daml.ledger.api.v2.ActiveContract
-	6,  // 3: com.daml.ledger.api.v2.GetActiveContractsResponse.incomplete_unassigned:type_name -> com.daml.ledger.api.v2.IncompleteUnassigned
-	7,  // 4: com.daml.ledger.api.v2.GetActiveContractsResponse.incomplete_assigned:type_name -> com.daml.ledger.api.v2.IncompleteAssigned
-	3,  // 5: com.daml.ledger.api.v2.GetActiveContractsPageResponse.active_contracts:type_name -> com.daml.ledger.api.v2.GetActiveContractsResponse
-	18, // 6: com.daml.ledger.api.v2.ActiveContract.created_event:type_name -> com.daml.ledger.api.v2.CreatedEvent
-	18, // 7: com.daml.ledger.api.v2.IncompleteUnassigned.created_event:type_name -> com.daml.ledger.api.v2.CreatedEvent
-	19, // 8: com.daml.ledger.api.v2.IncompleteUnassigned.unassigned_event:type_name -> com.daml.ledger.api.v2.UnassignedEvent
-	20, // 9: com.daml.ledger.api.v2.IncompleteAssigned.assigned_event:type_name -> com.daml.ledger.api.v2.AssignedEvent
-	16, // 10: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.connected_synchronizers:type_name -> com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer
-	21, // 11: com.daml.ledger.api.v2.GetLedgerEndResponse.synchronizer_times:type_name -> com.daml.ledger.api.v2.SynchronizerTime
-	22, // 12: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest.record_time:type_name -> google.protobuf.Timestamp
-	0,  // 13: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer.permission:type_name -> com.daml.ledger.api.v2.ParticipantPermission
-	1,  // 14: com.daml.ledger.api.v2.StateService.GetActiveContracts:input_type -> com.daml.ledger.api.v2.GetActiveContractsRequest
-	2,  // 15: com.daml.ledger.api.v2.StateService.GetActiveContractsPage:input_type -> com.daml.ledger.api.v2.GetActiveContractsPageRequest
-	8,  // 16: com.daml.ledger.api.v2.StateService.GetConnectedSynchronizers:input_type -> com.daml.ledger.api.v2.GetConnectedSynchronizersRequest
-	10, // 17: com.daml.ledger.api.v2.StateService.GetLedgerEnd:input_type -> com.daml.ledger.api.v2.GetLedgerEndRequest
-	12, // 18: com.daml.ledger.api.v2.StateService.GetLatestPrunedOffsets:input_type -> com.daml.ledger.api.v2.GetLatestPrunedOffsetsRequest
-	14, // 19: com.daml.ledger.api.v2.StateService.ConvertRecordTimeToOffset:input_type -> com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest
-	3,  // 20: com.daml.ledger.api.v2.StateService.GetActiveContracts:output_type -> com.daml.ledger.api.v2.GetActiveContractsResponse
-	4,  // 21: com.daml.ledger.api.v2.StateService.GetActiveContractsPage:output_type -> com.daml.ledger.api.v2.GetActiveContractsPageResponse
-	9,  // 22: com.daml.ledger.api.v2.StateService.GetConnectedSynchronizers:output_type -> com.daml.ledger.api.v2.GetConnectedSynchronizersResponse
-	11, // 23: com.daml.ledger.api.v2.StateService.GetLedgerEnd:output_type -> com.daml.ledger.api.v2.GetLedgerEndResponse
-	13, // 24: com.daml.ledger.api.v2.StateService.GetLatestPrunedOffsets:output_type -> com.daml.ledger.api.v2.GetLatestPrunedOffsetsResponse
-	15, // 25: com.daml.ledger.api.v2.StateService.ConvertRecordTimeToOffset:output_type -> com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponse
-	20, // [20:26] is the sub-list for method output_type
-	14, // [14:20] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	25, // 0: com.daml.ledger.api.v2.GetActiveContractsRequest.event_format:type_name -> com.daml.ledger.api.v2.EventFormat
+	25, // 1: com.daml.ledger.api.v2.GetActiveContractsPageRequest.event_format:type_name -> com.daml.ledger.api.v2.EventFormat
+	6,  // 2: com.daml.ledger.api.v2.GetActiveContractsResponse.active_contract:type_name -> com.daml.ledger.api.v2.ActiveContract
+	7,  // 3: com.daml.ledger.api.v2.GetActiveContractsResponse.incomplete_unassigned:type_name -> com.daml.ledger.api.v2.IncompleteUnassigned
+	8,  // 4: com.daml.ledger.api.v2.GetActiveContractsResponse.incomplete_assigned:type_name -> com.daml.ledger.api.v2.IncompleteAssigned
+	4,  // 5: com.daml.ledger.api.v2.GetActiveContractsPageResponse.active_contracts:type_name -> com.daml.ledger.api.v2.GetActiveContractsResponse
+	26, // 6: com.daml.ledger.api.v2.ActiveContract.created_event:type_name -> com.daml.ledger.api.v2.CreatedEvent
+	27, // 7: com.daml.ledger.api.v2.ActiveContract.record_time:type_name -> google.protobuf.Timestamp
+	26, // 8: com.daml.ledger.api.v2.IncompleteUnassigned.created_event:type_name -> com.daml.ledger.api.v2.CreatedEvent
+	28, // 9: com.daml.ledger.api.v2.IncompleteUnassigned.unassigned_event:type_name -> com.daml.ledger.api.v2.UnassignedEvent
+	27, // 10: com.daml.ledger.api.v2.IncompleteUnassigned.record_time:type_name -> google.protobuf.Timestamp
+	29, // 11: com.daml.ledger.api.v2.IncompleteAssigned.assigned_event:type_name -> com.daml.ledger.api.v2.AssignedEvent
+	27, // 12: com.daml.ledger.api.v2.IncompleteAssigned.record_time:type_name -> google.protobuf.Timestamp
+	24, // 13: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.connected_synchronizers:type_name -> com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer
+	30, // 14: com.daml.ledger.api.v2.GetLedgerEndResponse.synchronizer_times:type_name -> com.daml.ledger.api.v2.SynchronizerTime
+	27, // 15: com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest.record_time:type_name -> google.protobuf.Timestamp
+	19, // 16: com.daml.ledger.api.v2.GetHostedPartiesRequest.filter:type_name -> com.daml.ledger.api.v2.HostedPartiesFilter
+	19, // 17: com.daml.ledger.api.v2.GetHostedPartiesPageRequest.filter:type_name -> com.daml.ledger.api.v2.HostedPartiesFilter
+	22, // 18: com.daml.ledger.api.v2.GetHostedPartiesResponse.hosted_party:type_name -> com.daml.ledger.api.v2.HostedParty
+	22, // 19: com.daml.ledger.api.v2.GetHostedPartiesPageResponse.hosted_parties:type_name -> com.daml.ledger.api.v2.HostedParty
+	23, // 20: com.daml.ledger.api.v2.HostedParty.hosting_participants:type_name -> com.daml.ledger.api.v2.HostingParticipant
+	27, // 21: com.daml.ledger.api.v2.HostingParticipant.record_time:type_name -> google.protobuf.Timestamp
+	0,  // 22: com.daml.ledger.api.v2.HostingParticipant.participant_permission:type_name -> com.daml.ledger.api.v2.ParticipantPermission
+	1,  // 23: com.daml.ledger.api.v2.HostingParticipant.hosting_state:type_name -> com.daml.ledger.api.v2.HostingState
+	0,  // 24: com.daml.ledger.api.v2.GetConnectedSynchronizersResponse.ConnectedSynchronizer.permission:type_name -> com.daml.ledger.api.v2.ParticipantPermission
+	2,  // 25: com.daml.ledger.api.v2.StateService.GetActiveContracts:input_type -> com.daml.ledger.api.v2.GetActiveContractsRequest
+	3,  // 26: com.daml.ledger.api.v2.StateService.GetActiveContractsPage:input_type -> com.daml.ledger.api.v2.GetActiveContractsPageRequest
+	9,  // 27: com.daml.ledger.api.v2.StateService.GetConnectedSynchronizers:input_type -> com.daml.ledger.api.v2.GetConnectedSynchronizersRequest
+	11, // 28: com.daml.ledger.api.v2.StateService.GetLedgerEnd:input_type -> com.daml.ledger.api.v2.GetLedgerEndRequest
+	13, // 29: com.daml.ledger.api.v2.StateService.GetLatestPrunedOffsets:input_type -> com.daml.ledger.api.v2.GetLatestPrunedOffsetsRequest
+	15, // 30: com.daml.ledger.api.v2.StateService.ConvertRecordTimeToOffset:input_type -> com.daml.ledger.api.v2.ConvertRecordTimeToOffsetRequest
+	17, // 31: com.daml.ledger.api.v2.StateService.GetHostedParties:input_type -> com.daml.ledger.api.v2.GetHostedPartiesRequest
+	18, // 32: com.daml.ledger.api.v2.StateService.GetHostedPartiesPage:input_type -> com.daml.ledger.api.v2.GetHostedPartiesPageRequest
+	4,  // 33: com.daml.ledger.api.v2.StateService.GetActiveContracts:output_type -> com.daml.ledger.api.v2.GetActiveContractsResponse
+	5,  // 34: com.daml.ledger.api.v2.StateService.GetActiveContractsPage:output_type -> com.daml.ledger.api.v2.GetActiveContractsPageResponse
+	10, // 35: com.daml.ledger.api.v2.StateService.GetConnectedSynchronizers:output_type -> com.daml.ledger.api.v2.GetConnectedSynchronizersResponse
+	12, // 36: com.daml.ledger.api.v2.StateService.GetLedgerEnd:output_type -> com.daml.ledger.api.v2.GetLedgerEndResponse
+	14, // 37: com.daml.ledger.api.v2.StateService.GetLatestPrunedOffsets:output_type -> com.daml.ledger.api.v2.GetLatestPrunedOffsetsResponse
+	16, // 38: com.daml.ledger.api.v2.StateService.ConvertRecordTimeToOffset:output_type -> com.daml.ledger.api.v2.ConvertRecordTimeToOffsetResponse
+	20, // 39: com.daml.ledger.api.v2.StateService.GetHostedParties:output_type -> com.daml.ledger.api.v2.GetHostedPartiesResponse
+	21, // 40: com.daml.ledger.api.v2.StateService.GetHostedPartiesPage:output_type -> com.daml.ledger.api.v2.GetHostedPartiesPageResponse
+	33, // [33:41] is the sub-list for method output_type
+	25, // [25:33] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_com_daml_ledger_api_v2_state_service_proto_init() }
@@ -1169,13 +1780,16 @@ func file_com_daml_ledger_api_v2_state_service_proto_init() {
 		(*GetActiveContractsResponse_IncompleteAssigned)(nil),
 	}
 	file_com_daml_ledger_api_v2_state_service_proto_msgTypes[3].OneofWrappers = []any{}
+	file_com_daml_ledger_api_v2_state_service_proto_msgTypes[15].OneofWrappers = []any{}
+	file_com_daml_ledger_api_v2_state_service_proto_msgTypes[16].OneofWrappers = []any{}
+	file_com_daml_ledger_api_v2_state_service_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_daml_ledger_api_v2_state_service_proto_rawDesc), len(file_com_daml_ledger_api_v2_state_service_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   16,
+			NumEnums:      2,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

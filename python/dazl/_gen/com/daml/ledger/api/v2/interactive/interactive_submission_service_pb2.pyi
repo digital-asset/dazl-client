@@ -9,6 +9,7 @@ from .. import crypto_pb2 as _crypto_pb2
 from . import interactive_submission_common_data_pb2 as _interactive_submission_common_data_pb2
 from .transaction.v1 import interactive_submission_data_pb2 as _interactive_submission_data_pb2
 from .. import package_reference_pb2 as _package_reference_pb2
+from .. import size_config_options_pb2 as _size_config_options_pb2
 from .. import transaction_pb2 as _transaction_pb2
 from .. import transaction_filter_pb2 as _transaction_filter_pb2
 from .. import value_pb2 as _value_pb2
@@ -77,7 +78,7 @@ class CostEstimation(_message.Message):
     def __init__(self, estimation_timestamp: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., confirmation_request_traffic_cost_estimation: _Optional[int] = ..., confirmation_response_traffic_cost_estimation: _Optional[int] = ..., total_traffic_cost_estimation: _Optional[int] = ..., reassignment_costs: _Optional[_Iterable[_Union[ReassignmentCost, _Mapping]]] = ...) -> None: ...
 
 class PrepareSubmissionRequest(_message.Message):
-    __slots__ = ("user_id", "command_id", "commands", "min_ledger_time", "max_record_time", "act_as", "read_as", "disclosed_contracts", "synchronizer_id", "package_id_selection_preference", "verbose_hashing", "prefetch_contract_keys", "estimate_traffic_cost", "hashing_scheme_version", "taps_max_passes")
+    __slots__ = ("user_id", "command_id", "commands", "min_ledger_time", "max_record_time", "act_as", "read_as", "disclosed_contracts", "synchronizer_id", "package_id_selection_preference", "verbose_hashing", "prefetch_contract_keys", "estimate_traffic_cost", "hashing_scheme_version", "taps_max_passes", "account_id")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     COMMAND_ID_FIELD_NUMBER: _ClassVar[int]
     COMMANDS_FIELD_NUMBER: _ClassVar[int]
@@ -93,6 +94,7 @@ class PrepareSubmissionRequest(_message.Message):
     ESTIMATE_TRAFFIC_COST_FIELD_NUMBER: _ClassVar[int]
     HASHING_SCHEME_VERSION_FIELD_NUMBER: _ClassVar[int]
     TAPS_MAX_PASSES_FIELD_NUMBER: _ClassVar[int]
+    ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
     user_id: str
     command_id: str
     commands: _containers.RepeatedCompositeFieldContainer[_commands_pb2.Command]
@@ -108,7 +110,8 @@ class PrepareSubmissionRequest(_message.Message):
     estimate_traffic_cost: CostEstimationHints
     hashing_scheme_version: HashingSchemeVersion
     taps_max_passes: int
-    def __init__(self, user_id: _Optional[str] = ..., command_id: _Optional[str] = ..., commands: _Optional[_Iterable[_Union[_commands_pb2.Command, _Mapping]]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., max_record_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., act_as: _Optional[_Iterable[str]] = ..., read_as: _Optional[_Iterable[str]] = ..., disclosed_contracts: _Optional[_Iterable[_Union[_commands_pb2.DisclosedContract, _Mapping]]] = ..., synchronizer_id: _Optional[str] = ..., package_id_selection_preference: _Optional[_Iterable[str]] = ..., verbose_hashing: _Optional[bool] = ..., prefetch_contract_keys: _Optional[_Iterable[_Union[_commands_pb2.PrefetchContractKey, _Mapping]]] = ..., estimate_traffic_cost: _Optional[_Union[CostEstimationHints, _Mapping]] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., taps_max_passes: _Optional[int] = ...) -> None: ...
+    account_id: str
+    def __init__(self, user_id: _Optional[str] = ..., command_id: _Optional[str] = ..., commands: _Optional[_Iterable[_Union[_commands_pb2.Command, _Mapping]]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., max_record_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., act_as: _Optional[_Iterable[str]] = ..., read_as: _Optional[_Iterable[str]] = ..., disclosed_contracts: _Optional[_Iterable[_Union[_commands_pb2.DisclosedContract, _Mapping]]] = ..., synchronizer_id: _Optional[str] = ..., package_id_selection_preference: _Optional[_Iterable[str]] = ..., verbose_hashing: _Optional[bool] = ..., prefetch_contract_keys: _Optional[_Iterable[_Union[_commands_pb2.PrefetchContractKey, _Mapping]]] = ..., estimate_traffic_cost: _Optional[_Union[CostEstimationHints, _Mapping]] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., taps_max_passes: _Optional[int] = ..., account_id: _Optional[str] = ...) -> None: ...
 
 class PrepareSubmissionResponse(_message.Message):
     __slots__ = ("prepared_transaction", "prepared_transaction_hash", "hashing_scheme_version", "hashing_details", "cost_estimation")
@@ -139,7 +142,7 @@ class PartySignatures(_message.Message):
     def __init__(self, signatures: _Optional[_Iterable[_Union[SinglePartySignatures, _Mapping]]] = ...) -> None: ...
 
 class ExecuteSubmissionRequest(_message.Message):
-    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time")
+    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time", "account_id")
     PREPARED_TRANSACTION_FIELD_NUMBER: _ClassVar[int]
     PARTY_SIGNATURES_FIELD_NUMBER: _ClassVar[int]
     DEDUPLICATION_DURATION_FIELD_NUMBER: _ClassVar[int]
@@ -148,6 +151,7 @@ class ExecuteSubmissionRequest(_message.Message):
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     HASHING_SCHEME_VERSION_FIELD_NUMBER: _ClassVar[int]
     MIN_LEDGER_TIME_FIELD_NUMBER: _ClassVar[int]
+    ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
     prepared_transaction: PreparedTransaction
     party_signatures: PartySignatures
     deduplication_duration: _duration_pb2.Duration
@@ -156,14 +160,15 @@ class ExecuteSubmissionRequest(_message.Message):
     user_id: str
     hashing_scheme_version: HashingSchemeVersion
     min_ledger_time: MinLedgerTime
-    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ...) -> None: ...
+    account_id: str
+    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., account_id: _Optional[str] = ...) -> None: ...
 
 class ExecuteSubmissionResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 
 class ExecuteSubmissionAndWaitRequest(_message.Message):
-    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time")
+    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time", "account_id")
     PREPARED_TRANSACTION_FIELD_NUMBER: _ClassVar[int]
     PARTY_SIGNATURES_FIELD_NUMBER: _ClassVar[int]
     DEDUPLICATION_DURATION_FIELD_NUMBER: _ClassVar[int]
@@ -172,6 +177,7 @@ class ExecuteSubmissionAndWaitRequest(_message.Message):
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     HASHING_SCHEME_VERSION_FIELD_NUMBER: _ClassVar[int]
     MIN_LEDGER_TIME_FIELD_NUMBER: _ClassVar[int]
+    ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
     prepared_transaction: PreparedTransaction
     party_signatures: PartySignatures
     deduplication_duration: _duration_pb2.Duration
@@ -180,7 +186,8 @@ class ExecuteSubmissionAndWaitRequest(_message.Message):
     user_id: str
     hashing_scheme_version: HashingSchemeVersion
     min_ledger_time: MinLedgerTime
-    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ...) -> None: ...
+    account_id: str
+    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., account_id: _Optional[str] = ...) -> None: ...
 
 class ExecuteSubmissionAndWaitResponse(_message.Message):
     __slots__ = ("update_id", "completion_offset")
@@ -191,7 +198,7 @@ class ExecuteSubmissionAndWaitResponse(_message.Message):
     def __init__(self, update_id: _Optional[str] = ..., completion_offset: _Optional[int] = ...) -> None: ...
 
 class ExecuteSubmissionAndWaitForTransactionRequest(_message.Message):
-    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time", "transaction_format")
+    __slots__ = ("prepared_transaction", "party_signatures", "deduplication_duration", "deduplication_offset", "submission_id", "user_id", "hashing_scheme_version", "min_ledger_time", "transaction_format", "account_id")
     PREPARED_TRANSACTION_FIELD_NUMBER: _ClassVar[int]
     PARTY_SIGNATURES_FIELD_NUMBER: _ClassVar[int]
     DEDUPLICATION_DURATION_FIELD_NUMBER: _ClassVar[int]
@@ -201,6 +208,7 @@ class ExecuteSubmissionAndWaitForTransactionRequest(_message.Message):
     HASHING_SCHEME_VERSION_FIELD_NUMBER: _ClassVar[int]
     MIN_LEDGER_TIME_FIELD_NUMBER: _ClassVar[int]
     TRANSACTION_FORMAT_FIELD_NUMBER: _ClassVar[int]
+    ACCOUNT_ID_FIELD_NUMBER: _ClassVar[int]
     prepared_transaction: PreparedTransaction
     party_signatures: PartySignatures
     deduplication_duration: _duration_pb2.Duration
@@ -210,7 +218,8 @@ class ExecuteSubmissionAndWaitForTransactionRequest(_message.Message):
     hashing_scheme_version: HashingSchemeVersion
     min_ledger_time: MinLedgerTime
     transaction_format: _transaction_filter_pb2.TransactionFormat
-    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., transaction_format: _Optional[_Union[_transaction_filter_pb2.TransactionFormat, _Mapping]] = ...) -> None: ...
+    account_id: str
+    def __init__(self, prepared_transaction: _Optional[_Union[PreparedTransaction, _Mapping]] = ..., party_signatures: _Optional[_Union[PartySignatures, _Mapping]] = ..., deduplication_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., deduplication_offset: _Optional[int] = ..., submission_id: _Optional[str] = ..., user_id: _Optional[str] = ..., hashing_scheme_version: _Optional[_Union[HashingSchemeVersion, str]] = ..., min_ledger_time: _Optional[_Union[MinLedgerTime, _Mapping]] = ..., transaction_format: _Optional[_Union[_transaction_filter_pb2.TransactionFormat, _Mapping]] = ..., account_id: _Optional[str] = ...) -> None: ...
 
 class ExecuteSubmissionAndWaitForTransactionResponse(_message.Message):
     __slots__ = ("transaction",)

@@ -9,6 +9,7 @@
 package admin
 
 import (
+	_ "github.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -120,6 +121,8 @@ type Right struct {
 	//	*Right_CanExecuteAs_
 	//	*Right_CanExecuteAsAnyParty_
 	//	*Right_CanActAsAnyParty_
+	//	*Right_CanDebitTrafficFrom_
+	//	*Right_CanDebitTrafficFromAnyAccount_
 	Kind          isRight_Kind `protobuf_oneof:"kind"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -234,6 +237,24 @@ func (x *Right) GetCanActAsAnyParty() *Right_CanActAsAnyParty {
 	return nil
 }
 
+func (x *Right) GetCanDebitTrafficFrom() *Right_CanDebitTrafficFrom {
+	if x != nil {
+		if x, ok := x.Kind.(*Right_CanDebitTrafficFrom_); ok {
+			return x.CanDebitTrafficFrom
+		}
+	}
+	return nil
+}
+
+func (x *Right) GetCanDebitTrafficFromAnyAccount() *Right_CanDebitTrafficFromAnyAccount {
+	if x != nil {
+		if x, ok := x.Kind.(*Right_CanDebitTrafficFromAnyAccount_); ok {
+			return x.CanDebitTrafficFromAnyAccount
+		}
+	}
+	return nil
+}
+
 type isRight_Kind interface {
 	isRight_Kind()
 }
@@ -270,6 +291,14 @@ type Right_CanActAsAnyParty_ struct {
 	CanActAsAnyParty *Right_CanActAsAnyParty `protobuf:"bytes,8,opt,name=can_act_as_any_party,json=canActAsAnyParty,proto3,oneof"`
 }
 
+type Right_CanDebitTrafficFrom_ struct {
+	CanDebitTrafficFrom *Right_CanDebitTrafficFrom `protobuf:"bytes,9,opt,name=can_debit_traffic_from,json=canDebitTrafficFrom,proto3,oneof"`
+}
+
+type Right_CanDebitTrafficFromAnyAccount_ struct {
+	CanDebitTrafficFromAnyAccount *Right_CanDebitTrafficFromAnyAccount `protobuf:"bytes,10,opt,name=can_debit_traffic_from_any_account,json=canDebitTrafficFromAnyAccount,proto3,oneof"`
+}
+
 func (*Right_ParticipantAdmin_) isRight_Kind() {}
 
 func (*Right_CanActAs_) isRight_Kind() {}
@@ -285,6 +314,10 @@ func (*Right_CanExecuteAs_) isRight_Kind() {}
 func (*Right_CanExecuteAsAnyParty_) isRight_Kind() {}
 
 func (*Right_CanActAsAnyParty_) isRight_Kind() {}
+
+func (*Right_CanDebitTrafficFrom_) isRight_Kind() {}
+
+func (*Right_CanDebitTrafficFromAnyAccount_) isRight_Kind() {}
 
 type CreateUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1486,18 +1519,99 @@ func (*Right_CanActAsAnyParty) Descriptor() ([]byte, []int) {
 	return file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDescGZIP(), []int{1, 7}
 }
 
+type Right_CanDebitTrafficFrom struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Right_CanDebitTrafficFrom) Reset() {
+	*x = Right_CanDebitTrafficFrom{}
+	mi := &file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Right_CanDebitTrafficFrom) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Right_CanDebitTrafficFrom) ProtoMessage() {}
+
+func (x *Right_CanDebitTrafficFrom) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Right_CanDebitTrafficFrom.ProtoReflect.Descriptor instead.
+func (*Right_CanDebitTrafficFrom) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDescGZIP(), []int{1, 8}
+}
+
+func (x *Right_CanDebitTrafficFrom) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type Right_CanDebitTrafficFromAnyAccount struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Right_CanDebitTrafficFromAnyAccount) Reset() {
+	*x = Right_CanDebitTrafficFromAnyAccount{}
+	mi := &file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Right_CanDebitTrafficFromAnyAccount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Right_CanDebitTrafficFromAnyAccount) ProtoMessage() {}
+
+func (x *Right_CanDebitTrafficFromAnyAccount) ProtoReflect() protoreflect.Message {
+	mi := &file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Right_CanDebitTrafficFromAnyAccount.ProtoReflect.Descriptor instead.
+func (*Right_CanDebitTrafficFromAnyAccount) Descriptor() ([]byte, []int) {
+	return file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDescGZIP(), []int{1, 9}
+}
+
 var File_com_daml_ledger_api_v2_admin_user_management_service_proto protoreflect.FileDescriptor
 
 const file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc = "" +
 	"\n" +
-	":com/daml/ledger/api/v2/admin/user_management_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a google/protobuf/field_mask.proto\"\x9c\x02\n" +
+	":com/daml/ledger/api/v2/admin/user_management_service.proto\x12\x1ccom.daml.ledger.api.v2.admin\x1a.com/daml/ledger/api/v2/admin/object_meta.proto\x1a0com/daml/ledger/api/v2/size_config_options.proto\x1a google/protobuf/field_mask.proto\"\x9c\x02\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rprimary_party\x18\x02 \x01(\tR\fprimaryParty\x12%\n" +
 	"\x0eis_deactivated\x18\x03 \x01(\bR\risDeactivated\x12D\n" +
 	"\bmetadata\x18\x04 \x01(\v2(.com.daml.ledger.api.v2.admin.ObjectMetaR\bmetadata\x120\n" +
 	"\x14identity_provider_id\x18\x05 \x01(\tR\x12identityProviderId\x12@\n" +
-	"\x1cprimary_party_authentication\x18\x06 \x01(\bR\x1aprimaryPartyAuthentication\"\x82\b\n" +
+	"\x1cprimary_party_authentication\x18\x06 \x01(\bR\x1aprimaryPartyAuthentication\"\xda\n" +
+	"\n" +
 	"\x05Right\x12c\n" +
 	"\x11participant_admin\x18\x01 \x01(\v24.com.daml.ledger.api.v2.admin.Right.ParticipantAdminH\x00R\x10participantAdmin\x12L\n" +
 	"\n" +
@@ -1507,7 +1621,10 @@ const file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc = 
 	"\x15can_read_as_any_party\x18\x05 \x01(\v25.com.daml.ledger.api.v2.admin.Right.CanReadAsAnyPartyH\x00R\x11canReadAsAnyParty\x12X\n" +
 	"\x0ecan_execute_as\x18\x06 \x01(\v20.com.daml.ledger.api.v2.admin.Right.CanExecuteAsH\x00R\fcanExecuteAs\x12r\n" +
 	"\x18can_execute_as_any_party\x18\a \x01(\v28.com.daml.ledger.api.v2.admin.Right.CanExecuteAsAnyPartyH\x00R\x14canExecuteAsAnyParty\x12f\n" +
-	"\x14can_act_as_any_party\x18\b \x01(\v24.com.daml.ledger.api.v2.admin.Right.CanActAsAnyPartyH\x00R\x10canActAsAnyParty\x1a\x12\n" +
+	"\x14can_act_as_any_party\x18\b \x01(\v24.com.daml.ledger.api.v2.admin.Right.CanActAsAnyPartyH\x00R\x10canActAsAnyParty\x12n\n" +
+	"\x16can_debit_traffic_from\x18\t \x01(\v27.com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFromH\x00R\x13canDebitTrafficFrom\x12\x8e\x01\n" +
+	"\"can_debit_traffic_from_any_account\x18\n" +
+	" \x01(\v2A.com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFromAnyAccountH\x00R\x1dcanDebitTrafficFromAnyAccount\x1a\x12\n" +
 	"\x10ParticipantAdmin\x1a \n" +
 	"\bCanActAs\x12\x14\n" +
 	"\x05party\x18\x01 \x01(\tR\x05party\x1a!\n" +
@@ -1518,7 +1635,11 @@ const file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc = 
 	"\x15IdentityProviderAdmin\x1a\x13\n" +
 	"\x11CanReadAsAnyParty\x1a\x16\n" +
 	"\x14CanExecuteAsAnyParty\x1a\x12\n" +
-	"\x10CanActAsAnyPartyB\x06\n" +
+	"\x10CanActAsAnyParty\x1a4\n" +
+	"\x13CanDebitTrafficFrom\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\x1a\x1f\n" +
+	"\x1dCanDebitTrafficFromAnyAccountB\x06\n" +
 	"\x04kind\"\x88\x01\n" +
 	"\x11CreateUserRequest\x126\n" +
 	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\x12;\n" +
@@ -1529,10 +1650,10 @@ const file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc = 
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x120\n" +
 	"\x14identity_provider_id\x18\x02 \x01(\tR\x12identityProviderId\"I\n" +
 	"\x0fGetUserResponse\x126\n" +
-	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\"\x88\x01\n" +
+	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\"\x8e\x01\n" +
 	"\x11UpdateUserRequest\x126\n" +
-	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\x12;\n" +
-	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xc0\xf3\x18\x01R\n" +
 	"updateMask\"L\n" +
 	"\x12UpdateUserResponse\x126\n" +
 	"\x04user\x18\x01 \x01(\v2\".com.daml.ledger.api.v2.admin.UserR\x04user\"^\n" +
@@ -1597,7 +1718,7 @@ func file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDescGZIP
 	return file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDescData
 }
 
-var file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_com_daml_ledger_api_v2_admin_user_management_service_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_com_daml_ledger_api_v2_admin_user_management_service_proto_goTypes = []any{
 	(*User)(nil),                                 // 0: com.daml.ledger.api.v2.admin.User
 	(*Right)(nil),                                // 1: com.daml.ledger.api.v2.admin.Right
@@ -1627,11 +1748,13 @@ var file_com_daml_ledger_api_v2_admin_user_management_service_proto_goTypes = []
 	(*Right_CanReadAsAnyParty)(nil),              // 25: com.daml.ledger.api.v2.admin.Right.CanReadAsAnyParty
 	(*Right_CanExecuteAsAnyParty)(nil),           // 26: com.daml.ledger.api.v2.admin.Right.CanExecuteAsAnyParty
 	(*Right_CanActAsAnyParty)(nil),               // 27: com.daml.ledger.api.v2.admin.Right.CanActAsAnyParty
-	(*ObjectMeta)(nil),                           // 28: com.daml.ledger.api.v2.admin.ObjectMeta
-	(*fieldmaskpb.FieldMask)(nil),                // 29: google.protobuf.FieldMask
+	(*Right_CanDebitTrafficFrom)(nil),            // 28: com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFrom
+	(*Right_CanDebitTrafficFromAnyAccount)(nil),  // 29: com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFromAnyAccount
+	(*ObjectMeta)(nil),                           // 30: com.daml.ledger.api.v2.admin.ObjectMeta
+	(*fieldmaskpb.FieldMask)(nil),                // 31: google.protobuf.FieldMask
 }
 var file_com_daml_ledger_api_v2_admin_user_management_service_proto_depIdxs = []int32{
-	28, // 0: com.daml.ledger.api.v2.admin.User.metadata:type_name -> com.daml.ledger.api.v2.admin.ObjectMeta
+	30, // 0: com.daml.ledger.api.v2.admin.User.metadata:type_name -> com.daml.ledger.api.v2.admin.ObjectMeta
 	20, // 1: com.daml.ledger.api.v2.admin.Right.participant_admin:type_name -> com.daml.ledger.api.v2.admin.Right.ParticipantAdmin
 	21, // 2: com.daml.ledger.api.v2.admin.Right.can_act_as:type_name -> com.daml.ledger.api.v2.admin.Right.CanActAs
 	22, // 3: com.daml.ledger.api.v2.admin.Right.can_read_as:type_name -> com.daml.ledger.api.v2.admin.Right.CanReadAs
@@ -1640,42 +1763,44 @@ var file_com_daml_ledger_api_v2_admin_user_management_service_proto_depIdxs = []
 	23, // 6: com.daml.ledger.api.v2.admin.Right.can_execute_as:type_name -> com.daml.ledger.api.v2.admin.Right.CanExecuteAs
 	26, // 7: com.daml.ledger.api.v2.admin.Right.can_execute_as_any_party:type_name -> com.daml.ledger.api.v2.admin.Right.CanExecuteAsAnyParty
 	27, // 8: com.daml.ledger.api.v2.admin.Right.can_act_as_any_party:type_name -> com.daml.ledger.api.v2.admin.Right.CanActAsAnyParty
-	0,  // 9: com.daml.ledger.api.v2.admin.CreateUserRequest.user:type_name -> com.daml.ledger.api.v2.admin.User
-	1,  // 10: com.daml.ledger.api.v2.admin.CreateUserRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	0,  // 11: com.daml.ledger.api.v2.admin.CreateUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
-	0,  // 12: com.daml.ledger.api.v2.admin.GetUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
-	0,  // 13: com.daml.ledger.api.v2.admin.UpdateUserRequest.user:type_name -> com.daml.ledger.api.v2.admin.User
-	29, // 14: com.daml.ledger.api.v2.admin.UpdateUserRequest.update_mask:type_name -> google.protobuf.FieldMask
-	0,  // 15: com.daml.ledger.api.v2.admin.UpdateUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
-	0,  // 16: com.daml.ledger.api.v2.admin.ListUsersResponse.users:type_name -> com.daml.ledger.api.v2.admin.User
-	1,  // 17: com.daml.ledger.api.v2.admin.GrantUserRightsRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	1,  // 18: com.daml.ledger.api.v2.admin.GrantUserRightsResponse.newly_granted_rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	1,  // 19: com.daml.ledger.api.v2.admin.RevokeUserRightsRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	1,  // 20: com.daml.ledger.api.v2.admin.RevokeUserRightsResponse.newly_revoked_rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	1,  // 21: com.daml.ledger.api.v2.admin.ListUserRightsResponse.rights:type_name -> com.daml.ledger.api.v2.admin.Right
-	2,  // 22: com.daml.ledger.api.v2.admin.UserManagementService.CreateUser:input_type -> com.daml.ledger.api.v2.admin.CreateUserRequest
-	4,  // 23: com.daml.ledger.api.v2.admin.UserManagementService.GetUser:input_type -> com.daml.ledger.api.v2.admin.GetUserRequest
-	6,  // 24: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUser:input_type -> com.daml.ledger.api.v2.admin.UpdateUserRequest
-	8,  // 25: com.daml.ledger.api.v2.admin.UserManagementService.DeleteUser:input_type -> com.daml.ledger.api.v2.admin.DeleteUserRequest
-	10, // 26: com.daml.ledger.api.v2.admin.UserManagementService.ListUsers:input_type -> com.daml.ledger.api.v2.admin.ListUsersRequest
-	12, // 27: com.daml.ledger.api.v2.admin.UserManagementService.GrantUserRights:input_type -> com.daml.ledger.api.v2.admin.GrantUserRightsRequest
-	14, // 28: com.daml.ledger.api.v2.admin.UserManagementService.RevokeUserRights:input_type -> com.daml.ledger.api.v2.admin.RevokeUserRightsRequest
-	16, // 29: com.daml.ledger.api.v2.admin.UserManagementService.ListUserRights:input_type -> com.daml.ledger.api.v2.admin.ListUserRightsRequest
-	18, // 30: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUserIdentityProviderId:input_type -> com.daml.ledger.api.v2.admin.UpdateUserIdentityProviderIdRequest
-	3,  // 31: com.daml.ledger.api.v2.admin.UserManagementService.CreateUser:output_type -> com.daml.ledger.api.v2.admin.CreateUserResponse
-	5,  // 32: com.daml.ledger.api.v2.admin.UserManagementService.GetUser:output_type -> com.daml.ledger.api.v2.admin.GetUserResponse
-	7,  // 33: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUser:output_type -> com.daml.ledger.api.v2.admin.UpdateUserResponse
-	9,  // 34: com.daml.ledger.api.v2.admin.UserManagementService.DeleteUser:output_type -> com.daml.ledger.api.v2.admin.DeleteUserResponse
-	11, // 35: com.daml.ledger.api.v2.admin.UserManagementService.ListUsers:output_type -> com.daml.ledger.api.v2.admin.ListUsersResponse
-	13, // 36: com.daml.ledger.api.v2.admin.UserManagementService.GrantUserRights:output_type -> com.daml.ledger.api.v2.admin.GrantUserRightsResponse
-	15, // 37: com.daml.ledger.api.v2.admin.UserManagementService.RevokeUserRights:output_type -> com.daml.ledger.api.v2.admin.RevokeUserRightsResponse
-	17, // 38: com.daml.ledger.api.v2.admin.UserManagementService.ListUserRights:output_type -> com.daml.ledger.api.v2.admin.ListUserRightsResponse
-	19, // 39: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUserIdentityProviderId:output_type -> com.daml.ledger.api.v2.admin.UpdateUserIdentityProviderIdResponse
-	31, // [31:40] is the sub-list for method output_type
-	22, // [22:31] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	28, // 9: com.daml.ledger.api.v2.admin.Right.can_debit_traffic_from:type_name -> com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFrom
+	29, // 10: com.daml.ledger.api.v2.admin.Right.can_debit_traffic_from_any_account:type_name -> com.daml.ledger.api.v2.admin.Right.CanDebitTrafficFromAnyAccount
+	0,  // 11: com.daml.ledger.api.v2.admin.CreateUserRequest.user:type_name -> com.daml.ledger.api.v2.admin.User
+	1,  // 12: com.daml.ledger.api.v2.admin.CreateUserRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	0,  // 13: com.daml.ledger.api.v2.admin.CreateUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
+	0,  // 14: com.daml.ledger.api.v2.admin.GetUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
+	0,  // 15: com.daml.ledger.api.v2.admin.UpdateUserRequest.user:type_name -> com.daml.ledger.api.v2.admin.User
+	31, // 16: com.daml.ledger.api.v2.admin.UpdateUserRequest.update_mask:type_name -> google.protobuf.FieldMask
+	0,  // 17: com.daml.ledger.api.v2.admin.UpdateUserResponse.user:type_name -> com.daml.ledger.api.v2.admin.User
+	0,  // 18: com.daml.ledger.api.v2.admin.ListUsersResponse.users:type_name -> com.daml.ledger.api.v2.admin.User
+	1,  // 19: com.daml.ledger.api.v2.admin.GrantUserRightsRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	1,  // 20: com.daml.ledger.api.v2.admin.GrantUserRightsResponse.newly_granted_rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	1,  // 21: com.daml.ledger.api.v2.admin.RevokeUserRightsRequest.rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	1,  // 22: com.daml.ledger.api.v2.admin.RevokeUserRightsResponse.newly_revoked_rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	1,  // 23: com.daml.ledger.api.v2.admin.ListUserRightsResponse.rights:type_name -> com.daml.ledger.api.v2.admin.Right
+	2,  // 24: com.daml.ledger.api.v2.admin.UserManagementService.CreateUser:input_type -> com.daml.ledger.api.v2.admin.CreateUserRequest
+	4,  // 25: com.daml.ledger.api.v2.admin.UserManagementService.GetUser:input_type -> com.daml.ledger.api.v2.admin.GetUserRequest
+	6,  // 26: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUser:input_type -> com.daml.ledger.api.v2.admin.UpdateUserRequest
+	8,  // 27: com.daml.ledger.api.v2.admin.UserManagementService.DeleteUser:input_type -> com.daml.ledger.api.v2.admin.DeleteUserRequest
+	10, // 28: com.daml.ledger.api.v2.admin.UserManagementService.ListUsers:input_type -> com.daml.ledger.api.v2.admin.ListUsersRequest
+	12, // 29: com.daml.ledger.api.v2.admin.UserManagementService.GrantUserRights:input_type -> com.daml.ledger.api.v2.admin.GrantUserRightsRequest
+	14, // 30: com.daml.ledger.api.v2.admin.UserManagementService.RevokeUserRights:input_type -> com.daml.ledger.api.v2.admin.RevokeUserRightsRequest
+	16, // 31: com.daml.ledger.api.v2.admin.UserManagementService.ListUserRights:input_type -> com.daml.ledger.api.v2.admin.ListUserRightsRequest
+	18, // 32: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUserIdentityProviderId:input_type -> com.daml.ledger.api.v2.admin.UpdateUserIdentityProviderIdRequest
+	3,  // 33: com.daml.ledger.api.v2.admin.UserManagementService.CreateUser:output_type -> com.daml.ledger.api.v2.admin.CreateUserResponse
+	5,  // 34: com.daml.ledger.api.v2.admin.UserManagementService.GetUser:output_type -> com.daml.ledger.api.v2.admin.GetUserResponse
+	7,  // 35: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUser:output_type -> com.daml.ledger.api.v2.admin.UpdateUserResponse
+	9,  // 36: com.daml.ledger.api.v2.admin.UserManagementService.DeleteUser:output_type -> com.daml.ledger.api.v2.admin.DeleteUserResponse
+	11, // 37: com.daml.ledger.api.v2.admin.UserManagementService.ListUsers:output_type -> com.daml.ledger.api.v2.admin.ListUsersResponse
+	13, // 38: com.daml.ledger.api.v2.admin.UserManagementService.GrantUserRights:output_type -> com.daml.ledger.api.v2.admin.GrantUserRightsResponse
+	15, // 39: com.daml.ledger.api.v2.admin.UserManagementService.RevokeUserRights:output_type -> com.daml.ledger.api.v2.admin.RevokeUserRightsResponse
+	17, // 40: com.daml.ledger.api.v2.admin.UserManagementService.ListUserRights:output_type -> com.daml.ledger.api.v2.admin.ListUserRightsResponse
+	19, // 41: com.daml.ledger.api.v2.admin.UserManagementService.UpdateUserIdentityProviderId:output_type -> com.daml.ledger.api.v2.admin.UpdateUserIdentityProviderIdResponse
+	33, // [33:42] is the sub-list for method output_type
+	24, // [24:33] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_com_daml_ledger_api_v2_admin_user_management_service_proto_init() }
@@ -1693,6 +1818,8 @@ func file_com_daml_ledger_api_v2_admin_user_management_service_proto_init() {
 		(*Right_CanExecuteAs_)(nil),
 		(*Right_CanExecuteAsAnyParty_)(nil),
 		(*Right_CanActAsAnyParty_)(nil),
+		(*Right_CanDebitTrafficFrom_)(nil),
+		(*Right_CanDebitTrafficFromAnyAccount_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1700,7 +1827,7 @@ func file_com_daml_ledger_api_v2_admin_user_management_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc), len(file_com_daml_ledger_api_v2_admin_user_management_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

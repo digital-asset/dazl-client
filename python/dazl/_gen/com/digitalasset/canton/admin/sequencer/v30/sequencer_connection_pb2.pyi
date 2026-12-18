@@ -47,20 +47,22 @@ class SequencerConnection(_message.Message):
     def __init__(self, grpc: _Optional[_Union[SequencerConnection.Grpc, _Mapping]] = ..., alias: _Optional[str] = ..., sequencer_id: _Optional[str] = ...) -> None: ...
 
 class SequencerConnections(_message.Message):
-    __slots__ = ("sequencer_connections", "sequencer_trust_threshold", "submission_request_amplification", "sequencer_liveness_margin", "sequencer_connection_pool_delays", "subscription_liveness_limits")
+    __slots__ = ("sequencer_connections", "sequencer_trust_threshold", "submission_request_amplification", "sequencer_liveness_margin", "sequencer_connection_pool_delays", "subscription_liveness_limits", "sequencer_connection_penalty_config")
     SEQUENCER_CONNECTIONS_FIELD_NUMBER: _ClassVar[int]
     SEQUENCER_TRUST_THRESHOLD_FIELD_NUMBER: _ClassVar[int]
     SUBMISSION_REQUEST_AMPLIFICATION_FIELD_NUMBER: _ClassVar[int]
     SEQUENCER_LIVENESS_MARGIN_FIELD_NUMBER: _ClassVar[int]
     SEQUENCER_CONNECTION_POOL_DELAYS_FIELD_NUMBER: _ClassVar[int]
     SUBSCRIPTION_LIVENESS_LIMITS_FIELD_NUMBER: _ClassVar[int]
+    SEQUENCER_CONNECTION_PENALTY_CONFIG_FIELD_NUMBER: _ClassVar[int]
     sequencer_connections: _containers.RepeatedCompositeFieldContainer[SequencerConnection]
     sequencer_trust_threshold: int
     submission_request_amplification: SubmissionRequestAmplification
     sequencer_liveness_margin: int
     sequencer_connection_pool_delays: SequencerConnectionPoolDelays
     subscription_liveness_limits: SubscriptionLivenessLimits
-    def __init__(self, sequencer_connections: _Optional[_Iterable[_Union[SequencerConnection, _Mapping]]] = ..., sequencer_trust_threshold: _Optional[int] = ..., submission_request_amplification: _Optional[_Union[SubmissionRequestAmplification, _Mapping]] = ..., sequencer_liveness_margin: _Optional[int] = ..., sequencer_connection_pool_delays: _Optional[_Union[SequencerConnectionPoolDelays, _Mapping]] = ..., subscription_liveness_limits: _Optional[_Union[SubscriptionLivenessLimits, _Mapping]] = ...) -> None: ...
+    sequencer_connection_penalty_config: SequencerConnectionPenaltyConfig
+    def __init__(self, sequencer_connections: _Optional[_Iterable[_Union[SequencerConnection, _Mapping]]] = ..., sequencer_trust_threshold: _Optional[int] = ..., submission_request_amplification: _Optional[_Union[SubmissionRequestAmplification, _Mapping]] = ..., sequencer_liveness_margin: _Optional[int] = ..., sequencer_connection_pool_delays: _Optional[_Union[SequencerConnectionPoolDelays, _Mapping]] = ..., subscription_liveness_limits: _Optional[_Union[SubscriptionLivenessLimits, _Mapping]] = ..., sequencer_connection_penalty_config: _Optional[_Union[SequencerConnectionPenaltyConfig, _Mapping]] = ...) -> None: ...
 
 class SubmissionRequestAmplification(_message.Message):
     __slots__ = ("factor", "patience", "confirmation_response_factor", "confirmation_response_patience")
@@ -75,16 +77,18 @@ class SubmissionRequestAmplification(_message.Message):
     def __init__(self, factor: _Optional[int] = ..., patience: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., confirmation_response_factor: _Optional[int] = ..., confirmation_response_patience: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ...) -> None: ...
 
 class SequencerConnectionPoolDelays(_message.Message):
-    __slots__ = ("min_restart_delay", "max_restart_delay", "subscription_request_delay", "warn_validation_delay")
+    __slots__ = ("min_restart_delay", "max_restart_delay", "subscription_request_delay", "warn_validation_delay", "min_stable_duration")
     MIN_RESTART_DELAY_FIELD_NUMBER: _ClassVar[int]
     MAX_RESTART_DELAY_FIELD_NUMBER: _ClassVar[int]
     SUBSCRIPTION_REQUEST_DELAY_FIELD_NUMBER: _ClassVar[int]
     WARN_VALIDATION_DELAY_FIELD_NUMBER: _ClassVar[int]
+    MIN_STABLE_DURATION_FIELD_NUMBER: _ClassVar[int]
     min_restart_delay: _duration_pb2.Duration
     max_restart_delay: _duration_pb2.Duration
     subscription_request_delay: _duration_pb2.Duration
     warn_validation_delay: _duration_pb2.Duration
-    def __init__(self, min_restart_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., max_restart_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., subscription_request_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., warn_validation_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ...) -> None: ...
+    min_stable_duration: _duration_pb2.Duration
+    def __init__(self, min_restart_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., max_restart_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., subscription_request_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., warn_validation_delay: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., min_stable_duration: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ...) -> None: ...
 
 class SubscriptionLivenessLimits(_message.Message):
     __slots__ = ("max_timestamp_delta", "max_ordinal_delta")
@@ -93,3 +97,36 @@ class SubscriptionLivenessLimits(_message.Message):
     max_timestamp_delta: _duration_pb2.Duration
     max_ordinal_delta: int
     def __init__(self, max_timestamp_delta: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., max_ordinal_delta: _Optional[int] = ...) -> None: ...
+
+class SequencerConnectionPenaltyConfig(_message.Message):
+    __slots__ = ("enabled", "decay_interval", "half_life", "zero_threshold", "penalty_values")
+    class PenaltyValues(_message.Message):
+        __slots__ = ("sequencer_overloaded", "subscription_error", "subscription_permission_denied", "subscription_inactive", "subscription_aggregation_error", "subscription_handler_exception", "subscription_retriable_failure", "subscription_non_retriable_failure")
+        SEQUENCER_OVERLOADED_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_ERROR_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_PERMISSION_DENIED_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_INACTIVE_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_AGGREGATION_ERROR_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_HANDLER_EXCEPTION_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_RETRIABLE_FAILURE_FIELD_NUMBER: _ClassVar[int]
+        SUBSCRIPTION_NON_RETRIABLE_FAILURE_FIELD_NUMBER: _ClassVar[int]
+        sequencer_overloaded: int
+        subscription_error: int
+        subscription_permission_denied: int
+        subscription_inactive: int
+        subscription_aggregation_error: int
+        subscription_handler_exception: int
+        subscription_retriable_failure: int
+        subscription_non_retriable_failure: int
+        def __init__(self, sequencer_overloaded: _Optional[int] = ..., subscription_error: _Optional[int] = ..., subscription_permission_denied: _Optional[int] = ..., subscription_inactive: _Optional[int] = ..., subscription_aggregation_error: _Optional[int] = ..., subscription_handler_exception: _Optional[int] = ..., subscription_retriable_failure: _Optional[int] = ..., subscription_non_retriable_failure: _Optional[int] = ...) -> None: ...
+    ENABLED_FIELD_NUMBER: _ClassVar[int]
+    DECAY_INTERVAL_FIELD_NUMBER: _ClassVar[int]
+    HALF_LIFE_FIELD_NUMBER: _ClassVar[int]
+    ZERO_THRESHOLD_FIELD_NUMBER: _ClassVar[int]
+    PENALTY_VALUES_FIELD_NUMBER: _ClassVar[int]
+    enabled: bool
+    decay_interval: _duration_pb2.Duration
+    half_life: _duration_pb2.Duration
+    zero_threshold: float
+    penalty_values: SequencerConnectionPenaltyConfig.PenaltyValues
+    def __init__(self, enabled: _Optional[bool] = ..., decay_interval: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., half_life: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ..., zero_threshold: _Optional[float] = ..., penalty_values: _Optional[_Union[SequencerConnectionPenaltyConfig.PenaltyValues, _Mapping]] = ...) -> None: ...

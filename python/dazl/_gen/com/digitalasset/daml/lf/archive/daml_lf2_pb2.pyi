@@ -34,6 +34,7 @@ class BuiltinType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TEXTMAP: _ClassVar[BuiltinType]
     BIGNUMERIC: _ClassVar[BuiltinType]
     ROUNDING_MODE: _ClassVar[BuiltinType]
+    UINT256: _ClassVar[BuiltinType]
 
 class BuiltinCon(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -111,6 +112,7 @@ class BuiltinFunction(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     SECP256K1_WITH_ECDSA_BOOL: _ClassVar[BuiltinFunction]
     SECP256K1_VALIDATE_KEY: _ClassVar[BuiltinFunction]
     EXTERNAL_CALL: _ClassVar[BuiltinFunction]
+    TEXT_TO_CONTRACT_ID: _ClassVar[BuiltinFunction]
     SCALE_BIGNUMERIC: _ClassVar[BuiltinFunction]
     PRECISION_BIGNUMERIC: _ClassVar[BuiltinFunction]
     ADD_BIGNUMERIC: _ClassVar[BuiltinFunction]
@@ -122,6 +124,31 @@ class BuiltinFunction(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     NUMERIC_TO_BIGNUMERIC: _ClassVar[BuiltinFunction]
     BIGNUMERIC_TO_TEXT: _ClassVar[BuiltinFunction]
     TYPE_REP_TYCON_NAME: _ClassVar[BuiltinFunction]
+    ADD_UINT256: _ClassVar[BuiltinFunction]
+    MUL_UINT256: _ClassVar[BuiltinFunction]
+    SUB_UINT256: _ClassVar[BuiltinFunction]
+    DIV_UINT256: _ClassVar[BuiltinFunction]
+    SDIV_UINT256: _ClassVar[BuiltinFunction]
+    MOD_UINT256: _ClassVar[BuiltinFunction]
+    SMOD_UINT256: _ClassVar[BuiltinFunction]
+    ADDMOD_UINT256: _ClassVar[BuiltinFunction]
+    MULMOD_UINT256: _ClassVar[BuiltinFunction]
+    EXP_UINT256: _ClassVar[BuiltinFunction]
+    SIGNEXTEND_UINT256: _ClassVar[BuiltinFunction]
+    SLT_UINT256: _ClassVar[BuiltinFunction]
+    SGT_UINT256: _ClassVar[BuiltinFunction]
+    AND_UINT256: _ClassVar[BuiltinFunction]
+    OR_UINT256: _ClassVar[BuiltinFunction]
+    XOR_UINT256: _ClassVar[BuiltinFunction]
+    NOT_UINT256: _ClassVar[BuiltinFunction]
+    BYTE_UINT256: _ClassVar[BuiltinFunction]
+    SHL_UINT256: _ClassVar[BuiltinFunction]
+    SHR_UINT256: _ClassVar[BuiltinFunction]
+    SAR_UINT256: _ClassVar[BuiltinFunction]
+    UINT256_TO_TEXT: _ClassVar[BuiltinFunction]
+    TEXT_TO_UINT256: _ClassVar[BuiltinFunction]
+    INT64_TO_UINT256: _ClassVar[BuiltinFunction]
+    UINT256_TO_INT64: _ClassVar[BuiltinFunction]
     EXTERNAL_CALL_LEGACY_DEV: _ClassVar[BuiltinFunction]
 UNIT: BuiltinType
 BOOL: BuiltinType
@@ -144,6 +171,7 @@ FAILURE_CATEGORY: BuiltinType
 TEXTMAP: BuiltinType
 BIGNUMERIC: BuiltinType
 ROUNDING_MODE: BuiltinType
+UINT256: BuiltinType
 CON_UNIT: BuiltinCon
 CON_FALSE: BuiltinCon
 CON_TRUE: BuiltinCon
@@ -215,6 +243,7 @@ SHA256_HEX: BuiltinFunction
 SECP256K1_WITH_ECDSA_BOOL: BuiltinFunction
 SECP256K1_VALIDATE_KEY: BuiltinFunction
 EXTERNAL_CALL: BuiltinFunction
+TEXT_TO_CONTRACT_ID: BuiltinFunction
 SCALE_BIGNUMERIC: BuiltinFunction
 PRECISION_BIGNUMERIC: BuiltinFunction
 ADD_BIGNUMERIC: BuiltinFunction
@@ -226,6 +255,31 @@ BIGNUMERIC_TO_NUMERIC: BuiltinFunction
 NUMERIC_TO_BIGNUMERIC: BuiltinFunction
 BIGNUMERIC_TO_TEXT: BuiltinFunction
 TYPE_REP_TYCON_NAME: BuiltinFunction
+ADD_UINT256: BuiltinFunction
+MUL_UINT256: BuiltinFunction
+SUB_UINT256: BuiltinFunction
+DIV_UINT256: BuiltinFunction
+SDIV_UINT256: BuiltinFunction
+MOD_UINT256: BuiltinFunction
+SMOD_UINT256: BuiltinFunction
+ADDMOD_UINT256: BuiltinFunction
+MULMOD_UINT256: BuiltinFunction
+EXP_UINT256: BuiltinFunction
+SIGNEXTEND_UINT256: BuiltinFunction
+SLT_UINT256: BuiltinFunction
+SGT_UINT256: BuiltinFunction
+AND_UINT256: BuiltinFunction
+OR_UINT256: BuiltinFunction
+XOR_UINT256: BuiltinFunction
+NOT_UINT256: BuiltinFunction
+BYTE_UINT256: BuiltinFunction
+SHL_UINT256: BuiltinFunction
+SHR_UINT256: BuiltinFunction
+SAR_UINT256: BuiltinFunction
+UINT256_TO_TEXT: BuiltinFunction
+TEXT_TO_UINT256: BuiltinFunction
+INT64_TO_UINT256: BuiltinFunction
+UINT256_TO_INT64: BuiltinFunction
 EXTERNAL_CALL_LEGACY_DEV: BuiltinFunction
 
 class Unit(_message.Message):
@@ -403,7 +457,7 @@ class Type(_message.Message):
     def __init__(self, var: _Optional[_Union[Type.Var, _Mapping]] = ..., con: _Optional[_Union[Type.Con, _Mapping]] = ..., builtin: _Optional[_Union[Type.Builtin, _Mapping]] = ..., forall: _Optional[_Union[Type.Forall, _Mapping]] = ..., struct: _Optional[_Union[Type.Struct, _Mapping]] = ..., nat: _Optional[int] = ..., syn: _Optional[_Union[Type.Syn, _Mapping]] = ..., interned_type: _Optional[int] = ..., tapp: _Optional[_Union[Type.TApp, _Mapping]] = ...) -> None: ...
 
 class BuiltinLit(_message.Message):
-    __slots__ = ("int64", "timestamp", "numeric_interned_str", "text_interned_str", "date", "failure_category", "rounding_mode")
+    __slots__ = ("int64", "timestamp", "numeric_interned_str", "text_interned_str", "date", "failure_category", "rounding_mode", "uint256")
     class RoundingMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         UP: _ClassVar[BuiltinLit.RoundingMode]
@@ -435,6 +489,7 @@ class BuiltinLit(_message.Message):
     DATE_FIELD_NUMBER: _ClassVar[int]
     FAILURE_CATEGORY_FIELD_NUMBER: _ClassVar[int]
     ROUNDING_MODE_FIELD_NUMBER: _ClassVar[int]
+    UINT256_FIELD_NUMBER: _ClassVar[int]
     int64: int
     timestamp: int
     numeric_interned_str: int
@@ -442,7 +497,8 @@ class BuiltinLit(_message.Message):
     date: int
     failure_category: BuiltinLit.FailureCategory
     rounding_mode: BuiltinLit.RoundingMode
-    def __init__(self, int64: _Optional[int] = ..., timestamp: _Optional[int] = ..., numeric_interned_str: _Optional[int] = ..., text_interned_str: _Optional[int] = ..., date: _Optional[int] = ..., failure_category: _Optional[_Union[BuiltinLit.FailureCategory, str]] = ..., rounding_mode: _Optional[_Union[BuiltinLit.RoundingMode, str]] = ...) -> None: ...
+    uint256: bytes
+    def __init__(self, int64: _Optional[int] = ..., timestamp: _Optional[int] = ..., numeric_interned_str: _Optional[int] = ..., text_interned_str: _Optional[int] = ..., date: _Optional[int] = ..., failure_category: _Optional[_Union[BuiltinLit.FailureCategory, str]] = ..., rounding_mode: _Optional[_Union[BuiltinLit.RoundingMode, str]] = ..., uint256: _Optional[bytes] = ...) -> None: ...
 
 class Location(_message.Message):
     __slots__ = ("module", "range")

@@ -28,6 +28,7 @@ type OnboardingStateForSequencerV2 struct {
 	TopologyTransaction          []byte                 `protobuf:"bytes,1,opt,name=topology_transaction,json=topologyTransaction,proto3,oneof" json:"topology_transaction,omitempty"`
 	StaticSynchronizerParameters []byte                 `protobuf:"bytes,2,opt,name=static_synchronizer_parameters,json=staticSynchronizerParameters,proto3,oneof" json:"static_synchronizer_parameters,omitempty"`
 	SequencerSnapshot            *SequencerSnapshot     `protobuf:"bytes,3,opt,name=sequencer_snapshot,json=sequencerSnapshot,proto3" json:"sequencer_snapshot,omitempty"`
+	SynchronizerId               *string                `protobuf:"bytes,4,opt,name=synchronizer_id,json=synchronizerId,proto3,oneof" json:"synchronizer_id,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -83,17 +84,26 @@ func (x *OnboardingStateForSequencerV2) GetSequencerSnapshot() *SequencerSnapsho
 	return nil
 }
 
+func (x *OnboardingStateForSequencerV2) GetSynchronizerId() string {
+	if x != nil && x.SynchronizerId != nil {
+		return *x.SynchronizerId
+	}
+	return ""
+}
+
 var File_com_digitalasset_canton_sequencer_admin_v31_sequencer_administration_service_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_sequencer_admin_v31_sequencer_administration_service_proto_rawDesc = "" +
 	"\n" +
-	"Rcom/digitalasset/canton/sequencer/admin/v31/sequencer_administration_service.proto\x12+com.digitalasset.canton.sequencer.admin.v31\x1aScom/digitalasset/canton/sequencer/admin/v31/sequencer_initialization_snapshot.proto\"\xcd\x02\n" +
+	"Rcom/digitalasset/canton/sequencer/admin/v31/sequencer_administration_service.proto\x12+com.digitalasset.canton.sequencer.admin.v31\x1aScom/digitalasset/canton/sequencer/admin/v31/sequencer_initialization_snapshot.proto\"\x8f\x03\n" +
 	"\x1dOnboardingStateForSequencerV2\x126\n" +
 	"\x14topology_transaction\x18\x01 \x01(\fH\x00R\x13topologyTransaction\x88\x01\x01\x12I\n" +
 	"\x1estatic_synchronizer_parameters\x18\x02 \x01(\fH\x01R\x1cstaticSynchronizerParameters\x88\x01\x01\x12m\n" +
-	"\x12sequencer_snapshot\x18\x03 \x01(\v2>.com.digitalasset.canton.sequencer.admin.v31.SequencerSnapshotR\x11sequencerSnapshotB\x17\n" +
+	"\x12sequencer_snapshot\x18\x03 \x01(\v2>.com.digitalasset.canton.sequencer.admin.v31.SequencerSnapshotR\x11sequencerSnapshot\x12,\n" +
+	"\x0fsynchronizer_id\x18\x04 \x01(\tH\x02R\x0esynchronizerId\x88\x01\x01B\x17\n" +
 	"\x15_topology_transactionB!\n" +
-	"\x1f_static_synchronizer_parametersB\\ZZgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31b\x06proto3"
+	"\x1f_static_synchronizer_parametersB\x12\n" +
+	"\x10_synchronizer_idB\\ZZgithub.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31b\x06proto3"
 
 var (
 	file_com_digitalasset_canton_sequencer_admin_v31_sequencer_administration_service_proto_rawDescOnce sync.Once

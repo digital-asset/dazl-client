@@ -11,6 +11,7 @@ package v30
 import (
 	v31 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v31"
 	v32 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v32"
+	v33 "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/protocol/v33"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -32,6 +33,7 @@ type InitializeSequencerFromGenesisStateRequest struct {
 	//
 	//	*InitializeSequencerFromGenesisStateRequest_V31
 	//	*InitializeSequencerFromGenesisStateRequest_V32
+	//	*InitializeSequencerFromGenesisStateRequest_V33
 	Parameters    isInitializeSequencerFromGenesisStateRequest_Parameters `protobuf_oneof:"parameters"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -99,6 +101,15 @@ func (x *InitializeSequencerFromGenesisStateRequest) GetV32() *v32.StaticSynchro
 	return nil
 }
 
+func (x *InitializeSequencerFromGenesisStateRequest) GetV33() *v33.StaticSynchronizerParameters {
+	if x != nil {
+		if x, ok := x.Parameters.(*InitializeSequencerFromGenesisStateRequest_V33); ok {
+			return x.V33
+		}
+	}
+	return nil
+}
+
 type isInitializeSequencerFromGenesisStateRequest_Parameters interface {
 	isInitializeSequencerFromGenesisStateRequest_Parameters()
 }
@@ -111,10 +122,17 @@ type InitializeSequencerFromGenesisStateRequest_V32 struct {
 	V32 *v32.StaticSynchronizerParameters `protobuf:"bytes,4,opt,name=v32,proto3,oneof"`
 }
 
+type InitializeSequencerFromGenesisStateRequest_V33 struct {
+	V33 *v33.StaticSynchronizerParameters `protobuf:"bytes,5,opt,name=v33,proto3,oneof"`
+}
+
 func (*InitializeSequencerFromGenesisStateRequest_V31) isInitializeSequencerFromGenesisStateRequest_Parameters() {
 }
 
 func (*InitializeSequencerFromGenesisStateRequest_V32) isInitializeSequencerFromGenesisStateRequest_Parameters() {
+}
+
+func (*InitializeSequencerFromGenesisStateRequest_V33) isInitializeSequencerFromGenesisStateRequest_Parameters() {
 }
 
 type InitializeSequencerFromGenesisStateResponse struct {
@@ -168,6 +186,7 @@ type InitializeSequencerFromLsuPredecessorRequest struct {
 	//
 	//	*InitializeSequencerFromLsuPredecessorRequest_V31
 	//	*InitializeSequencerFromLsuPredecessorRequest_V32
+	//	*InitializeSequencerFromLsuPredecessorRequest_V33
 	Parameters      isInitializeSequencerFromLsuPredecessorRequest_Parameters `protobuf_oneof:"parameters"`
 	IgnorePsidCheck bool                                                      `protobuf:"varint,3,opt,name=ignore_psid_check,json=ignorePsidCheck,proto3" json:"ignore_psid_check,omitempty"`
 	SynchronizerId  string                                                    `protobuf:"bytes,5,opt,name=synchronizer_id,json=synchronizerId,proto3" json:"synchronizer_id,omitempty"`
@@ -237,6 +256,15 @@ func (x *InitializeSequencerFromLsuPredecessorRequest) GetV32() *v32.StaticSynch
 	return nil
 }
 
+func (x *InitializeSequencerFromLsuPredecessorRequest) GetV33() *v33.StaticSynchronizerParameters {
+	if x != nil {
+		if x, ok := x.Parameters.(*InitializeSequencerFromLsuPredecessorRequest_V33); ok {
+			return x.V33
+		}
+	}
+	return nil
+}
+
 func (x *InitializeSequencerFromLsuPredecessorRequest) GetIgnorePsidCheck() bool {
 	if x != nil {
 		return x.IgnorePsidCheck
@@ -263,10 +291,17 @@ type InitializeSequencerFromLsuPredecessorRequest_V32 struct {
 	V32 *v32.StaticSynchronizerParameters `protobuf:"bytes,6,opt,name=v32,proto3,oneof"`
 }
 
+type InitializeSequencerFromLsuPredecessorRequest_V33 struct {
+	V33 *v33.StaticSynchronizerParameters `protobuf:"bytes,7,opt,name=v33,proto3,oneof"`
+}
+
 func (*InitializeSequencerFromLsuPredecessorRequest_V31) isInitializeSequencerFromLsuPredecessorRequest_Parameters() {
 }
 
 func (*InitializeSequencerFromLsuPredecessorRequest_V32) isInitializeSequencerFromLsuPredecessorRequest_Parameters() {
+}
+
+func (*InitializeSequencerFromLsuPredecessorRequest_V33) isInitializeSequencerFromLsuPredecessorRequest_Parameters() {
 }
 
 type InitializeSequencerFromLsuPredecessorResponse struct {
@@ -312,6 +347,7 @@ type InitializeSequencerFromGenesisStateV2Request struct {
 	//
 	//	*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV31
 	//	*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV32
+	//	*InitializeSequencerFromGenesisStateV2Request_V33
 	Parameters    isInitializeSequencerFromGenesisStateV2Request_Parameters `protobuf_oneof:"parameters"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -379,6 +415,15 @@ func (x *InitializeSequencerFromGenesisStateV2Request) GetSynchronizerParameters
 	return nil
 }
 
+func (x *InitializeSequencerFromGenesisStateV2Request) GetV33() *v33.StaticSynchronizerParameters {
+	if x != nil {
+		if x, ok := x.Parameters.(*InitializeSequencerFromGenesisStateV2Request_V33); ok {
+			return x.V33
+		}
+	}
+	return nil
+}
+
 type isInitializeSequencerFromGenesisStateV2Request_Parameters interface {
 	isInitializeSequencerFromGenesisStateV2Request_Parameters()
 }
@@ -391,10 +436,17 @@ type InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV32 stru
 	SynchronizerParametersV32 *v32.StaticSynchronizerParameters `protobuf:"bytes,4,opt,name=synchronizer_parameters_v32,json=synchronizerParametersV32,proto3,oneof"`
 }
 
+type InitializeSequencerFromGenesisStateV2Request_V33 struct {
+	V33 *v33.StaticSynchronizerParameters `protobuf:"bytes,5,opt,name=v33,proto3,oneof"`
+}
+
 func (*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV31) isInitializeSequencerFromGenesisStateV2Request_Parameters() {
 }
 
 func (*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV32) isInitializeSequencerFromGenesisStateV2Request_Parameters() {
+}
+
+func (*InitializeSequencerFromGenesisStateV2Request_V33) isInitializeSequencerFromGenesisStateV2Request_Parameters() {
 }
 
 type InitializeSequencerFromGenesisStateV2Response struct {
@@ -533,30 +585,33 @@ var File_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_se
 
 const file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_service_proto_rawDesc = "" +
 	"\n" +
-	"Rcom/digitalasset/canton/sequencer/admin/v30/sequencer_initialization_service.proto\x12+com.digitalasset.canton.sequencer.admin.v30\x1a5com/digitalasset/canton/protocol/v31/sequencing.proto\x1a5com/digitalasset/canton/protocol/v32/sequencing.proto\"\x9d\x02\n" +
+	"Rcom/digitalasset/canton/sequencer/admin/v30/sequencer_initialization_service.proto\x12+com.digitalasset.canton.sequencer.admin.v30\x1a5com/digitalasset/canton/protocol/v31/sequencing.proto\x1a5com/digitalasset/canton/protocol/v32/sequencing.proto\x1a5com/digitalasset/canton/protocol/v33/sequencing.proto\"\xf5\x02\n" +
 	"*InitializeSequencerFromGenesisStateRequest\x12+\n" +
 	"\x11topology_snapshot\x18\x01 \x01(\fR\x10topologySnapshot\x12V\n" +
 	"\x03v31\x18\x03 \x01(\v2B.com.digitalasset.canton.protocol.v31.StaticSynchronizerParametersH\x00R\x03v31\x12V\n" +
-	"\x03v32\x18\x04 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x03v32B\f\n" +
+	"\x03v32\x18\x04 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x03v32\x12V\n" +
+	"\x03v33\x18\x05 \x01(\v2B.com.digitalasset.canton.protocol.v33.StaticSynchronizerParametersH\x00R\x03v33B\f\n" +
 	"\n" +
 	"parametersJ\x04\b\x02\x10\x03\"M\n" +
 	"+InitializeSequencerFromGenesisStateResponse\x12\x1e\n" +
 	"\n" +
 	"replicated\x18\x01 \x01(\bR\n" +
-	"replicated\"\xf4\x02\n" +
+	"replicated\"\xcc\x03\n" +
 	",InitializeSequencerFromLsuPredecessorRequest\x12+\n" +
 	"\x11topology_snapshot\x18\x01 \x01(\fR\x10topologySnapshot\x12V\n" +
 	"\x03v31\x18\x04 \x01(\v2B.com.digitalasset.canton.protocol.v31.StaticSynchronizerParametersH\x00R\x03v31\x12V\n" +
-	"\x03v32\x18\x06 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x03v32\x12*\n" +
+	"\x03v32\x18\x06 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x03v32\x12V\n" +
+	"\x03v33\x18\a \x01(\v2B.com.digitalasset.canton.protocol.v33.StaticSynchronizerParametersH\x00R\x03v33\x12*\n" +
 	"\x11ignore_psid_check\x18\x03 \x01(\bR\x0fignorePsidCheck\x12'\n" +
 	"\x0fsynchronizer_id\x18\x05 \x01(\tR\x0esynchronizerIdB\f\n" +
 	"\n" +
 	"parametersJ\x04\b\x02\x10\x03\"/\n" +
-	"-InitializeSequencerFromLsuPredecessorResponse\"\xfd\x02\n" +
+	"-InitializeSequencerFromLsuPredecessorResponse\"\xd5\x03\n" +
 	",InitializeSequencerFromGenesisStateV2Request\x12+\n" +
 	"\x11topology_snapshot\x18\x01 \x01(\fR\x10topologySnapshot\x12\x84\x01\n" +
 	"\x1bsynchronizer_parameters_v31\x18\x03 \x01(\v2B.com.digitalasset.canton.protocol.v31.StaticSynchronizerParametersH\x00R\x19synchronizerParametersV31\x12\x84\x01\n" +
-	"\x1bsynchronizer_parameters_v32\x18\x04 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x19synchronizerParametersV32B\f\n" +
+	"\x1bsynchronizer_parameters_v32\x18\x04 \x01(\v2B.com.digitalasset.canton.protocol.v32.StaticSynchronizerParametersH\x00R\x19synchronizerParametersV32\x12V\n" +
+	"\x03v33\x18\x05 \x01(\v2B.com.digitalasset.canton.protocol.v33.StaticSynchronizerParametersH\x00R\x03v33B\f\n" +
 	"\n" +
 	"parametersJ\x04\b\x02\x10\x03\"O\n" +
 	"-InitializeSequencerFromGenesisStateV2Response\x12\x1e\n" +
@@ -599,27 +654,31 @@ var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_se
 	(*InitializeSequencerFromOnboardingStateV2Response)(nil), // 7: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromOnboardingStateV2Response
 	(*v31.StaticSynchronizerParameters)(nil),                 // 8: com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
 	(*v32.StaticSynchronizerParameters)(nil),                 // 9: com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
+	(*v33.StaticSynchronizerParameters)(nil),                 // 10: com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters
 }
 var file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_service_proto_depIdxs = []int32{
 	8,  // 0: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateRequest.v31:type_name -> com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
 	9,  // 1: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateRequest.v32:type_name -> com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
-	8,  // 2: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest.v31:type_name -> com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
-	9,  // 3: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest.v32:type_name -> com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
-	8,  // 4: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request.synchronizer_parameters_v31:type_name -> com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
-	9,  // 5: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request.synchronizer_parameters_v32:type_name -> com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
-	0,  // 6: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisState:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateRequest
-	2,  // 7: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromLsuPredecessor:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest
-	4,  // 8: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request
-	6,  // 9: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromOnboardingStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromOnboardingStateV2Request
-	1,  // 10: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisState:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateResponse
-	3,  // 11: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromLsuPredecessor:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorResponse
-	5,  // 12: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Response
-	7,  // 13: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromOnboardingStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromOnboardingStateV2Response
-	10, // [10:14] is the sub-list for method output_type
-	6,  // [6:10] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	10, // 2: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateRequest.v33:type_name -> com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters
+	8,  // 3: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest.v31:type_name -> com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
+	9,  // 4: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest.v32:type_name -> com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
+	10, // 5: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest.v33:type_name -> com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters
+	8,  // 6: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request.synchronizer_parameters_v31:type_name -> com.digitalasset.canton.protocol.v31.StaticSynchronizerParameters
+	9,  // 7: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request.synchronizer_parameters_v32:type_name -> com.digitalasset.canton.protocol.v32.StaticSynchronizerParameters
+	10, // 8: com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request.v33:type_name -> com.digitalasset.canton.protocol.v33.StaticSynchronizerParameters
+	0,  // 9: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisState:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateRequest
+	2,  // 10: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromLsuPredecessor:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorRequest
+	4,  // 11: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Request
+	6,  // 12: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromOnboardingStateV2:input_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromOnboardingStateV2Request
+	1,  // 13: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisState:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateResponse
+	3,  // 14: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromLsuPredecessor:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromLsuPredecessorResponse
+	5,  // 15: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromGenesisStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromGenesisStateV2Response
+	7,  // 16: com.digitalasset.canton.sequencer.admin.v30.SequencerInitializationService.InitializeSequencerFromOnboardingStateV2:output_type -> com.digitalasset.canton.sequencer.admin.v30.InitializeSequencerFromOnboardingStateV2Response
+	13, // [13:17] is the sub-list for method output_type
+	9,  // [9:13] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() {
@@ -632,14 +691,17 @@ func file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_s
 	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_service_proto_msgTypes[0].OneofWrappers = []any{
 		(*InitializeSequencerFromGenesisStateRequest_V31)(nil),
 		(*InitializeSequencerFromGenesisStateRequest_V32)(nil),
+		(*InitializeSequencerFromGenesisStateRequest_V33)(nil),
 	}
 	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_service_proto_msgTypes[2].OneofWrappers = []any{
 		(*InitializeSequencerFromLsuPredecessorRequest_V31)(nil),
 		(*InitializeSequencerFromLsuPredecessorRequest_V32)(nil),
+		(*InitializeSequencerFromLsuPredecessorRequest_V33)(nil),
 	}
 	file_com_digitalasset_canton_sequencer_admin_v30_sequencer_initialization_service_proto_msgTypes[4].OneofWrappers = []any{
 		(*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV31)(nil),
 		(*InitializeSequencerFromGenesisStateV2Request_SynchronizerParametersV32)(nil),
+		(*InitializeSequencerFromGenesisStateV2Request_V33)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

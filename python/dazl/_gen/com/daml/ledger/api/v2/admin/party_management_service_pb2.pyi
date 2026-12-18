@@ -4,6 +4,7 @@
 # isort: skip_file
 from . import object_meta_pb2 as _object_meta_pb2
 from .. import crypto_pb2 as _crypto_pb2
+from .. import size_config_options_pb2 as _size_config_options_pb2
 from google.protobuf import field_mask_pb2 as _field_mask_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor

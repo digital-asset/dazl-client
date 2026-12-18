@@ -4,16 +4,13 @@
 # isort: skip_file
 
 from .value_pb2 import Identifier, Value, VersionedValue
-from .transaction_pb2 import ExternalCallResult, FatContractInstance, KeyWithMaintainers, Node, ThinContractInstance, Transaction, Versioned
+from .transaction_pb2 import ExternalCallResult, FatContractInstance, KeyWithMaintainers, Versioned
 
 __all__ = [
     "ExternalCallResult",
     "FatContractInstance",
     "Identifier",
     "KeyWithMaintainers",
-    "Node",
-    "ThinContractInstance",
-    "Transaction",
     "Value",
     "Versioned",
     "VersionedValue",

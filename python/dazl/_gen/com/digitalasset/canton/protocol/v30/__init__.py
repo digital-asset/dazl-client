@@ -16,7 +16,7 @@ from .participant_reassignment_pb2 import ActiveContract, AssignmentCommonData, 
 from .confirmation_response_pb2 import ConfirmationResponse, ConfirmationResponses, LocalVerdict, MerkleSeqIndex, ViewPosition
 from .mediator_pb2 import ConfirmationResultMessage, InformeeTree, MediatorReject, ParticipantReject, RejectionReason, Verdict
 from .versioned_google_rpc_status_pb2 import VersionedStatus
-from .sequencing_pb2 import CompressedBatch, PossiblyIgnoredSequencedEvent, Recipients, RecipientsTree, SequencingSubmissionCost, ServiceAgreement, StaticSynchronizerParameters
+from .sequencing_pb2 import PossiblyIgnoredSequencedEvent, Recipients, RecipientsTree, SequencingSubmissionCost, ServiceAgreement, StaticSynchronizerParameters
 from .storage_pb2 import StoredParties
 from .synchronization_pb2 import LsuSequencingTestMessage, LsuSequencingTestMessageContent, SignedProtocolMessage, TypedSignedProtocolMessageContent
 from .ordering_request_pb2 import OrderingRequest
@@ -35,7 +35,6 @@ __all__ = [
     "AssignmentView",
     "BlindableNode",
     "CommonMetadata",
-    "CompressedBatch",
     "ConfirmationResponse",
     "ConfirmationResponses",
     "ConfirmationResultMessage",

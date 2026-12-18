@@ -78,6 +78,16 @@ class ParticipantInspectionServiceStub:
                 request_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsRequest.SerializeToString,
                 response_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsResponse.FromString,
                 _registered_method=True)
+        self.LookupComputedAcsDigests = channel.unary_unary(
+                '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupComputedAcsDigests',
+                request_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsRequest.SerializeToString,
+                response_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsResponse.FromString,
+                _registered_method=True)
+        self.LookupAcsCommitmentStates = channel.unary_unary(
+                '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupAcsCommitmentStates',
+                request_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesRequest.SerializeToString,
+                response_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesResponse.FromString,
+                _registered_method=True)
         self.CountInFlight = channel.unary_unary(
                 '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/CountInFlight',
                 request_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.CountInFlightRequest.SerializeToString,
@@ -136,6 +146,18 @@ class ParticipantInspectionServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def LookupComputedAcsDigests(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def LookupAcsCommitmentStates(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def CountInFlight(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -184,6 +206,16 @@ def add_ParticipantInspectionServiceServicer_to_server(servicer, server):
                     servicer.GetIntervalsBehindForCounterParticipants,
                     request_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsRequest.FromString,
                     response_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsResponse.SerializeToString,
+            ),
+            'LookupComputedAcsDigests': grpc.unary_unary_rpc_method_handler(
+                    servicer.LookupComputedAcsDigests,
+                    request_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsRequest.FromString,
+                    response_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsResponse.SerializeToString,
+            ),
+            'LookupAcsCommitmentStates': grpc.unary_unary_rpc_method_handler(
+                    servicer.LookupAcsCommitmentStates,
+                    request_deserializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesRequest.FromString,
+                    response_serializer=com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesResponse.SerializeToString,
             ),
             'CountInFlight': grpc.unary_unary_rpc_method_handler(
                     servicer.CountInFlight,
@@ -407,6 +439,60 @@ class ParticipantInspectionService:
             '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/GetIntervalsBehindForCounterParticipants',
             com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsRequest.SerializeToString,
             com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.GetIntervalsBehindForCounterParticipantsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LookupComputedAcsDigests(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupComputedAcsDigests',
+            com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsRequest.SerializeToString,
+            com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupComputedAcsDigestsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LookupAcsCommitmentStates(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/com.digitalasset.canton.admin.participant.v30.ParticipantInspectionService/LookupAcsCommitmentStates',
+            com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesRequest.SerializeToString,
+            com_dot_digitalasset_dot_canton_dot_admin_dot_participant_dot_v30_dot_participant__inspection__service__pb2.LookupAcsCommitmentStatesResponse.FromString,
             options,
             channel_credentials,
             insecure,

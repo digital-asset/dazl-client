@@ -215,13 +215,14 @@ func (*ReassignmentEvent_Unassigned) isReassignmentEvent_Event() {}
 func (*ReassignmentEvent_Assigned) isReassignmentEvent_Event() {}
 
 type UnassignedEvent struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	ReassignmentId        string                 `protobuf:"bytes,1,opt,name=reassignment_id,json=reassignmentId,proto3" json:"reassignment_id,omitempty"`
-	ContractId            string                 `protobuf:"bytes,2,opt,name=contract_id,json=contractId,proto3" json:"contract_id,omitempty"`
-	TemplateId            *Identifier            `protobuf:"bytes,3,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
-	Source                string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
-	Target                string                 `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"`
-	Submitter             string                 `protobuf:"bytes,6,opt,name=submitter,proto3" json:"submitter,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ReassignmentId string                 `protobuf:"bytes,1,opt,name=reassignment_id,json=reassignmentId,proto3" json:"reassignment_id,omitempty"`
+	ContractId     string                 `protobuf:"bytes,2,opt,name=contract_id,json=contractId,proto3" json:"contract_id,omitempty"`
+	TemplateId     *Identifier            `protobuf:"bytes,3,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
+	Source         string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
+	Target         string                 `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"`
+	Submitter      string                 `protobuf:"bytes,6,opt,name=submitter,proto3" json:"submitter,omitempty"`
+	// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/reassignment.proto.
 	ReassignmentCounter   uint64                 `protobuf:"varint,7,opt,name=reassignment_counter,json=reassignmentCounter,proto3" json:"reassignment_counter,omitempty"`
 	AssignmentExclusivity *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=assignment_exclusivity,json=assignmentExclusivity,proto3" json:"assignment_exclusivity,omitempty"`
 	WitnessParties        []string               `protobuf:"bytes,9,rep,name=witness_parties,json=witnessParties,proto3" json:"witness_parties,omitempty"`
@@ -304,6 +305,7 @@ func (x *UnassignedEvent) GetSubmitter() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/reassignment.proto.
 func (x *UnassignedEvent) GetReassignmentCounter() uint64 {
 	if x != nil {
 		return x.ReassignmentCounter
@@ -347,13 +349,14 @@ func (x *UnassignedEvent) GetNodeId() int32 {
 }
 
 type AssignedEvent struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Source              string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	Target              string                 `protobuf:"bytes,2,opt,name=target,proto3" json:"target,omitempty"`
-	ReassignmentId      string                 `protobuf:"bytes,3,opt,name=reassignment_id,json=reassignmentId,proto3" json:"reassignment_id,omitempty"`
-	Submitter           string                 `protobuf:"bytes,4,opt,name=submitter,proto3" json:"submitter,omitempty"`
-	ReassignmentCounter uint64                 `protobuf:"varint,5,opt,name=reassignment_counter,json=reassignmentCounter,proto3" json:"reassignment_counter,omitempty"`
-	CreatedEvent        *CreatedEvent          `protobuf:"bytes,6,opt,name=created_event,json=createdEvent,proto3" json:"created_event,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Source         string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	Target         string                 `protobuf:"bytes,2,opt,name=target,proto3" json:"target,omitempty"`
+	ReassignmentId string                 `protobuf:"bytes,3,opt,name=reassignment_id,json=reassignmentId,proto3" json:"reassignment_id,omitempty"`
+	Submitter      string                 `protobuf:"bytes,4,opt,name=submitter,proto3" json:"submitter,omitempty"`
+	// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/reassignment.proto.
+	ReassignmentCounter uint64        `protobuf:"varint,5,opt,name=reassignment_counter,json=reassignmentCounter,proto3" json:"reassignment_counter,omitempty"`
+	CreatedEvent        *CreatedEvent `protobuf:"bytes,6,opt,name=created_event,json=createdEvent,proto3" json:"created_event,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -416,6 +419,7 @@ func (x *AssignedEvent) GetSubmitter() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in com/daml/ledger/api/v2/reassignment.proto.
 func (x *AssignedEvent) GetReassignmentCounter() uint64 {
 	if x != nil {
 		return x.ReassignmentCounter
@@ -454,7 +458,7 @@ const file_com_daml_ledger_api_v2_reassignment_proto_rawDesc = "" +
 	"unassigned\x18\x01 \x01(\v2'.com.daml.ledger.api.v2.UnassignedEventH\x00R\n" +
 	"unassigned\x12C\n" +
 	"\bassigned\x18\x02 \x01(\v2%.com.daml.ledger.api.v2.AssignedEventH\x00R\bassignedB\a\n" +
-	"\x05event\"\xf1\x03\n" +
+	"\x05event\"\xf5\x03\n" +
 	"\x0fUnassignedEvent\x12'\n" +
 	"\x0freassignment_id\x18\x01 \x01(\tR\x0ereassignmentId\x12\x1f\n" +
 	"\vcontract_id\x18\x02 \x01(\tR\n" +
@@ -463,20 +467,20 @@ const file_com_daml_ledger_api_v2_reassignment_proto_rawDesc = "" +
 	"templateId\x12\x16\n" +
 	"\x06source\x18\x04 \x01(\tR\x06source\x12\x16\n" +
 	"\x06target\x18\x05 \x01(\tR\x06target\x12\x1c\n" +
-	"\tsubmitter\x18\x06 \x01(\tR\tsubmitter\x121\n" +
-	"\x14reassignment_counter\x18\a \x01(\x04R\x13reassignmentCounter\x12Q\n" +
+	"\tsubmitter\x18\x06 \x01(\tR\tsubmitter\x125\n" +
+	"\x14reassignment_counter\x18\a \x01(\x04B\x02\x18\x01R\x13reassignmentCounter\x12Q\n" +
 	"\x16assignment_exclusivity\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\x15assignmentExclusivity\x12'\n" +
 	"\x0fwitness_parties\x18\t \x03(\tR\x0ewitnessParties\x12!\n" +
 	"\fpackage_name\x18\n" +
 	" \x01(\tR\vpackageName\x12\x16\n" +
 	"\x06offset\x18\v \x01(\x03R\x06offset\x12\x17\n" +
-	"\anode_id\x18\f \x01(\x05R\x06nodeId\"\x84\x02\n" +
+	"\anode_id\x18\f \x01(\x05R\x06nodeId\"\x88\x02\n" +
 	"\rAssignedEvent\x12\x16\n" +
 	"\x06source\x18\x01 \x01(\tR\x06source\x12\x16\n" +
 	"\x06target\x18\x02 \x01(\tR\x06target\x12'\n" +
 	"\x0freassignment_id\x18\x03 \x01(\tR\x0ereassignmentId\x12\x1c\n" +
-	"\tsubmitter\x18\x04 \x01(\tR\tsubmitter\x121\n" +
-	"\x14reassignment_counter\x18\x05 \x01(\x04R\x13reassignmentCounter\x12I\n" +
+	"\tsubmitter\x18\x04 \x01(\tR\tsubmitter\x125\n" +
+	"\x14reassignment_counter\x18\x05 \x01(\x04B\x02\x18\x01R\x13reassignmentCounter\x12I\n" +
 	"\rcreated_event\x18\x06 \x01(\v2$.com.daml.ledger.api.v2.CreatedEventR\fcreatedEventB\x90\x01\n" +
 	"\x16com.daml.ledger.api.v2B\x16ReassignmentOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\xaa\x02\x16Com.Daml.Ledger.Api.V2b\x06proto3"
 

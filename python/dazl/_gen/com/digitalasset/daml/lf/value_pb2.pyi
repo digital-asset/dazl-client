@@ -30,7 +30,7 @@ class Identifier(_message.Message):
     def __init__(self, package_id: _Optional[str] = ..., module_name: _Optional[_Iterable[str]] = ..., name: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Value(_message.Message):
-    __slots__ = ("unit", "bool", "int64", "date", "timestamp", "numeric", "party", "text", "contract_id", "optional", "list", "map", "text_map", "record", "variant", "enum")
+    __slots__ = ("unit", "bool", "int64", "date", "timestamp", "numeric", "party", "text", "contract_id", "optional", "list", "map", "text_map", "uint256", "record", "variant", "enum")
     class Record(_message.Message):
         __slots__ = ("fields",)
         class Field(_message.Message):
@@ -100,6 +100,7 @@ class Value(_message.Message):
     LIST_FIELD_NUMBER: _ClassVar[int]
     MAP_FIELD_NUMBER: _ClassVar[int]
     TEXT_MAP_FIELD_NUMBER: _ClassVar[int]
+    UINT256_FIELD_NUMBER: _ClassVar[int]
     RECORD_FIELD_NUMBER: _ClassVar[int]
     VARIANT_FIELD_NUMBER: _ClassVar[int]
     ENUM_FIELD_NUMBER: _ClassVar[int]
@@ -116,7 +117,8 @@ class Value(_message.Message):
     list: Value.List
     map: Value.Map
     text_map: Value.TextMap
+    uint256: bytes
     record: Value.Record
     variant: Value.Variant
     enum: Value.Enum
-    def __init__(self, unit: _Optional[_Union[_empty_pb2.Empty, _Mapping]] = ..., bool: _Optional[bool] = ..., int64: _Optional[int] = ..., date: _Optional[int] = ..., timestamp: _Optional[int] = ..., numeric: _Optional[str] = ..., party: _Optional[str] = ..., text: _Optional[str] = ..., contract_id: _Optional[bytes] = ..., optional: _Optional[_Union[Value.Optional, _Mapping]] = ..., list: _Optional[_Union[Value.List, _Mapping]] = ..., map: _Optional[_Union[Value.Map, _Mapping]] = ..., text_map: _Optional[_Union[Value.TextMap, _Mapping]] = ..., record: _Optional[_Union[Value.Record, _Mapping]] = ..., variant: _Optional[_Union[Value.Variant, _Mapping]] = ..., enum: _Optional[_Union[Value.Enum, _Mapping]] = ...) -> None: ...
+    def __init__(self, unit: _Optional[_Union[_empty_pb2.Empty, _Mapping]] = ..., bool: _Optional[bool] = ..., int64: _Optional[int] = ..., date: _Optional[int] = ..., timestamp: _Optional[int] = ..., numeric: _Optional[str] = ..., party: _Optional[str] = ..., text: _Optional[str] = ..., contract_id: _Optional[bytes] = ..., optional: _Optional[_Union[Value.Optional, _Mapping]] = ..., list: _Optional[_Union[Value.List, _Mapping]] = ..., map: _Optional[_Union[Value.Map, _Mapping]] = ..., text_map: _Optional[_Union[Value.TextMap, _Mapping]] = ..., uint256: _Optional[bytes] = ..., record: _Optional[_Union[Value.Record, _Mapping]] = ..., variant: _Optional[_Union[Value.Variant, _Mapping]] = ..., enum: _Optional[_Union[Value.Enum, _Mapping]] = ...) -> None: ...

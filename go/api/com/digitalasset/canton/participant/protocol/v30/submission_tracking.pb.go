@@ -150,6 +150,7 @@ type SubmissionTrackingData struct {
 	// Types that are valid to be assigned to Tracking:
 	//
 	//	*SubmissionTrackingData_Transaction
+	//	*SubmissionTrackingData_Reassignment
 	Tracking      isSubmissionTrackingData_Tracking `protobuf_oneof:"tracking"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -201,6 +202,15 @@ func (x *SubmissionTrackingData) GetTransaction() *TransactionSubmissionTracking
 	return nil
 }
 
+func (x *SubmissionTrackingData) GetReassignment() *ReassignmentSubmissionTrackingData {
+	if x != nil {
+		if x, ok := x.Tracking.(*SubmissionTrackingData_Reassignment); ok {
+			return x.Reassignment
+		}
+	}
+	return nil
+}
+
 type isSubmissionTrackingData_Tracking interface {
 	isSubmissionTrackingData_Tracking()
 }
@@ -209,21 +219,110 @@ type SubmissionTrackingData_Transaction struct {
 	Transaction *TransactionSubmissionTrackingData `protobuf:"bytes,1,opt,name=transaction,proto3,oneof"`
 }
 
+type SubmissionTrackingData_Reassignment struct {
+	Reassignment *ReassignmentSubmissionTrackingData `protobuf:"bytes,2,opt,name=reassignment,proto3,oneof"`
+}
+
 func (*SubmissionTrackingData_Transaction) isSubmissionTrackingData_Tracking() {}
 
+func (*SubmissionTrackingData_Reassignment) isSubmissionTrackingData_Tracking() {}
+
+type RejectionCause struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Cause:
+	//
+	//	*RejectionCause_Timeout
+	//	*RejectionCause_RejectionReasonTemplate
+	Cause         isRejectionCause_Cause `protobuf_oneof:"cause"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RejectionCause) Reset() {
+	*x = RejectionCause{}
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RejectionCause) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RejectionCause) ProtoMessage() {}
+
+func (x *RejectionCause) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RejectionCause.ProtoReflect.Descriptor instead.
+func (*RejectionCause) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RejectionCause) GetCause() isRejectionCause_Cause {
+	if x != nil {
+		return x.Cause
+	}
+	return nil
+}
+
+func (x *RejectionCause) GetTimeout() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.Cause.(*RejectionCause_Timeout); ok {
+			return x.Timeout
+		}
+	}
+	return nil
+}
+
+func (x *RejectionCause) GetRejectionReasonTemplate() *CommandRejected_GrpcRejectionReasonTemplate {
+	if x != nil {
+		if x, ok := x.Cause.(*RejectionCause_RejectionReasonTemplate); ok {
+			return x.RejectionReasonTemplate
+		}
+	}
+	return nil
+}
+
+type isRejectionCause_Cause interface {
+	isRejectionCause_Cause()
+}
+
+type RejectionCause_Timeout struct {
+	Timeout *emptypb.Empty `protobuf:"bytes,1,opt,name=timeout,proto3,oneof"`
+}
+
+type RejectionCause_RejectionReasonTemplate struct {
+	RejectionReasonTemplate *CommandRejected_GrpcRejectionReasonTemplate `protobuf:"bytes,2,opt,name=rejection_reason_template,json=rejectionReasonTemplate,proto3,oneof"`
+}
+
+func (*RejectionCause_Timeout) isRejectionCause_Cause() {}
+
+func (*RejectionCause_RejectionReasonTemplate) isRejectionCause_Cause() {}
+
 type TransactionSubmissionTrackingData struct {
-	state                  protoimpl.MessageState                            `protogen:"open.v1"`
-	CompletionInfo         *CompletionInfo                                   `protobuf:"bytes,1,opt,name=completion_info,json=completionInfo,proto3" json:"completion_info,omitempty"`
-	RejectionCause         *TransactionSubmissionTrackingData_RejectionCause `protobuf:"bytes,2,opt,name=rejection_cause,json=rejectionCause,proto3" json:"rejection_cause,omitempty"`
-	PhysicalSynchronizerId string                                            `protobuf:"bytes,3,opt,name=physical_synchronizer_id,json=physicalSynchronizerId,proto3" json:"physical_synchronizer_id,omitempty"`
-	TransactionHash        []byte                                            `protobuf:"bytes,4,opt,name=transaction_hash,json=transactionHash,proto3" json:"transaction_hash,omitempty"`
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	CompletionInfo         *CompletionInfo        `protobuf:"bytes,1,opt,name=completion_info,json=completionInfo,proto3" json:"completion_info,omitempty"`
+	RejectionCause         *RejectionCause        `protobuf:"bytes,2,opt,name=rejection_cause,json=rejectionCause,proto3" json:"rejection_cause,omitempty"`
+	PhysicalSynchronizerId string                 `protobuf:"bytes,3,opt,name=physical_synchronizer_id,json=physicalSynchronizerId,proto3" json:"physical_synchronizer_id,omitempty"`
+	TransactionHash        []byte                 `protobuf:"bytes,4,opt,name=transaction_hash,json=transactionHash,proto3" json:"transaction_hash,omitempty"`
+	MaxSequencingTime      *int64                 `protobuf:"varint,5,opt,name=max_sequencing_time,json=maxSequencingTime,proto3,oneof" json:"max_sequencing_time,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
 func (x *TransactionSubmissionTrackingData) Reset() {
 	*x = TransactionSubmissionTrackingData{}
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[3]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -235,7 +334,7 @@ func (x *TransactionSubmissionTrackingData) String() string {
 func (*TransactionSubmissionTrackingData) ProtoMessage() {}
 
 func (x *TransactionSubmissionTrackingData) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[3]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -248,7 +347,7 @@ func (x *TransactionSubmissionTrackingData) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TransactionSubmissionTrackingData.ProtoReflect.Descriptor instead.
 func (*TransactionSubmissionTrackingData) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescGZIP(), []int{3}
+	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TransactionSubmissionTrackingData) GetCompletionInfo() *CompletionInfo {
@@ -258,7 +357,7 @@ func (x *TransactionSubmissionTrackingData) GetCompletionInfo() *CompletionInfo 
 	return nil
 }
 
-func (x *TransactionSubmissionTrackingData) GetRejectionCause() *TransactionSubmissionTrackingData_RejectionCause {
+func (x *TransactionSubmissionTrackingData) GetRejectionCause() *RejectionCause {
 	if x != nil {
 		return x.RejectionCause
 	}
@@ -279,6 +378,81 @@ func (x *TransactionSubmissionTrackingData) GetTransactionHash() []byte {
 	return nil
 }
 
+func (x *TransactionSubmissionTrackingData) GetMaxSequencingTime() int64 {
+	if x != nil && x.MaxSequencingTime != nil {
+		return *x.MaxSequencingTime
+	}
+	return 0
+}
+
+type ReassignmentSubmissionTrackingData struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	CompletionInfo         *CompletionInfo        `protobuf:"bytes,1,opt,name=completion_info,json=completionInfo,proto3" json:"completion_info,omitempty"`
+	RejectionCause         *RejectionCause        `protobuf:"bytes,2,opt,name=rejection_cause,json=rejectionCause,proto3" json:"rejection_cause,omitempty"`
+	PhysicalSynchronizerId string                 `protobuf:"bytes,3,opt,name=physical_synchronizer_id,json=physicalSynchronizerId,proto3" json:"physical_synchronizer_id,omitempty"`
+	MaxSequencingTime      *int64                 `protobuf:"varint,4,opt,name=max_sequencing_time,json=maxSequencingTime,proto3,oneof" json:"max_sequencing_time,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ReassignmentSubmissionTrackingData) Reset() {
+	*x = ReassignmentSubmissionTrackingData{}
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReassignmentSubmissionTrackingData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReassignmentSubmissionTrackingData) ProtoMessage() {}
+
+func (x *ReassignmentSubmissionTrackingData) ProtoReflect() protoreflect.Message {
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReassignmentSubmissionTrackingData.ProtoReflect.Descriptor instead.
+func (*ReassignmentSubmissionTrackingData) Descriptor() ([]byte, []int) {
+	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ReassignmentSubmissionTrackingData) GetCompletionInfo() *CompletionInfo {
+	if x != nil {
+		return x.CompletionInfo
+	}
+	return nil
+}
+
+func (x *ReassignmentSubmissionTrackingData) GetRejectionCause() *RejectionCause {
+	if x != nil {
+		return x.RejectionCause
+	}
+	return nil
+}
+
+func (x *ReassignmentSubmissionTrackingData) GetPhysicalSynchronizerId() string {
+	if x != nil {
+		return x.PhysicalSynchronizerId
+	}
+	return ""
+}
+
+func (x *ReassignmentSubmissionTrackingData) GetMaxSequencingTime() int64 {
+	if x != nil && x.MaxSequencingTime != nil {
+		return *x.MaxSequencingTime
+	}
+	return 0
+}
+
 type CommandRejected_GrpcRejectionReasonTemplate struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        []byte                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
@@ -288,7 +462,7 @@ type CommandRejected_GrpcRejectionReasonTemplate struct {
 
 func (x *CommandRejected_GrpcRejectionReasonTemplate) Reset() {
 	*x = CommandRejected_GrpcRejectionReasonTemplate{}
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[4]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -300,7 +474,7 @@ func (x *CommandRejected_GrpcRejectionReasonTemplate) String() string {
 func (*CommandRejected_GrpcRejectionReasonTemplate) ProtoMessage() {}
 
 func (x *CommandRejected_GrpcRejectionReasonTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[4]
+	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -323,90 +497,6 @@ func (x *CommandRejected_GrpcRejectionReasonTemplate) GetStatus() []byte {
 	return nil
 }
 
-type TransactionSubmissionTrackingData_RejectionCause struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Cause:
-	//
-	//	*TransactionSubmissionTrackingData_RejectionCause_Timeout
-	//	*TransactionSubmissionTrackingData_RejectionCause_RejectionReasonTemplate
-	Cause         isTransactionSubmissionTrackingData_RejectionCause_Cause `protobuf_oneof:"cause"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) Reset() {
-	*x = TransactionSubmissionTrackingData_RejectionCause{}
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TransactionSubmissionTrackingData_RejectionCause) ProtoMessage() {}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) ProtoReflect() protoreflect.Message {
-	mi := &file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TransactionSubmissionTrackingData_RejectionCause.ProtoReflect.Descriptor instead.
-func (*TransactionSubmissionTrackingData_RejectionCause) Descriptor() ([]byte, []int) {
-	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescGZIP(), []int{3, 0}
-}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) GetCause() isTransactionSubmissionTrackingData_RejectionCause_Cause {
-	if x != nil {
-		return x.Cause
-	}
-	return nil
-}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) GetTimeout() *emptypb.Empty {
-	if x != nil {
-		if x, ok := x.Cause.(*TransactionSubmissionTrackingData_RejectionCause_Timeout); ok {
-			return x.Timeout
-		}
-	}
-	return nil
-}
-
-func (x *TransactionSubmissionTrackingData_RejectionCause) GetRejectionReasonTemplate() *CommandRejected_GrpcRejectionReasonTemplate {
-	if x != nil {
-		if x, ok := x.Cause.(*TransactionSubmissionTrackingData_RejectionCause_RejectionReasonTemplate); ok {
-			return x.RejectionReasonTemplate
-		}
-	}
-	return nil
-}
-
-type isTransactionSubmissionTrackingData_RejectionCause_Cause interface {
-	isTransactionSubmissionTrackingData_RejectionCause_Cause()
-}
-
-type TransactionSubmissionTrackingData_RejectionCause_Timeout struct {
-	Timeout *emptypb.Empty `protobuf:"bytes,1,opt,name=timeout,proto3,oneof"`
-}
-
-type TransactionSubmissionTrackingData_RejectionCause_RejectionReasonTemplate struct {
-	RejectionReasonTemplate *CommandRejected_GrpcRejectionReasonTemplate `protobuf:"bytes,2,opt,name=rejection_reason_template,json=rejectionReasonTemplate,proto3,oneof"`
-}
-
-func (*TransactionSubmissionTrackingData_RejectionCause_Timeout) isTransactionSubmissionTrackingData_RejectionCause_Cause() {
-}
-
-func (*TransactionSubmissionTrackingData_RejectionCause_RejectionReasonTemplate) isTransactionSubmissionTrackingData_RejectionCause_Cause() {
-}
-
 var File_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto protoreflect.FileDescriptor
 
 const file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDesc = "" +
@@ -422,20 +512,29 @@ const file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_
 	"\x11paid_traffic_cost\x18\x06 \x01(\x03R\x0fpaidTrafficCost\"H\n" +
 	"\x0fCommandRejected\x1a5\n" +
 	"\x1bGrpcRejectionReasonTemplate\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\fR\x06status\"\x9d\x01\n" +
+	"\x06status\x18\x01 \x01(\fR\x06status\"\x99\x02\n" +
 	"\x16SubmissionTrackingData\x12w\n" +
-	"\vtransaction\x18\x01 \x01(\v2S.com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingDataH\x00R\vtransactionB\n" +
+	"\vtransaction\x18\x01 \x01(\v2S.com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingDataH\x00R\vtransaction\x12z\n" +
+	"\freassignment\x18\x02 \x01(\v2T.com.digitalasset.canton.participant.protocol.v30.ReassignmentSubmissionTrackingDataH\x00R\freassignmentB\n" +
 	"\n" +
-	"\btracking\"\xef\x04\n" +
-	"!TransactionSubmissionTrackingData\x12i\n" +
-	"\x0fcompletion_info\x18\x01 \x01(\v2@.com.digitalasset.canton.participant.protocol.v30.CompletionInfoR\x0ecompletionInfo\x12\x8b\x01\n" +
-	"\x0frejection_cause\x18\x02 \x01(\v2b.com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.RejectionCauseR\x0erejectionCause\x128\n" +
-	"\x18physical_synchronizer_id\x18\x03 \x01(\tR\x16physicalSynchronizerId\x12)\n" +
-	"\x10transaction_hash\x18\x04 \x01(\fR\x0ftransactionHash\x1a\xeb\x01\n" +
+	"\btracking\"\xeb\x01\n" +
 	"\x0eRejectionCause\x122\n" +
 	"\atimeout\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\atimeout\x12\x9b\x01\n" +
 	"\x19rejection_reason_template\x18\x02 \x01(\v2].com.digitalasset.canton.participant.protocol.v30.CommandRejected.GrpcRejectionReasonTemplateH\x00R\x17rejectionReasonTemplateB\a\n" +
-	"\x05causeBaZ_github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/participant/protocol/v30b\x06proto3"
+	"\x05cause\"\xab\x03\n" +
+	"!TransactionSubmissionTrackingData\x12i\n" +
+	"\x0fcompletion_info\x18\x01 \x01(\v2@.com.digitalasset.canton.participant.protocol.v30.CompletionInfoR\x0ecompletionInfo\x12i\n" +
+	"\x0frejection_cause\x18\x02 \x01(\v2@.com.digitalasset.canton.participant.protocol.v30.RejectionCauseR\x0erejectionCause\x128\n" +
+	"\x18physical_synchronizer_id\x18\x03 \x01(\tR\x16physicalSynchronizerId\x12)\n" +
+	"\x10transaction_hash\x18\x04 \x01(\fR\x0ftransactionHash\x123\n" +
+	"\x13max_sequencing_time\x18\x05 \x01(\x03H\x00R\x11maxSequencingTime\x88\x01\x01B\x16\n" +
+	"\x14_max_sequencing_time\"\x81\x03\n" +
+	"\"ReassignmentSubmissionTrackingData\x12i\n" +
+	"\x0fcompletion_info\x18\x01 \x01(\v2@.com.digitalasset.canton.participant.protocol.v30.CompletionInfoR\x0ecompletionInfo\x12i\n" +
+	"\x0frejection_cause\x18\x02 \x01(\v2@.com.digitalasset.canton.participant.protocol.v30.RejectionCauseR\x0erejectionCause\x128\n" +
+	"\x18physical_synchronizer_id\x18\x03 \x01(\tR\x16physicalSynchronizerId\x123\n" +
+	"\x13max_sequencing_time\x18\x04 \x01(\x03H\x00R\x11maxSequencingTime\x88\x01\x01B\x16\n" +
+	"\x14_max_sequencing_timeBaZ_github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/participant/protocol/v30b\x06proto3"
 
 var (
 	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescOnce sync.Once
@@ -449,29 +548,33 @@ func file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_p
 	return file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDescData
 }
 
-var file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_goTypes = []any{
-	(*CompletionInfo)(nil),                                   // 0: com.digitalasset.canton.participant.protocol.v30.CompletionInfo
-	(*CommandRejected)(nil),                                  // 1: com.digitalasset.canton.participant.protocol.v30.CommandRejected
-	(*SubmissionTrackingData)(nil),                           // 2: com.digitalasset.canton.participant.protocol.v30.SubmissionTrackingData
-	(*TransactionSubmissionTrackingData)(nil),                // 3: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData
-	(*CommandRejected_GrpcRejectionReasonTemplate)(nil),      // 4: com.digitalasset.canton.participant.protocol.v30.CommandRejected.GrpcRejectionReasonTemplate
-	(*TransactionSubmissionTrackingData_RejectionCause)(nil), // 5: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.RejectionCause
-	(*v30.DeduplicationPeriod)(nil),                          // 6: com.digitalasset.canton.protocol.v30.DeduplicationPeriod
-	(*emptypb.Empty)(nil),                                    // 7: google.protobuf.Empty
+	(*CompletionInfo)(nil),                              // 0: com.digitalasset.canton.participant.protocol.v30.CompletionInfo
+	(*CommandRejected)(nil),                             // 1: com.digitalasset.canton.participant.protocol.v30.CommandRejected
+	(*SubmissionTrackingData)(nil),                      // 2: com.digitalasset.canton.participant.protocol.v30.SubmissionTrackingData
+	(*RejectionCause)(nil),                              // 3: com.digitalasset.canton.participant.protocol.v30.RejectionCause
+	(*TransactionSubmissionTrackingData)(nil),           // 4: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData
+	(*ReassignmentSubmissionTrackingData)(nil),          // 5: com.digitalasset.canton.participant.protocol.v30.ReassignmentSubmissionTrackingData
+	(*CommandRejected_GrpcRejectionReasonTemplate)(nil), // 6: com.digitalasset.canton.participant.protocol.v30.CommandRejected.GrpcRejectionReasonTemplate
+	(*v30.DeduplicationPeriod)(nil),                     // 7: com.digitalasset.canton.protocol.v30.DeduplicationPeriod
+	(*emptypb.Empty)(nil),                               // 8: google.protobuf.Empty
 }
 var file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_depIdxs = []int32{
-	6, // 0: com.digitalasset.canton.participant.protocol.v30.CompletionInfo.opt_deduplication_period:type_name -> com.digitalasset.canton.protocol.v30.DeduplicationPeriod
-	3, // 1: com.digitalasset.canton.participant.protocol.v30.SubmissionTrackingData.transaction:type_name -> com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData
-	0, // 2: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.completion_info:type_name -> com.digitalasset.canton.participant.protocol.v30.CompletionInfo
-	5, // 3: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.rejection_cause:type_name -> com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.RejectionCause
-	7, // 4: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.RejectionCause.timeout:type_name -> google.protobuf.Empty
-	4, // 5: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.RejectionCause.rejection_reason_template:type_name -> com.digitalasset.canton.participant.protocol.v30.CommandRejected.GrpcRejectionReasonTemplate
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	7, // 0: com.digitalasset.canton.participant.protocol.v30.CompletionInfo.opt_deduplication_period:type_name -> com.digitalasset.canton.protocol.v30.DeduplicationPeriod
+	4, // 1: com.digitalasset.canton.participant.protocol.v30.SubmissionTrackingData.transaction:type_name -> com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData
+	5, // 2: com.digitalasset.canton.participant.protocol.v30.SubmissionTrackingData.reassignment:type_name -> com.digitalasset.canton.participant.protocol.v30.ReassignmentSubmissionTrackingData
+	8, // 3: com.digitalasset.canton.participant.protocol.v30.RejectionCause.timeout:type_name -> google.protobuf.Empty
+	6, // 4: com.digitalasset.canton.participant.protocol.v30.RejectionCause.rejection_reason_template:type_name -> com.digitalasset.canton.participant.protocol.v30.CommandRejected.GrpcRejectionReasonTemplate
+	0, // 5: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.completion_info:type_name -> com.digitalasset.canton.participant.protocol.v30.CompletionInfo
+	3, // 6: com.digitalasset.canton.participant.protocol.v30.TransactionSubmissionTrackingData.rejection_cause:type_name -> com.digitalasset.canton.participant.protocol.v30.RejectionCause
+	0, // 7: com.digitalasset.canton.participant.protocol.v30.ReassignmentSubmissionTrackingData.completion_info:type_name -> com.digitalasset.canton.participant.protocol.v30.CompletionInfo
+	3, // 8: com.digitalasset.canton.participant.protocol.v30.ReassignmentSubmissionTrackingData.rejection_cause:type_name -> com.digitalasset.canton.participant.protocol.v30.RejectionCause
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_init() }
@@ -481,18 +584,21 @@ func file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_p
 	}
 	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[2].OneofWrappers = []any{
 		(*SubmissionTrackingData_Transaction)(nil),
+		(*SubmissionTrackingData_Reassignment)(nil),
 	}
-	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5].OneofWrappers = []any{
-		(*TransactionSubmissionTrackingData_RejectionCause_Timeout)(nil),
-		(*TransactionSubmissionTrackingData_RejectionCause_RejectionReasonTemplate)(nil),
+	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[3].OneofWrappers = []any{
+		(*RejectionCause_Timeout)(nil),
+		(*RejectionCause_RejectionReasonTemplate)(nil),
 	}
+	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[4].OneofWrappers = []any{}
+	file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDesc), len(file_com_digitalasset_canton_participant_protocol_v30_submission_tracking_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -26,12 +26,13 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from . import size_config_options_pb2 as com_dot_daml_dot_ledger_dot_api_dot_v2_dot_size__config__options__pb2
 from . import value_pb2 as com_dot_daml_dot_ledger_dot_api_dot_v2_dot_value__pb2
 from google.protobuf import duration_pb2 as google_dot_protobuf_dot_duration__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%com/daml/ledger/api/v2/commands.proto\x12\x16\x63om.daml.ledger.api.v2\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x02\n\x07\x43ommand\x12?\n\x06\x63reate\x18\x01 \x01(\x0b\x32%.com.daml.ledger.api.v2.CreateCommandH\x00R\x06\x63reate\x12\x45\n\x08\x65xercise\x18\x02 \x01(\x0b\x32\'.com.daml.ledger.api.v2.ExerciseCommandH\x00R\x08\x65xercise\x12V\n\x0f\x65xercise_by_key\x18\x04 \x01(\x0b\x32,.com.daml.ledger.api.v2.ExerciseByKeyCommandH\x00R\rexerciseByKey\x12\x62\n\x13\x63reate_and_exercise\x18\x03 \x01(\x0b\x32\x30.com.daml.ledger.api.v2.CreateAndExerciseCommandH\x00R\x11\x63reateAndExerciseB\t\n\x07\x63ommand\"\x9f\x01\n\rCreateCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12I\n\x10\x63reate_arguments\x18\x02 \x01(\x0b\x32\x1e.com.daml.ledger.api.v2.RecordR\x0f\x63reateArguments\"\xd7\x01\n\x0f\x45xerciseCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x1f\n\x0b\x63ontract_id\x18\x02 \x01(\tR\ncontractId\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12\x46\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueR\x0e\x63hoiceArgument\"\xfd\x01\n\x14\x45xerciseByKeyCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12@\n\x0c\x63ontract_key\x18\x02 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueR\x0b\x63ontractKey\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12\x46\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueR\x0e\x63hoiceArgument\"\x8a\x02\n\x18\x43reateAndExerciseCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12I\n\x10\x63reate_arguments\x18\x02 \x01(\x0b\x32\x1e.com.daml.ledger.api.v2.RecordR\x0f\x63reateArguments\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12\x46\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueR\x0e\x63hoiceArgument\"\xd0\x01\n\x11\x44isclosedContract\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x1f\n\x0b\x63ontract_id\x18\x02 \x01(\tR\ncontractId\x12,\n\x12\x63reated_event_blob\x18\x03 \x01(\x0cR\x10\x63reatedEventBlob\x12\'\n\x0fsynchronizer_id\x18\x04 \x01(\tR\x0esynchronizerId\"\x9b\x07\n\x08\x43ommands\x12\x1f\n\x0bworkflow_id\x18\x01 \x01(\tR\nworkflowId\x12\x17\n\x07user_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n\ncommand_id\x18\x03 \x01(\tR\tcommandId\x12;\n\x08\x63ommands\x18\x04 \x03(\x0b\x32\x1f.com.daml.ledger.api.v2.CommandR\x08\x63ommands\x12R\n\x16\x64\x65\x64uplication_duration\x18\x05 \x01(\x0b\x32\x19.google.protobuf.DurationH\x00R\x15\x64\x65\x64uplicationDuration\x12\x33\n\x14\x64\x65\x64uplication_offset\x18\x06 \x01(\x03H\x00R\x13\x64\x65\x64uplicationOffset\x12I\n\x13min_ledger_time_abs\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x10minLedgerTimeAbs\x12H\n\x13min_ledger_time_rel\x18\x08 \x01(\x0b\x32\x19.google.protobuf.DurationR\x10minLedgerTimeRel\x12\x15\n\x06\x61\x63t_as\x18\t \x03(\tR\x05\x61\x63tAs\x12\x17\n\x07read_as\x18\n \x03(\tR\x06readAs\x12#\n\rsubmission_id\x18\x0b \x01(\tR\x0csubmissionId\x12Z\n\x13\x64isclosed_contracts\x18\x0c \x03(\x0b\x32).com.daml.ledger.api.v2.DisclosedContractR\x12\x64isclosedContracts\x12\'\n\x0fsynchronizer_id\x18\r \x01(\tR\x0esynchronizerId\x12\x45\n\x1fpackage_id_selection_preference\x18\x0e \x03(\tR\x1cpackageIdSelectionPreference\x12\x61\n\x16prefetch_contract_keys\x18\x0f \x03(\x0b\x32+.com.daml.ledger.api.v2.PrefetchContractKeyR\x14prefetchContractKeys\x12+\n\x0ftaps_max_passes\x18\x10 \x01(\rH\x01R\rtapsMaxPasses\x88\x01\x01\x42\x16\n\x14\x64\x65\x64uplication_periodB\x12\n\x10_taps_max_passes\"\xc1\x01\n\x13PrefetchContractKey\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12@\n\x0c\x63ontract_key\x18\x02 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueR\x0b\x63ontractKey\x12\x19\n\x05limit\x18\x03 \x01(\rH\x00R\x05limit\x88\x01\x01\x42\x08\n\x06_limitB\x8c\x01\n\x16\x63om.daml.ledger.api.v2B\x12\x43ommandsOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\xaa\x02\x16\x43om.Daml.Ledger.Api.V2b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%com/daml/ledger/api/v2/commands.proto\x12\x16\x63om.daml.ledger.api.v2\x1a\x30\x63om/daml/ledger/api/v2/size_config_options.proto\x1a\"com/daml/ledger/api/v2/value.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x02\n\x07\x43ommand\x12?\n\x06\x63reate\x18\x01 \x01(\x0b\x32%.com.daml.ledger.api.v2.CreateCommandH\x00R\x06\x63reate\x12\x45\n\x08\x65xercise\x18\x02 \x01(\x0b\x32\'.com.daml.ledger.api.v2.ExerciseCommandH\x00R\x08\x65xercise\x12V\n\x0f\x65xercise_by_key\x18\x04 \x01(\x0b\x32,.com.daml.ledger.api.v2.ExerciseByKeyCommandH\x00R\rexerciseByKey\x12\x62\n\x13\x63reate_and_exercise\x18\x03 \x01(\x0b\x32\x30.com.daml.ledger.api.v2.CreateAndExerciseCommandH\x00R\x11\x63reateAndExerciseB\t\n\x07\x63ommand\"\xa5\x01\n\rCreateCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12O\n\x10\x63reate_arguments\x18\x02 \x01(\x0b\x32\x1e.com.daml.ledger.api.v2.RecordB\x04\xc0\xf3\x18\x01R\x0f\x63reateArguments\"\xdd\x01\n\x0f\x45xerciseCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x1f\n\x0b\x63ontract_id\x18\x02 \x01(\tR\ncontractId\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12L\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0e\x63hoiceArgument\"\x89\x02\n\x14\x45xerciseByKeyCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x46\n\x0c\x63ontract_key\x18\x02 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0b\x63ontractKey\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12L\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0e\x63hoiceArgument\"\x96\x02\n\x18\x43reateAndExerciseCommand\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12O\n\x10\x63reate_arguments\x18\x02 \x01(\x0b\x32\x1e.com.daml.ledger.api.v2.RecordB\x04\xc0\xf3\x18\x01R\x0f\x63reateArguments\x12\x16\n\x06\x63hoice\x18\x03 \x01(\tR\x06\x63hoice\x12L\n\x0f\x63hoice_argument\x18\x04 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0e\x63hoiceArgument\"\xd0\x01\n\x11\x44isclosedContract\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x1f\n\x0b\x63ontract_id\x18\x02 \x01(\tR\ncontractId\x12,\n\x12\x63reated_event_blob\x18\x03 \x01(\x0cR\x10\x63reatedEventBlob\x12\'\n\x0fsynchronizer_id\x18\x04 \x01(\tR\x0esynchronizerId\"\xba\x07\n\x08\x43ommands\x12\x1f\n\x0bworkflow_id\x18\x01 \x01(\tR\nworkflowId\x12\x17\n\x07user_id\x18\x02 \x01(\tR\x06userId\x12\x1d\n\ncommand_id\x18\x03 \x01(\tR\tcommandId\x12;\n\x08\x63ommands\x18\x04 \x03(\x0b\x32\x1f.com.daml.ledger.api.v2.CommandR\x08\x63ommands\x12R\n\x16\x64\x65\x64uplication_duration\x18\x05 \x01(\x0b\x32\x19.google.protobuf.DurationH\x00R\x15\x64\x65\x64uplicationDuration\x12\x33\n\x14\x64\x65\x64uplication_offset\x18\x06 \x01(\x03H\x00R\x13\x64\x65\x64uplicationOffset\x12I\n\x13min_ledger_time_abs\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x10minLedgerTimeAbs\x12H\n\x13min_ledger_time_rel\x18\x08 \x01(\x0b\x32\x19.google.protobuf.DurationR\x10minLedgerTimeRel\x12\x15\n\x06\x61\x63t_as\x18\t \x03(\tR\x05\x61\x63tAs\x12\x17\n\x07read_as\x18\n \x03(\tR\x06readAs\x12#\n\rsubmission_id\x18\x0b \x01(\tR\x0csubmissionId\x12Z\n\x13\x64isclosed_contracts\x18\x0c \x03(\x0b\x32).com.daml.ledger.api.v2.DisclosedContractR\x12\x64isclosedContracts\x12\'\n\x0fsynchronizer_id\x18\r \x01(\tR\x0esynchronizerId\x12\x45\n\x1fpackage_id_selection_preference\x18\x0e \x03(\tR\x1cpackageIdSelectionPreference\x12\x61\n\x16prefetch_contract_keys\x18\x0f \x03(\x0b\x32+.com.daml.ledger.api.v2.PrefetchContractKeyR\x14prefetchContractKeys\x12+\n\x0ftaps_max_passes\x18\x10 \x01(\rH\x01R\rtapsMaxPasses\x88\x01\x01\x12\x1d\n\naccount_id\x18\x11 \x01(\tR\taccountIdB\x16\n\x14\x64\x65\x64uplication_periodB\x12\n\x10_taps_max_passes\"\xc7\x01\n\x13PrefetchContractKey\x12\x43\n\x0btemplate_id\x18\x01 \x01(\x0b\x32\".com.daml.ledger.api.v2.IdentifierR\ntemplateId\x12\x46\n\x0c\x63ontract_key\x18\x02 \x01(\x0b\x32\x1d.com.daml.ledger.api.v2.ValueB\x04\xc0\xf3\x18\x01R\x0b\x63ontractKey\x12\x19\n\x05limit\x18\x03 \x01(\rH\x00R\x05limit\x88\x01\x01\x42\x08\n\x06_limitB\x8c\x01\n\x16\x63om.daml.ledger.api.v2B\x12\x43ommandsOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\xaa\x02\x16\x43om.Daml.Ledger.Api.V2b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -39,20 +40,34 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'com.daml.ledger.api.v2.comm
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\026com.daml.ledger.api.v2B\022CommandsOuterClassZEgithub.com/digital-asset/dazl-client/v8/go/api/com/daml/ledger/api/v2\252\002\026Com.Daml.Ledger.Api.V2'
-  _globals['_COMMAND']._serialized_start=167
-  _globals['_COMMAND']._serialized_end=511
-  _globals['_CREATECOMMAND']._serialized_start=514
-  _globals['_CREATECOMMAND']._serialized_end=673
-  _globals['_EXERCISECOMMAND']._serialized_start=676
-  _globals['_EXERCISECOMMAND']._serialized_end=891
-  _globals['_EXERCISEBYKEYCOMMAND']._serialized_start=894
-  _globals['_EXERCISEBYKEYCOMMAND']._serialized_end=1147
-  _globals['_CREATEANDEXERCISECOMMAND']._serialized_start=1150
-  _globals['_CREATEANDEXERCISECOMMAND']._serialized_end=1416
-  _globals['_DISCLOSEDCONTRACT']._serialized_start=1419
-  _globals['_DISCLOSEDCONTRACT']._serialized_end=1627
-  _globals['_COMMANDS']._serialized_start=1630
-  _globals['_COMMANDS']._serialized_end=2553
-  _globals['_PREFETCHCONTRACTKEY']._serialized_start=2556
-  _globals['_PREFETCHCONTRACTKEY']._serialized_end=2749
+  _globals['_CREATECOMMAND'].fields_by_name['create_arguments']._loaded_options = None
+  _globals['_CREATECOMMAND'].fields_by_name['create_arguments']._serialized_options = b'\300\363\030\001'
+  _globals['_EXERCISECOMMAND'].fields_by_name['choice_argument']._loaded_options = None
+  _globals['_EXERCISECOMMAND'].fields_by_name['choice_argument']._serialized_options = b'\300\363\030\001'
+  _globals['_EXERCISEBYKEYCOMMAND'].fields_by_name['contract_key']._loaded_options = None
+  _globals['_EXERCISEBYKEYCOMMAND'].fields_by_name['contract_key']._serialized_options = b'\300\363\030\001'
+  _globals['_EXERCISEBYKEYCOMMAND'].fields_by_name['choice_argument']._loaded_options = None
+  _globals['_EXERCISEBYKEYCOMMAND'].fields_by_name['choice_argument']._serialized_options = b'\300\363\030\001'
+  _globals['_CREATEANDEXERCISECOMMAND'].fields_by_name['create_arguments']._loaded_options = None
+  _globals['_CREATEANDEXERCISECOMMAND'].fields_by_name['create_arguments']._serialized_options = b'\300\363\030\001'
+  _globals['_CREATEANDEXERCISECOMMAND'].fields_by_name['choice_argument']._loaded_options = None
+  _globals['_CREATEANDEXERCISECOMMAND'].fields_by_name['choice_argument']._serialized_options = b'\300\363\030\001'
+  _globals['_PREFETCHCONTRACTKEY'].fields_by_name['contract_key']._loaded_options = None
+  _globals['_PREFETCHCONTRACTKEY'].fields_by_name['contract_key']._serialized_options = b'\300\363\030\001'
+  _globals['_COMMAND']._serialized_start=217
+  _globals['_COMMAND']._serialized_end=561
+  _globals['_CREATECOMMAND']._serialized_start=564
+  _globals['_CREATECOMMAND']._serialized_end=729
+  _globals['_EXERCISECOMMAND']._serialized_start=732
+  _globals['_EXERCISECOMMAND']._serialized_end=953
+  _globals['_EXERCISEBYKEYCOMMAND']._serialized_start=956
+  _globals['_EXERCISEBYKEYCOMMAND']._serialized_end=1221
+  _globals['_CREATEANDEXERCISECOMMAND']._serialized_start=1224
+  _globals['_CREATEANDEXERCISECOMMAND']._serialized_end=1502
+  _globals['_DISCLOSEDCONTRACT']._serialized_start=1505
+  _globals['_DISCLOSEDCONTRACT']._serialized_end=1713
+  _globals['_COMMANDS']._serialized_start=1716
+  _globals['_COMMANDS']._serialized_end=2670
+  _globals['_PREFETCHCONTRACTKEY']._serialized_start=2673
+  _globals['_PREFETCHCONTRACTKEY']._serialized_end=2872
 # @@protoc_insertion_point(module_scope)

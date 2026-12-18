@@ -50,6 +50,7 @@ import (
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v30"
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/admin/v31"
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/api/v30"
+	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/sequencer/api/v31"
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/synchronizer/protocol/v30"
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/synchronizer/sequencing/sequencer/bftordering/standalone/v1"
 	_ "github.com/digital-asset/dazl-client/v8/go/api/com/digitalasset/canton/synchronizer/sequencing/sequencer/bftordering/v30"

@@ -68,6 +68,16 @@ class StateServiceStub:
                 request_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetRequest.SerializeToString,
                 response_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetResponse.FromString,
                 _registered_method=True)
+        self.GetHostedParties = channel.unary_stream(
+                '/com.daml.ledger.api.v2.StateService/GetHostedParties',
+                request_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesRequest.SerializeToString,
+                response_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesResponse.FromString,
+                _registered_method=True)
+        self.GetHostedPartiesPage = channel.unary_unary(
+                '/com.daml.ledger.api.v2.StateService/GetHostedPartiesPage',
+                request_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageRequest.SerializeToString,
+                response_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageResponse.FromString,
+                _registered_method=True)
 
 
 class StateServiceServicer:
@@ -109,6 +119,18 @@ class StateServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetHostedParties(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetHostedPartiesPage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_StateServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -141,6 +163,16 @@ def add_StateServiceServicer_to_server(servicer, server):
                     servicer.ConvertRecordTimeToOffset,
                     request_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetRequest.FromString,
                     response_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetResponse.SerializeToString,
+            ),
+            'GetHostedParties': grpc.unary_stream_rpc_method_handler(
+                    servicer.GetHostedParties,
+                    request_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesRequest.FromString,
+                    response_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesResponse.SerializeToString,
+            ),
+            'GetHostedPartiesPage': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetHostedPartiesPage,
+                    request_deserializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageRequest.FromString,
+                    response_serializer=com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -305,6 +337,60 @@ class StateService:
             '/com.daml.ledger.api.v2.StateService/ConvertRecordTimeToOffset',
             com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetRequest.SerializeToString,
             com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.ConvertRecordTimeToOffsetResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetHostedParties(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/com.daml.ledger.api.v2.StateService/GetHostedParties',
+            com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesRequest.SerializeToString,
+            com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetHostedPartiesPage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/com.daml.ledger.api.v2.StateService/GetHostedPartiesPage',
+            com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageRequest.SerializeToString,
+            com_dot_daml_dot_ledger_dot_api_dot_v2_dot_state__service__pb2.GetHostedPartiesPageResponse.FromString,
             options,
             channel_credentials,
             insecure,

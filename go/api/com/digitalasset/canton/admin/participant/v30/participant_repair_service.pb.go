@@ -1237,6 +1237,7 @@ type PerformLateLsuRequest struct {
 	state                  protoimpl.MessageState           `protogen:"open.v1"`
 	PhysicalSynchronizerId string                           `protobuf:"bytes,1,opt,name=physical_synchronizer_id,json=physicalSynchronizerId,proto3" json:"physical_synchronizer_id,omitempty"`
 	Successor              *PerformLateLsuRequest_Successor `protobuf:"bytes,2,opt,name=successor,proto3" json:"successor,omitempty"`
+	ForceFlags             []LsuForceFlag                   `protobuf:"varint,3,rep,packed,name=force_flags,json=forceFlags,proto3,enum=com.digitalasset.canton.admin.participant.v30.LsuForceFlag" json:"force_flags,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -1281,6 +1282,13 @@ func (x *PerformLateLsuRequest) GetPhysicalSynchronizerId() string {
 func (x *PerformLateLsuRequest) GetSuccessor() *PerformLateLsuRequest_Successor {
 	if x != nil {
 		return x.Successor
+	}
+	return nil
+}
+
+func (x *PerformLateLsuRequest) GetForceFlags() []LsuForceFlag {
+	if x != nil {
+		return x.ForceFlags
 	}
 	return nil
 }
@@ -2219,10 +2227,12 @@ const file_com_digitalasset_canton_admin_participant_v30_participant_repair_serv
 	"\x0fsynchronizer_id\x18\x01 \x01(\tR\x0esynchronizerId\x12%\n" +
 	"\rerror_message\x18\x02 \x01(\tH\x00R\ferrorMessage\x12Z\n" +
 	"\x1acompleted_repair_timestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\x18completedRepairTimestampB\b\n" +
-	"\x06status\"\xd3\x04\n" +
+	"\x06status\"\xb1\x05\n" +
 	"\x15PerformLateLsuRequest\x128\n" +
 	"\x18physical_synchronizer_id\x18\x01 \x01(\tR\x16physicalSynchronizerId\x12l\n" +
-	"\tsuccessor\x18\x02 \x01(\v2N.com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.SuccessorR\tsuccessor\x1a\x91\x03\n" +
+	"\tsuccessor\x18\x02 \x01(\v2N.com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.SuccessorR\tsuccessor\x12\\\n" +
+	"\vforce_flags\x18\x03 \x03(\x0e2;.com.digitalasset.canton.admin.participant.v30.LsuForceFlagR\n" +
+	"forceFlags\x1a\x91\x03\n" +
 	"\tSuccessor\x128\n" +
 	"\x18physical_synchronizer_id\x18\x01 \x01(\tR\x16physicalSynchronizerId\x12P\n" +
 	"\x16announced_upgrade_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x14announcedUpgradeTime\x12c\n" +
@@ -2348,8 +2358,9 @@ var file_com_digitalasset_canton_admin_participant_v30_participant_repair_servic
 	(*RepresentativePackageIdOverride)(nil), // 44: com.digitalasset.canton.admin.participant.v30.RepresentativePackageIdOverride
 	(*durationpb.Duration)(nil),             // 45: google.protobuf.Duration
 	(*timestamppb.Timestamp)(nil),           // 46: google.protobuf.Timestamp
-	(*v30.Synchronizer)(nil),                // 47: com.digitalasset.canton.topology.admin.v30.Synchronizer
-	(v301.SequencerConnectionValidation)(0), // 48: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	(LsuForceFlag)(0),                       // 47: com.digitalasset.canton.admin.participant.v30.LsuForceFlag
+	(*v30.Synchronizer)(nil),                // 48: com.digitalasset.canton.topology.admin.v30.Synchronizer
+	(v301.SequencerConnectionValidation)(0), // 49: com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
 }
 var file_com_digitalasset_canton_admin_participant_v30_participant_repair_service_proto_depIdxs = []int32{
 	39, // 0: com.digitalasset.canton.admin.participant.v30.ChangeAssignationRequest.contracts:type_name -> com.digitalasset.canton.admin.participant.v30.ChangeAssignationRequest.Contract
@@ -2361,58 +2372,59 @@ var file_com_digitalasset_canton_admin_participant_v30_participant_repair_servic
 	21, // 6: com.digitalasset.canton.admin.participant.v30.RepairCommitmentsUsingAcsResponse.statuses:type_name -> com.digitalasset.canton.admin.participant.v30.RepairCommitmentsStatus
 	46, // 7: com.digitalasset.canton.admin.participant.v30.RepairCommitmentsStatus.completed_repair_timestamp:type_name -> google.protobuf.Timestamp
 	41, // 8: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.successor:type_name -> com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor
-	47, // 9: com.digitalasset.canton.admin.participant.v30.ListPendingOperationsRequest.filter_synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
-	28, // 10: com.digitalasset.canton.admin.participant.v30.ListPendingOperationsResponse.pending_operations:type_name -> com.digitalasset.canton.admin.participant.v30.PendingOperationMetadata
-	47, // 11: com.digitalasset.canton.admin.participant.v30.PendingOperationMetadata.synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
-	47, // 12: com.digitalasset.canton.admin.participant.v30.DeletePendingOperationRequest.synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
-	46, // 13: com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsResponse.reinitialization_timestamp:type_name -> google.protobuf.Timestamp
-	46, // 14: com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusResponse.last_completed_reinitialization_time:type_name -> google.protobuf.Timestamp
-	46, // 15: com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusResponse.last_started_check_time:type_name -> google.protobuf.Timestamp
-	6,  // 16: com.digitalasset.canton.admin.participant.v30.ExportAcsRequest.ContractSynchronizerRenamesEntry.value:type_name -> com.digitalasset.canton.admin.participant.v30.ExportAcsTargetSynchronizer
-	46, // 17: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.announced_upgrade_time:type_name -> google.protobuf.Timestamp
-	42, // 18: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
-	48, // 19: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
-	7,  // 20: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ExportAcs:input_type -> com.digitalasset.canton.admin.participant.v30.ExportAcsRequest
-	9,  // 21: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ImportAcs:input_type -> com.digitalasset.canton.admin.participant.v30.ImportAcsRequest
-	0,  // 22: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeContracts:input_type -> com.digitalasset.canton.admin.participant.v30.PurgeContractsRequest
-	4,  // 23: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.MigrateSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.MigrateSynchronizerRequest
-	2,  // 24: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ChangeAssignation:input_type -> com.digitalasset.canton.admin.participant.v30.ChangeAssignationRequest
-	11, // 25: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeDeactivatedSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.PurgeDeactivatedSynchronizerRequest
-	13, // 26: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.IgnoreEvents:input_type -> com.digitalasset.canton.admin.participant.v30.IgnoreEventsRequest
-	15, // 27: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.UnignoreEvents:input_type -> com.digitalasset.canton.admin.participant.v30.UnignoreEventsRequest
-	17, // 28: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RollbackUnassignment:input_type -> com.digitalasset.canton.admin.participant.v30.RollbackUnassignmentRequest
-	19, // 29: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RepairCommitmentsUsingAcs:input_type -> com.digitalasset.canton.admin.participant.v30.RepairCommitmentsUsingAcsRequest
-	22, // 30: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PerformLateLsu:input_type -> com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest
-	24, // 31: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeleteSynchronizerConnectionConfig:input_type -> com.digitalasset.canton.admin.participant.v30.DeleteSynchronizerConnectionConfigRequest
-	26, // 32: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ListPendingOperations:input_type -> com.digitalasset.canton.admin.participant.v30.ListPendingOperationsRequest
-	29, // 33: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeletePendingOperation:input_type -> com.digitalasset.canton.admin.participant.v30.DeletePendingOperationRequest
-	31, // 34: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsRequest
-	33, // 35: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitmentsStatus:input_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusRequest
-	35, // 36: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RunDigestConsistencyCheck:input_type -> com.digitalasset.canton.admin.participant.v30.RunDigestConsistencyCheckRequest
-	37, // 37: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DigestConsistencyCheckStatus:input_type -> com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusRequest
-	8,  // 38: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ExportAcs:output_type -> com.digitalasset.canton.admin.participant.v30.ExportAcsResponse
-	10, // 39: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ImportAcs:output_type -> com.digitalasset.canton.admin.participant.v30.ImportAcsResponse
-	1,  // 40: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeContracts:output_type -> com.digitalasset.canton.admin.participant.v30.PurgeContractsResponse
-	5,  // 41: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.MigrateSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.MigrateSynchronizerResponse
-	3,  // 42: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ChangeAssignation:output_type -> com.digitalasset.canton.admin.participant.v30.ChangeAssignationResponse
-	12, // 43: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeDeactivatedSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.PurgeDeactivatedSynchronizerResponse
-	14, // 44: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.IgnoreEvents:output_type -> com.digitalasset.canton.admin.participant.v30.IgnoreEventsResponse
-	16, // 45: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.UnignoreEvents:output_type -> com.digitalasset.canton.admin.participant.v30.UnignoreEventsResponse
-	18, // 46: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RollbackUnassignment:output_type -> com.digitalasset.canton.admin.participant.v30.RollbackUnassignmentResponse
-	20, // 47: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RepairCommitmentsUsingAcs:output_type -> com.digitalasset.canton.admin.participant.v30.RepairCommitmentsUsingAcsResponse
-	23, // 48: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PerformLateLsu:output_type -> com.digitalasset.canton.admin.participant.v30.PerformLateLsuResponse
-	25, // 49: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeleteSynchronizerConnectionConfig:output_type -> com.digitalasset.canton.admin.participant.v30.DeleteSynchronizerConnectionConfigResponse
-	27, // 50: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ListPendingOperations:output_type -> com.digitalasset.canton.admin.participant.v30.ListPendingOperationsResponse
-	30, // 51: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeletePendingOperation:output_type -> com.digitalasset.canton.admin.participant.v30.DeletePendingOperationResponse
-	32, // 52: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsResponse
-	34, // 53: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitmentsStatus:output_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusResponse
-	36, // 54: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RunDigestConsistencyCheck:output_type -> com.digitalasset.canton.admin.participant.v30.RunDigestConsistencyCheckResponse
-	38, // 55: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DigestConsistencyCheckStatus:output_type -> com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusResponse
-	38, // [38:56] is the sub-list for method output_type
-	20, // [20:38] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	47, // 9: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.force_flags:type_name -> com.digitalasset.canton.admin.participant.v30.LsuForceFlag
+	48, // 10: com.digitalasset.canton.admin.participant.v30.ListPendingOperationsRequest.filter_synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
+	28, // 11: com.digitalasset.canton.admin.participant.v30.ListPendingOperationsResponse.pending_operations:type_name -> com.digitalasset.canton.admin.participant.v30.PendingOperationMetadata
+	48, // 12: com.digitalasset.canton.admin.participant.v30.PendingOperationMetadata.synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
+	48, // 13: com.digitalasset.canton.admin.participant.v30.DeletePendingOperationRequest.synchronizer:type_name -> com.digitalasset.canton.topology.admin.v30.Synchronizer
+	46, // 14: com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsResponse.reinitialization_timestamp:type_name -> google.protobuf.Timestamp
+	46, // 15: com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusResponse.last_completed_reinitialization_time:type_name -> google.protobuf.Timestamp
+	46, // 16: com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusResponse.last_started_check_time:type_name -> google.protobuf.Timestamp
+	6,  // 17: com.digitalasset.canton.admin.participant.v30.ExportAcsRequest.ContractSynchronizerRenamesEntry.value:type_name -> com.digitalasset.canton.admin.participant.v30.ExportAcsTargetSynchronizer
+	46, // 18: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.announced_upgrade_time:type_name -> google.protobuf.Timestamp
+	42, // 19: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.config:type_name -> com.digitalasset.canton.admin.participant.v30.SynchronizerConnectionConfig
+	49, // 20: com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest.Successor.sequencer_connection_validation:type_name -> com.digitalasset.canton.admin.sequencer.v30.SequencerConnectionValidation
+	7,  // 21: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ExportAcs:input_type -> com.digitalasset.canton.admin.participant.v30.ExportAcsRequest
+	9,  // 22: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ImportAcs:input_type -> com.digitalasset.canton.admin.participant.v30.ImportAcsRequest
+	0,  // 23: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeContracts:input_type -> com.digitalasset.canton.admin.participant.v30.PurgeContractsRequest
+	4,  // 24: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.MigrateSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.MigrateSynchronizerRequest
+	2,  // 25: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ChangeAssignation:input_type -> com.digitalasset.canton.admin.participant.v30.ChangeAssignationRequest
+	11, // 26: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeDeactivatedSynchronizer:input_type -> com.digitalasset.canton.admin.participant.v30.PurgeDeactivatedSynchronizerRequest
+	13, // 27: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.IgnoreEvents:input_type -> com.digitalasset.canton.admin.participant.v30.IgnoreEventsRequest
+	15, // 28: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.UnignoreEvents:input_type -> com.digitalasset.canton.admin.participant.v30.UnignoreEventsRequest
+	17, // 29: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RollbackUnassignment:input_type -> com.digitalasset.canton.admin.participant.v30.RollbackUnassignmentRequest
+	19, // 30: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RepairCommitmentsUsingAcs:input_type -> com.digitalasset.canton.admin.participant.v30.RepairCommitmentsUsingAcsRequest
+	22, // 31: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PerformLateLsu:input_type -> com.digitalasset.canton.admin.participant.v30.PerformLateLsuRequest
+	24, // 32: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeleteSynchronizerConnectionConfig:input_type -> com.digitalasset.canton.admin.participant.v30.DeleteSynchronizerConnectionConfigRequest
+	26, // 33: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ListPendingOperations:input_type -> com.digitalasset.canton.admin.participant.v30.ListPendingOperationsRequest
+	29, // 34: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeletePendingOperation:input_type -> com.digitalasset.canton.admin.participant.v30.DeletePendingOperationRequest
+	31, // 35: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitments:input_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsRequest
+	33, // 36: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitmentsStatus:input_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusRequest
+	35, // 37: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RunDigestConsistencyCheck:input_type -> com.digitalasset.canton.admin.participant.v30.RunDigestConsistencyCheckRequest
+	37, // 38: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DigestConsistencyCheckStatus:input_type -> com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusRequest
+	8,  // 39: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ExportAcs:output_type -> com.digitalasset.canton.admin.participant.v30.ExportAcsResponse
+	10, // 40: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ImportAcs:output_type -> com.digitalasset.canton.admin.participant.v30.ImportAcsResponse
+	1,  // 41: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeContracts:output_type -> com.digitalasset.canton.admin.participant.v30.PurgeContractsResponse
+	5,  // 42: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.MigrateSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.MigrateSynchronizerResponse
+	3,  // 43: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ChangeAssignation:output_type -> com.digitalasset.canton.admin.participant.v30.ChangeAssignationResponse
+	12, // 44: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PurgeDeactivatedSynchronizer:output_type -> com.digitalasset.canton.admin.participant.v30.PurgeDeactivatedSynchronizerResponse
+	14, // 45: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.IgnoreEvents:output_type -> com.digitalasset.canton.admin.participant.v30.IgnoreEventsResponse
+	16, // 46: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.UnignoreEvents:output_type -> com.digitalasset.canton.admin.participant.v30.UnignoreEventsResponse
+	18, // 47: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RollbackUnassignment:output_type -> com.digitalasset.canton.admin.participant.v30.RollbackUnassignmentResponse
+	20, // 48: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RepairCommitmentsUsingAcs:output_type -> com.digitalasset.canton.admin.participant.v30.RepairCommitmentsUsingAcsResponse
+	23, // 49: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.PerformLateLsu:output_type -> com.digitalasset.canton.admin.participant.v30.PerformLateLsuResponse
+	25, // 50: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeleteSynchronizerConnectionConfig:output_type -> com.digitalasset.canton.admin.participant.v30.DeleteSynchronizerConnectionConfigResponse
+	27, // 51: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ListPendingOperations:output_type -> com.digitalasset.canton.admin.participant.v30.ListPendingOperationsResponse
+	30, // 52: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DeletePendingOperation:output_type -> com.digitalasset.canton.admin.participant.v30.DeletePendingOperationResponse
+	32, // 53: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitments:output_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsResponse
+	34, // 54: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.ReinitializeDigestCommitmentsStatus:output_type -> com.digitalasset.canton.admin.participant.v30.ReinitializeDigestCommitmentsStatusResponse
+	36, // 55: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.RunDigestConsistencyCheck:output_type -> com.digitalasset.canton.admin.participant.v30.RunDigestConsistencyCheckResponse
+	38, // 56: com.digitalasset.canton.admin.participant.v30.ParticipantRepairService.DigestConsistencyCheckStatus:output_type -> com.digitalasset.canton.admin.participant.v30.DigestConsistencyCheckStatusResponse
+	39, // [39:57] is the sub-list for method output_type
+	21, // [21:39] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() {
