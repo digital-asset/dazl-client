@@ -254,7 +254,16 @@ async def snapshots(
 
                     if isinstance(obj, Boundary):
                         offset = obj.offset
-                        snapshot = create_snapshot(snapshot, recent_events, offset)
+                        queried: Optional[Collection[str | TypeConName]]
+                        if isinstance(queries, MappingBase):
+                            queried = list(queries.keys())
+                        elif isinstance(queries, (str, TypeConName)):
+                            queried = (queries,)
+                        else:
+                            queried = queries
+                        snapshot = create_snapshot(
+                            snapshot, recent_events, offset, queried_template_ids=queried
+                        )
 
                         recent_events = []
                         at_least_one_snapshot = True
@@ -300,13 +309,23 @@ class Snapshot:
     An immutable snapshot of contract data.
     """
 
-    def __init__(self, creates: Mapping[ContractId, CreateEvent], offset: Optional[str]) -> None:
+    def __init__(
+        self,
+        creates: Mapping[ContractId, CreateEvent],
+        offset: Optional[str],
+        queried_template_ids: Optional[Collection[str | TypeConName]] = None,
+    ) -> None:
         self._offset = offset
         self._creates = MappingProxyType(dict(creates))
         self._contracts = ContractDataView(self._creates)
         self._template_ids = {
             cid.value_type: matching_normalizations(cid.value_type) for cid in self._creates
         }
+        if queried_template_ids is None:
+            self._queried_template_ids: Optional[frozenset[str]] = None
+        else:
+            normalized = frozenset(normalize(t) for t in queried_template_ids)
+            self._queried_template_ids = None if "*:*" in normalized else normalized
 
     @property
     def offset(self) -> Optional[str]:
@@ -390,6 +409,18 @@ class Snapshot:
 
     def _matching_template_ids(self, template_id: str | TypeConName) -> Collection[TypeConName]:
         t = normalize(template_id)
+        if self._queried_template_ids is not None:
+            t_matches = set(matching_normalizations(t))
+            is_queried = any(
+                t in matching_normalizations(q) or q in t_matches
+                for q in self._queried_template_ids
+            )
+            if not is_queried:
+                warnings.warn(
+                    f"Template {template_id!r} was not included in this ACS's queries",
+                    UserWarning,
+                    stacklevel=3,
+                )
         return {tid for tid, matches in self._template_ids.items() if t in matches}
 
     @property
@@ -423,6 +454,7 @@ def create_snapshot(
     base_snapshot: Optional[Snapshot],
     events: Sequence[CreateEvent | ArchiveEvent],
     offset: Optional[str],
+    queried_template_ids: Optional[Collection[str | TypeConName]] = None,
 ) -> Snapshot:
     """
     Produces a new snapshot with the data from an original snapshot and the supplied events.
@@ -435,7 +467,9 @@ def create_snapshot(
             snapshot_data[event.contract_id] = event
         elif isinstance(event, ArchiveEvent):
             snapshot_data.pop(event.contract_id, None)
-    return Snapshot(snapshot_data, offset)
+    if queried_template_ids is None and base_snapshot is not None:
+        queried_template_ids = base_snapshot._queried_template_ids
+    return Snapshot(snapshot_data, offset, queried_template_ids=queried_template_ids)
 
 
 class ContractDataView(MappingBase):
