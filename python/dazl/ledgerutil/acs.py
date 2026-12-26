@@ -254,7 +254,13 @@ async def snapshots(
 
                     if isinstance(obj, Boundary):
                         offset = obj.offset
-                        queried = queries.keys() if isinstance(queries, MappingBase) else queries
+                        queried: Optional[Collection[str | TypeConName]]
+                        if isinstance(queries, MappingBase):
+                            queried = list(queries.keys())
+                        elif isinstance(queries, (str, TypeConName)):
+                            queried = (queries,)
+                        else:
+                            queried = queries
                         snapshot = create_snapshot(
                             snapshot, recent_events, offset, queried_template_ids=queried
                         )
